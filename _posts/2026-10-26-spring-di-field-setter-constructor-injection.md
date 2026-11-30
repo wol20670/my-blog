@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "필드 주입 주석에 남긴 ??의 답: final 하나가 컴파일 에러를 만들어 준다"
-date: 2026-10-26 15:10:00 +0900
+date: 2026-10-26 15:30:00 +0900
 description: "IoC 컨테이너 다음 시간에 @ComponentScan으로 Bean 등록을 자동화하고, 필드·setter·생성자 세 가지 의존성 주입 방식을 비교했다. 필드 주입의 단점에 '직접 객체를 생성해서 대입해도 컴파일 에러가 발생하지 않는다. ??'라고 물음표를 남겨 뒀었다. 같은 대입 코드를 생성자 주입과 필드 주입에 각각 넣고, Spring 없이 new로도 만들어 보며 그 물음표의 답을 실행 결과로 확인했다."
 categories: [Exploration]
 tags: [java, spring, di, component-scan]
