@@ -188,11 +188,34 @@ section02와 비교하면 순서가 뒤집혔다.
 
 ### 흥미로운 지점 2: 커밋 뒤인데 UPDATE가 사라진다
 
-수업 코드의 TODO에는 "먼저 `@TransactionalEventListener`만 붙여서 결과를 확인해 보자"라고 적혀 있다. 수업 자료에 따르면 `REQUIRES_NEW` 없이 실행할 경우 "수강 승인됨" 로그는 찍히지만, DB의 수강 상태는 `APPLIED` 그대로 남는다. 예외도 나지 않는다.
+수업 코드의 TODO에는 "먼저 `@TransactionalEventListener`만 붙여서 결과를 확인해 보자"라고 적혀 있다. 그래서 DB를 초기화하고, 리스너에서 `@Transactional(propagation = Propagation.REQUIRES_NEW)`만 뺀 채로 수강 1번(`APPLIED`)을 결제해 봤다.
 
-> 이 실험은 아직 직접 돌려보지 않았다. 위에서 `REQUIRES_NEW`를 붙인 경우에 UPDATE가 실제로 반영된 것까지는 확인했다. 붙이지 않은 경우의 결과는 아래 공식 문서와 수업 자료를 근거로 정리했다.
+| | 결제 전 | 결제 후 |
+|---|---|---|
+| 응답 | | 200 |
+| 결제 1번 | 없음 | 저장됨 |
+| 수강 1번 | `APPLIED` | **`APPLIED` 그대로** |
 
-이유는 [`TransactionSynchronization.afterCommit()`의 Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html#afterCommit())에 그대로 적혀 있다.
+"수강 승인됨" 로그는 찍혔는데 DB는 그대로였다. 예외도 나지 않았다. 무슨 일이 있었는지 보려고 `JpaTransactionManager`의 debug 로그를 켜고 다시 돌렸다.
+
+```text
+[결제] 결제하기 메서드 끝 (아직 커밋 전)
+JpaTransactionManager : Committing JPA transaction on EntityManager [SessionImpl(1176753547<open>)]
+JpaTransactionManager : Found thread-bound EntityManager [SessionImpl(1176753547<open>)] for JPA transaction
+JpaTransactionManager : Participating in existing transaction
+Hibernate: select e1_0.enrollment_id,e1_0.status,e1_0.student_name from tbl_enrollment e1_0 where e1_0.enrollment_id=?
+EnrollmentService     : [수강] 수강 승인됨 - enrollmentId=1, 트랜잭션=...common.enrollment.EnrollmentService.approve
+JpaTransactionManager : Closing JPA EntityManager after transaction
+```
+
+1. 결제 트랜잭션이 `SessionImpl(1176753547)`로 커밋된다.
+2. 커밋이 끝났는데도 **같은 EntityManager가 스레드에 묶여 있다** ("Found thread-bound EntityManager").
+3. `EnrollmentService.approve()`의 `REQUIRED`는 이것을 진행 중인 트랜잭션으로 보고 참여한다 ("Participating in existing transaction").
+4. SELECT는 나가고 엔티티 상태도 바뀌지만, 이후로 flush와 커밋이 일어나지 않는다. **UPDATE 쿼리는 한 번도 나가지 않고** EntityManager가 닫힌다.
+
+`REQUIRES_NEW`를 붙였을 때의 로그에서는 `update tbl_enrollment ...`가 나갔던 것과 비교된다.
+
+이 동작은 [`TransactionSynchronization.afterCommit()`의 Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html#afterCommit())에 그대로 적혀 있다.
 
 > The transaction will have been committed already, but the transactional resources might still be active and accessible. As a consequence, any data access code triggered at this point will still "participate" in the original transaction, allowing to perform some cleanup (with no commit following anymore!), unless it explicitly declares that it needs to run in a separate transaction. Hence: Use `PROPAGATION_REQUIRES_NEW` for any transactional operation that is called from here.
 
@@ -210,7 +233,13 @@ flowchart TD
 
 `EnrollmentService.approve()`에 붙은 `@Transactional`의 기본 전파 속성은 `REQUIRED`다. 그래서 이 메서드도 "이미 커밋이 끝난" T1에 참여하고, 이후로 커밋이 일어나지 않는다. 리스너에 `REQUIRES_NEW`를 붙이면 리스너가 새 트랜잭션 T2를 열고, `approve()`는 T2에 참여해서 정상적으로 커밋된다. 로그의 트랜잭션 이름도 `EnrollmentEventListener.approve`로 바뀐다.
 
-스프링도 이 실수를 막고 있다. Spring Framework 6.1부터는 `@TransactionalEventListener` 메서드에 `@Transactional`을 붙일 때 `REQUIRES_NEW` 또는 `NOT_SUPPORTED`만 허용한다. `REQUIRED`를 붙이면 실행할 때 오류가 난다. 다만 이번처럼 리스너에는 아무것도 붙이지 않고 **안에서 호출하는 서비스**가 `REQUIRED`인 경우는 이 검사에 걸리지 않는다. 그래서 여전히 조용히 사라질 수 있다.
+스프링도 이 실수를 막고 있다. Spring Framework 6.1부터는 `@TransactionalEventListener` 메서드에 `@Transactional`을 붙일 때 `REQUIRES_NEW` 또는 `NOT_SUPPORTED`만 허용한다. `REQUIRED`를 붙이면 실행할 때 오류가 난다. 다만 이번처럼 리스너에는 아무것도 붙이지 않고 **안에서 호출하는 서비스**가 `REQUIRED`인 경우는 이 검사에 걸리지 않는다. 위 실험이 바로 그 경우였다. 오류 없이 실행됐고, UPDATE만 조용히 사라졌다.
+
+### 트랜잭션 이름 로그에 속을 수 있다
+
+이 실험에서 하나 더 놀란 점이 있다. 리스너 안에서 찍은 트랜잭션 이름이 `EnrollmentService.approve`였다. 로그만 보면 새 트랜잭션이 정상적으로 열린 것처럼 보인다. 하지만 debug 로그를 보면 실제로는 이미 커밋된 트랜잭션에 "참여"한 것이었다.
+
+AFTER_COMMIT 리스너가 실행될 때는 원래 트랜잭션의 동기화가 이미 정리된 상태다. 그래서 참여하는 쪽이 동기화를 새로 등록하면서 자기 메서드 이름을 트랜잭션 이름으로 다시 찍는 것으로 보인다. 결국 `getCurrentTransactionName()`만 보고 "새 트랜잭션이 열렸다"고 판단하면 안 된다. 진짜로 새 트랜잭션이 열렸는지는 `JpaTransactionManager` debug 로그의 **"Creating new transaction"** 으로 확인해야 한다.
 
 ## 실행 결과 정리
 
