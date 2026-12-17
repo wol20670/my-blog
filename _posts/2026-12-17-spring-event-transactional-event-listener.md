@@ -42,6 +42,16 @@ public Payment pay(Long enrollmentId, int amount) {
 1. **결합.** 결제 서비스가 `EnrollmentService`와 `NotificationSender`를 필드로 들고 있다. 결제가 끝난 뒤에 할 일(포인트 적립, 강사 알림 등)이 늘어날 때마다 결제 코드를 고쳐야 한다.
 2. **트랜잭션 공유.** 모든 작업이 `@Transactional` 하나로 묶여 있다. 부가 기능인 알림이 실패하면 결제와 수강 승인까지 함께 롤백된다. 실습에서는 `PUT /notification/fail-mode?enabled=true`로 알림 장애를 흉내 내서 확인한다.
 
+실제로 알림 장애 모드를 켜고 결제하면 이렇게 된다.
+
+```text
+[nio-8081-exec-6] PaymentService     : [결제] 결제 완료됨 - paymentId=8
+[nio-8081-exec-6] EnrollmentService  : [수강] 수강 승인됨 - enrollmentId=2, 트랜잭션=...section01.coupling.PaymentService.pay
+[nio-8081-exec-6] [dispatcherServlet] : ... IllegalStateException: 알림 시스템 장애로 알림을 보내지 못했습니다.
+```
+
+응답은 500이다. 로그만 보면 결제 8번이 저장되고 수강 2번도 승인된 것 같지만, 조회해 보면 결제 8번은 없고 수강 2번은 `APPLIED` 그대로다. 알림 예외 하나 때문에 같은 트랜잭션에 있던 작업이 전부 롤백됐다.
+
 ## section02: 이벤트로 의존성은 끊었지만
 
 결제 서비스는 자기 일만 하고 "결제가 완료되었다"는 사실을 이벤트로 발행한다.
@@ -111,7 +121,24 @@ sequenceDiagram
     P->>P: T1 롤백 (결제와 수강 모두)
 ```
 
-결국 `publishEvent()`는 "누가 받는지 모르는 메서드 호출"에 가깝다. 코드 의존성은 사라졌지만 실행 흐름은 section01과 같다. 스레드도 같고 트랜잭션도 같으며, 예외도 그대로 전파된다. 로그의 스레드 이름(`nio-8080-exec-N`)과 `TransactionSynchronizationManager.getCurrentTransactionName()`으로 찍은 트랜잭션 이름(`PaymentService.pay`)이 리스너 안에서도 똑같이 나온다.
+실제 실행 로그로 확인해 봤다. 먼저 장애가 없을 때 15만 원을 결제한 로그다.
+
+```text
+[nio-8082-exec-2] PaymentService     : [결제] 결제 완료됨 - paymentId=5
+[nio-8082-exec-2] EnrollmentService  : [수강] 수강 승인됨 - enrollmentId=5, 트랜잭션=...section02.event.PaymentService.pay
+[nio-8082-exec-2] NotificationSender : [알림] 150000원 결제가 완료되었습니다.
+[nio-8082-exec-2] NotificationSender : [알림] [관리자] 고액 결제 발생 - paymentId=5, 150000원
+[nio-8082-exec-2] PaymentService     : [결제] 결제하기 메서드 끝 (아직 커밋 전)
+```
+
+- 모든 로그가 같은 스레드(`exec-2`)에서 찍혔다.
+- 리스너 안에서 `TransactionSynchronizationManager.getCurrentTransactionName()`으로 찍은 트랜잭션 이름이 `PaymentService.pay`다. 리스너가 결제 트랜잭션 안에서 돌고 있다는 뜻이다.
+- 리스너는 `@Order` 순서대로 실행됐다. 수강 승인(1), 수강생 알림(2), 관리자 알림(3) 순서다. 15만 원 이상이라 `condition`이 참이 되어 관리자 알림까지 실행됐다.
+- 리스너가 모두 끝난 **다음에야** "결제하기 메서드 끝"이 찍혔다. `publishEvent()`가 리스너를 기다렸다는 증거다.
+
+알림 장애 모드를 켜고 결제하면 section01과 똑같이 500이 나온다. 결제 6번과 수강 2번 승인은 모두 롤백됐다.
+
+결국 `publishEvent()`는 "누가 받는지 모르는 메서드 호출"에 가깝다. 코드 의존성은 사라졌지만 실행 흐름은 section01과 같다. 스레드도 같고 트랜잭션도 같으며, 예외도 그대로 전파된다.
 
 ## section03: 커밋 이후에 실행하기
 
@@ -139,11 +166,31 @@ public void notifyStudent(PaymentCompletedEvent event) {
 }
 ```
 
-이제 리스너는 "결제하기 메서드 끝 (아직 커밋 전)" 로그가 찍히고 커밋까지 끝난 뒤에 실행된다. 알림이 실패해도 결제는 이미 커밋된 상태다. AFTER_COMMIT 리스너의 예외는 트랜잭션 완료 콜백 안에서 로그로만 남고 호출한 쪽으로 전달되지 않는다. 그래서 응답은 200이다.
+알림 장애 모드를 켠 채로 결제한 실제 로그다.
+
+```text
+[nio-8083-exec-4] PaymentService     : [결제] 결제 완료됨 - paymentId=9
+[nio-8083-exec-4] PaymentService     : [결제] 결제하기 메서드 끝 (아직 커밋 전)
+[nio-8083-exec-4] EnrollmentService  : [수강] 수강 승인됨 - enrollmentId=2, 트랜잭션=...section03.transaction.EnrollmentEventListener.approve
+Hibernate: update tbl_enrollment set status=?,student_name=? where enrollment_id=?
+[nio-8083-exec-4] TransactionSynchronizationUtils : TransactionSynchronization.afterCompletion threw exception
+java.lang.IllegalStateException: 알림 시스템 장애로 알림을 보내지 못했습니다.
+```
+
+section02와 비교하면 순서가 뒤집혔다.
+
+- 이번에는 "결제하기 메서드 끝"이 리스너보다 **먼저** 찍혔다. 리스너는 결제 트랜잭션이 커밋된 뒤에 실행된다.
+- 수강 승인의 트랜잭션 이름이 `PaymentService.pay`가 아니라 `EnrollmentEventListener.approve`다. `REQUIRES_NEW`로 새 트랜잭션이 열렸고, 실제로 UPDATE 쿼리도 나갔다.
+- 알림 예외는 `TransactionSynchronizationUtils`가 "afterCompletion threw exception"이라는 로그로만 남겼다. AFTER_COMMIT 리스너는 트랜잭션 완료 콜백 안에서 실행되는데, 그 안에서 난 예외는 호출한 쪽으로 전달되지 않는다.
+- 그래서 응답은 **200**이었다. 조회해 보면 결제 9번이 저장되어 있고, 수강 2번도 `APPROVED`다.
+
+스레드 이름은 여전히 `exec-4` 하나다. 커밋 뒤에 실행될 뿐, 리스너는 여전히 요청 스레드에서 돈다.
 
 ### 흥미로운 지점 2: 커밋 뒤인데 UPDATE가 사라진다
 
-수업 코드의 TODO에는 "먼저 `@TransactionalEventListener`만 붙여서 결과를 확인해 보자"라고 적혀 있다. `REQUIRES_NEW` 없이 실행하면 "수강 승인됨" 로그는 찍히지만, DB의 수강 상태는 `APPLIED` 그대로다. 예외도 나지 않는다.
+수업 코드의 TODO에는 "먼저 `@TransactionalEventListener`만 붙여서 결과를 확인해 보자"라고 적혀 있다. 수업 자료에 따르면 `REQUIRES_NEW` 없이 실행할 경우 "수강 승인됨" 로그는 찍히지만, DB의 수강 상태는 `APPLIED` 그대로 남는다. 예외도 나지 않는다.
+
+> 이 실험은 아직 직접 돌려보지 않았다. 위에서 `REQUIRES_NEW`를 붙인 경우에 UPDATE가 실제로 반영된 것까지는 확인했다. 붙이지 않은 경우의 결과는 아래 공식 문서와 수업 자료를 근거로 정리했다.
 
 이유는 [`TransactionSynchronization.afterCommit()`의 Javadoc](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/support/TransactionSynchronization.html#afterCommit())에 그대로 적혀 있다.
 
@@ -164,6 +211,21 @@ flowchart TD
 `EnrollmentService.approve()`에 붙은 `@Transactional`의 기본 전파 속성은 `REQUIRED`다. 그래서 이 메서드도 "이미 커밋이 끝난" T1에 참여하고, 이후로 커밋이 일어나지 않는다. 리스너에 `REQUIRES_NEW`를 붙이면 리스너가 새 트랜잭션 T2를 열고, `approve()`는 T2에 참여해서 정상적으로 커밋된다. 로그의 트랜잭션 이름도 `EnrollmentEventListener.approve`로 바뀐다.
 
 스프링도 이 실수를 막고 있다. Spring Framework 6.1부터는 `@TransactionalEventListener` 메서드에 `@Transactional`을 붙일 때 `REQUIRES_NEW` 또는 `NOT_SUPPORTED`만 허용한다. `REQUIRED`를 붙이면 실행할 때 오류가 난다. 다만 이번처럼 리스너에는 아무것도 붙이지 않고 **안에서 호출하는 서비스**가 `REQUIRED`인 경우는 이 검사에 걸리지 않는다. 그래서 여전히 조용히 사라질 수 있다.
+
+## 실행 결과 정리
+
+같은 DB에서 세 앱을 각각 실행하고, 알림 장애 모드를 켠 채로 결제를 요청했다.
+
+| | section01 | section02 | section03 |
+|---|---|---|---|
+| 응답 | 500 | 500 | **200** |
+| 결제 저장 | 롤백 (8번 없음) | 롤백 (6번 없음) | 커밋 (9번 있음) |
+| 수강 승인 | 롤백 (`APPLIED`) | 롤백 (`APPLIED`) | 커밋 (`APPROVED`) |
+| 리스너의 트랜잭션 | (직접 호출) `PaymentService.pay` | `PaymentService.pay` | `EnrollmentEventListener.approve` |
+| 리스너 실행 시점 | (직접 호출) | "메서드 끝" **전** | "메서드 끝" **후** |
+| 스레드 | 요청 스레드 | 요청 스레드 | 요청 스레드 |
+
+덤으로 찾은 것이 하나 있다. 결제를 조회해 보면 번호가 `1, 3, 4, 5, 7, 9`처럼 중간중간 비어 있다. 비어 있는 번호는 모두 롤백된 결제의 번호다. MySQL InnoDB의 `AUTO_INCREMENT` 값은 트랜잭션이 롤백돼도 되돌아가지 않기 때문에, 롤백된 INSERT가 번호만 소모한 것이다. DB에 롤백의 흔적이 남아 있었던 셈이다.
 
 ## 기존 지식과 연결
 
