@@ -104,18 +104,21 @@ React.createElement(Box, null, "텍스트 노드");
 
 TODO는 "매개변수를 `{children}`으로 받아서 div 안에 출력하자"였는데, 처음 코드는 이랬다.
 
+{% raw %}
 ```jsx
 function Box(children) {
     console.log(children);
     return <div style={{ border: '1px solid orangered', padding: 10, margin: 5 }}></div>;
 }
 ```
+{% endraw %}
 
 두 가지가 빠져 있다.
 
 1. **매개변수에 중괄호가 없다.** 매개변수 이름이 `children`일 뿐, 실제로 들어오는 건 props 객체 전체다. 그래서 콘솔에는 `"텍스트 노드"`가 아니라 `{children: '텍스트 노드'}`가 찍힌다. 이름은 마음대로 붙일 수 있으니, 꺼내려면 `{ children }`으로 구조 분해를 해야 한다.
 2. **`<div>` 안에서 `children`을 렌더링하지 않는다.** 그래서 주황색 테두리만 있는 빈 상자가 두 개 그려진다.
 
+{% raw %}
 ```jsx
 // 수정 예시 코드
 function Box({ children }) {
@@ -126,6 +129,7 @@ function Box({ children }) {
     );
 }
 ```
+{% endraw %}
 
 두 번째 `Box`에서는 `children`이 문자열이 아니라 `<Profile/>` 엘리먼트(객체)다. `Box`는 안에 뭐가 들어오는지 몰라도 그냥 자기 자리에 꽂아주기만 하면 된다. 모달, 카드, 레이아웃처럼 **틀만 제공하고 내용은 밖에서 받는** 컴포넌트를 이렇게 만든다.
 

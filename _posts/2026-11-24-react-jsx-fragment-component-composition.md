@@ -154,6 +154,7 @@ root.render(<Header/>);   // == React.createElement(Header)
 
 마지막 실습은 화면을 네 조각으로 나누고, 하나의 레이아웃 컴포넌트로 조립했다.
 
+{% raw %}
 ```jsx
 function MainLayout() {
     return (
@@ -168,6 +169,7 @@ function MainLayout() {
 
 root.render(<MainLayout/>);
 ```
+{% endraw %}
 
 ```mermaid
 flowchart TD
@@ -180,7 +182,7 @@ flowchart TD
 
 Java로 치면 큰 메서드를 작은 메서드로 쪼개고 조합하는 것과 비슷하다. 각 컴포넌트는 자기 화면 조각만 책임지고, `MainLayout`은 배치만 한다.
 
-### `style={{ }}` 중괄호가 두 겹인 이유
+### {% raw %}`style={{ }}`{% endraw %} 중괄호가 두 겹인 이유
 
 처음엔 오타인 줄 알았다. 바깥 `{}`는 "여기부터 JS 표현식"이라는 JSX 문법이고, 안쪽 `{}`는 **스타일 객체 리터럴**이다. 객체라서 CSS 속성명도 `background-color`가 아니라 JS 키 이름 규칙에 맞춘 카멜 케이스 `backgroundColor`를 쓴다.
 
