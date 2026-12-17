@@ -125,6 +125,19 @@ comments:
     lang: # optional, default to the value of `site.lang`
     reactions_enabled: # optional, default to the value of `1`
 
+# 방명록(/guestbook/) 전용 giscus 설정.
+# 위 comments.provider 와 별개다 — 이 값은 _layouts/guestbook.html 만 읽으므로 게시글에는 댓글이 붙지 않는다.
+# repo_id / category_id 는 https://giscus.app 에서 발급받은 값을 그대로 넣는다(추측 금지).
+# 둘 중 하나라도 비어 있으면 방명록 페이지는 giscus 를 부르지 않고 안내 문구만 보여 준다.
+# term 은 Discussion 하나를 고정으로 가리킨다. 페이지 주소나 제목이 바뀌어도 기존 글이 유지된다.
+guestbook:
+  giscus:
+    repo: wol20670/my-blog
+    repo_id:
+    category: Guestbook
+    category_id:
+    term: blog-guestbook
+
 # Self-hosted static assets, optional › https://github.com/cotes2020/chirpy-static-assets
 assets:
   self_host:

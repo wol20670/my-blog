@@ -1,0 +1,75 @@
+/*
+ * 방명록 giscus 커스텀 테마 — 흑조(다크).
+ *
+ * giscus 는 이 파일을 giscus.app 의 iframe 안에서 불러간다. 그래서 블로그의 CSS 변수
+ * (--wuwa-*)를 참조할 수 없고, assets/css/jekyll-theme-chirpy.scss 1) 색 토큰의 값을
+ * 그대로 옮겨 적었다. 토큰 값을 바꾸면 여기도 같이 바꾼다.
+ *
+ * 방식은 giscus 공식 커스텀 테마 방식 그대로다: 공식 dark 테마를 불러온 뒤
+ * main 의 색 변수만 덮는다. 문법 강조 색 등 적지 않은 변수는 공식 값이 쓰인다.
+ * https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme
+ */
+@import url('https://giscus.app/themes/dark.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+/* 부모(블로그)와 iframe 의 color-scheme 이 다르면 브라우저가 투명 iframe 뒤에
+   불투명한 흰 바탕을 깐다. 다크 테마임을 iframe 문서에도 알린다. */
+:root {
+  color-scheme: dark;
+}
+
+main {
+  /* 바탕은 투명 — 블로그 바탕(#0a0a0b)이 그대로 비친다 */
+  --color-canvas-default: transparent;
+  --color-canvas-subtle: rgb(255 255 255 / 3.5%);
+  --color-canvas-inset: #050506;
+  /* 이모지 고르기 등 겹쳐 뜨는 메뉴는 뒤 글자가 비치지 않게 불투명 */
+  --color-canvas-overlay: #161617;
+
+  --color-fg-default: #d8d3c9;
+  --color-fg-muted: #9b958a;
+  --color-fg-subtle: #8d877c;
+
+  --color-border-default: rgb(232 228 220 / 13%);
+  --color-border-muted: rgb(232 228 220 / 7%);
+  --color-neutral-muted: rgb(155 149 138 / 22%);
+
+  /* 강조는 금색 하나뿐 */
+  --color-accent-fg: #c8a972;
+  --color-accent-emphasis: #c8a972;
+  --color-accent-muted: rgb(200 169 114 / 45%);
+  --color-accent-subtle: rgb(200 169 114 / 10%);
+
+  --color-danger-fg: #f2705f;
+
+  /* 버튼은 채움이 아닌 테두리형 — 블로그의 페이지네이션 버튼과 같은 문법 */
+  --color-btn-text: #d8d3c9;
+  --color-btn-bg: transparent;
+  --color-btn-border: rgb(232 228 220 / 13%);
+  --color-btn-hover-bg: rgb(200 169 114 / 8%);
+  --color-btn-hover-border: #c8a972;
+  --color-btn-active-bg: rgb(200 169 114 / 18%);
+  --color-btn-active-border: #c8a972;
+  --color-btn-selected-bg: rgb(255 255 255 / 7%);
+
+  --color-btn-primary-text: #e3c78b;
+  --color-btn-primary-bg: rgb(200 169 114 / 10%);
+  --color-btn-primary-border: #c8a972;
+  --color-btn-primary-hover-bg: rgb(200 169 114 / 20%);
+  --color-btn-primary-hover-border: #e3c78b;
+  --color-btn-primary-selected-bg: rgb(200 169 114 / 20%);
+  --color-btn-primary-disabled-text: rgb(200 169 114 / 50%);
+  --color-btn-primary-disabled-bg: transparent;
+  --color-btn-primary-disabled-border: rgb(200 169 114 / 25%);
+
+  --color-segmented-control-bg: rgb(255 255 255 / 3.5%);
+  --color-segmented-control-button-bg: #0a0a0b;
+  --color-segmented-control-button-selected-border: rgb(200 169 114 / 45%);
+  --color-action-list-item-default-hover-bg: rgb(200 169 114 / 8%);
+
+  --color-scale-gray-7: rgb(255 255 255 / 7%);
+  --color-scale-blue-8: rgb(200 169 114 / 18%);
+
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}

@@ -1,0 +1,67 @@
+/*
+ * 방명록 giscus 커스텀 테마 — 라하이 로이(라이트).
+ *
+ * giscus-dark.css 와 같은 구조다. 값은 assets/css/jekyll-theme-chirpy.scss
+ * 2-L) 라이트 모드 토큰에서 옮겨 왔다. 라이트의 강조는 금색이 아니라 폭풍 청색(#2c5a7c)이다.
+ * https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme
+ */
+@import url('https://giscus.app/themes/light.css');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+/* giscus-dark.css 와 짝 — iframe 문서의 color-scheme 을 부모와 맞춘다. */
+:root {
+  color-scheme: light;
+}
+
+main {
+  /* 바탕은 투명 — 블로그 바탕(#e6eef0)이 그대로 비친다 */
+  --color-canvas-default: transparent;
+  --color-canvas-subtle: rgb(255 255 255 / 45%);
+  --color-canvas-inset: #dbe6ea;
+  --color-canvas-overlay: #f4f7f8;
+
+  --color-fg-default: #14263a;
+  --color-fg-muted: #4a667d;
+  --color-fg-subtle: #556f84;
+
+  --color-border-default: rgb(14 30 48 / 14%);
+  --color-border-muted: rgb(14 30 48 / 8%);
+  --color-neutral-muted: rgb(74 102 125 / 18%);
+
+  --color-accent-fg: #2c5a7c;
+  --color-accent-emphasis: #2c5a7c;
+  --color-accent-muted: rgb(44 90 124 / 45%);
+  --color-accent-subtle: rgb(44 90 124 / 10%);
+
+  --color-danger-fg: #a3301f;
+
+  --color-btn-text: #14263a;
+  --color-btn-bg: transparent;
+  --color-btn-border: rgb(14 30 48 / 14%);
+  --color-btn-hover-bg: rgb(44 90 124 / 8%);
+  --color-btn-hover-border: #2c5a7c;
+  --color-btn-active-bg: rgb(44 90 124 / 16%);
+  --color-btn-active-border: #2c5a7c;
+  --color-btn-selected-bg: rgb(255 255 255 / 72%);
+
+  --color-btn-primary-text: #1b4262;
+  --color-btn-primary-bg: rgb(44 90 124 / 8%);
+  --color-btn-primary-border: #2c5a7c;
+  --color-btn-primary-hover-bg: rgb(44 90 124 / 16%);
+  --color-btn-primary-hover-border: #1b4262;
+  --color-btn-primary-selected-bg: rgb(44 90 124 / 16%);
+  --color-btn-primary-disabled-text: rgb(44 90 124 / 50%);
+  --color-btn-primary-disabled-bg: transparent;
+  --color-btn-primary-disabled-border: rgb(44 90 124 / 25%);
+
+  --color-segmented-control-bg: rgb(255 255 255 / 45%);
+  --color-segmented-control-button-bg: #f4f7f8;
+  --color-segmented-control-button-selected-border: rgb(44 90 124 / 45%);
+  --color-action-list-item-default-hover-bg: rgb(44 90 124 / 8%);
+
+  --color-scale-gray-7: rgb(255 255 255 / 72%);
+  --color-scale-blue-8: rgb(44 90 124 / 16%);
+
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}

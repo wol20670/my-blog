@@ -1,0 +1,7 @@
+# Chirpy 의 ko-KR 로케일에 키만 더한다.
+# Jekyll(4.3+)은 테마의 _data 와 이 파일을 deep merge 하므로 나머지 문자열은 gem 원본이 그대로 쓰인다.
+#
+# 탭 이름은 사이드바·breadcrumb·브라우저 탭 제목이 모두 tabs.<파일명> 으로 찾는다.
+# 특히 <title> 은 fallback 없이 여기서만 찾기 때문에 키가 없으면 제목이 비어 버린다.
+tabs:
+  guestbook: 방명록

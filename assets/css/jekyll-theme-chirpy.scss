@@ -1377,6 +1377,7 @@ footer {
      _layouts/archives.html   → .wuwa-log     (연도별 기록 로그)
      _layouts/about.html      → .wuwa-profile (정보 탭 — 공명자 상세)
      _includes/search-*.html  → .wuwa-hit     (검색 결과)
+     _layouts/guestbook.html  → .wuwa-guestbook (방명록)
    각 파일 주석에 "왜 그렇게 짰는지"가 적혀 있다.
 ------------------------------------------------------------------ */
 
@@ -1990,6 +1991,56 @@ a.wuwa-cell:focus-visible {
   #search-hints .post-tag {
     corner-shape: bevel;
   }
+}
+
+/* 방명록 (_layouts/guestbook.html).
+   카드를 씌우지 않는다 — 머리말 아래 해어라인 하나로 영역만 나눈다.
+   글 목록 영역은 giscus iframe 이라 여기서 손댈 수 없다.
+   iframe 안의 색은 assets/css/giscus-dark.css · giscus-light.css 가 맡는다. */
+/* Chirpy 가 h1 위에 주는 여백(2rem, 850px 이상 3rem)을 보조 제목 위로 옮긴다.
+   그대로 두면 GUESTBOOK 이 상단바 선에 붙고 제목과는 멀어진다.
+   850px 미만에서는 Chirpy 가 h1 을 숨기고 상단바에 제목을 띄운다. */
+.wuwa-guestbook__head {
+  margin-bottom: 2rem;
+  padding: 2rem 0 1.5rem;
+  border-bottom: 1px solid var(--wuwa-line);
+}
+
+@media (min-width: 850px) {
+  .wuwa-guestbook__head {
+    padding-top: 3rem;
+  }
+}
+
+.wuwa-guestbook__head h1 {
+  margin-top: 0;
+}
+
+.wuwa-guestbook__intro p {
+  margin: 0 0 0.35rem;
+}
+
+.wuwa-guestbook__intro p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--wuwa-muted);
+}
+
+/* iframe 이 높이를 잡기 전에 아래 푸터가 튀어 오르지 않게 */
+.wuwa-guestbook__board {
+  min-height: 12rem;
+}
+
+.wuwa-guestbook__status {
+  margin: 0;
+  padding: 1rem 0;
+  color: var(--wuwa-muted);
+}
+
+.wuwa-guestbook__status a {
+  color: var(--wuwa-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 
