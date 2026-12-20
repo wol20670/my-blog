@@ -1,0 +1,18 @@
+{%- comment -%}
+  Chirpy v7.6.0 _includes/favicons.html 에 버전 꼬리표(?v=)만 붙였다.
+
+  파비콘은 파일 이름이 같으면 브라우저가 옛 아이콘을 아주 오래 붙잡고 있어서,
+  아이콘을 바꿀 때는 favicon_version 을 새 값으로 올려 주소를 바꾼다.
+  (2026-12-20: Chirpy 기본 아이콘 → blog-mirror "_<" 아이콘)
+{%- endcomment -%}
+
+{% capture favicon_path %}{{ '/assets/img/favicons' | relative_url }}{% endcapture %}
+{% assign favicon_version = '20261220' %}
+
+<link rel="icon" type="image/png" href="{{ favicon_path }}/favicon-96x96.png?v={{ favicon_version }}" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="{{ favicon_path }}/favicon.svg?v={{ favicon_version }}">
+<link rel="shortcut icon" href="{{ favicon_path }}/favicon.ico?v={{ favicon_version }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ favicon_path }}/apple-touch-icon.png?v={{ favicon_version }}">
+{% if site.pwa.enabled %}
+  <link rel="manifest" href="{{ favicon_path }}/site.webmanifest?v={{ favicon_version }}">
+{% endif %}

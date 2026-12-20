@@ -703,7 +703,9 @@ input:focus-visible,
 }
 
 #sidebar .site-title {
-  letter-spacing: 0.04em;
+  font-size: 1.25rem;
+  letter-spacing: -0.025em;
+  word-break: keep-all;
 }
 
 /* 제목 앞 금색 마름모.
