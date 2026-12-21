@@ -197,7 +197,7 @@ TTL(Time To Live)은 캐시 값이 살아 있는 시간이다. Caffeine 설정�
 public Caffeine<Object, Object> caffeine() {
     return Caffeine.newBuilder()
             .maximumSize(100)                           // 최대 100개
-            .expireAfterWrite(Duration.ofSeconds(30))   // TTL : 저장하고 30초가 지나면 만료
+            .expireAfterWrite(Duration.ofSeconds(10))   // TTL : 저장하고 10초가 지나면 만료
             .scheduler(Scheduler.systemScheduler())     // 만료 시각에 바로 정리
             .removalListener((key, value, cause) ->
                     log.info("[캐시 삭제] key={}, cause={}", key, cause));
