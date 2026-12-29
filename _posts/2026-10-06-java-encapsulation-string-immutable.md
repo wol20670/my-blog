@@ -4,7 +4,7 @@ title: "trim()을 불렀는데 공백이 그대로였다: 캡슐화한 Monster�
 date: 2026-10-06 10:08:00 +0900
 description: "객체 수업 첫 주에 String 메서드와 캡슐화를 배웠다. 실습 코드를 다시 돌려 보니 trimStr.trim()을 호출했는데 출력에는 공백이 그대로였다. String은 자기 값을 바꾸지 않고 새 문자열을 돌려주기 때문이다. 같은 주에 Monster의 hp를 setter와 private으로 지킨 캡슐화 실습과 나란히 놓고, '값을 바꾸는 방법을 메서드로 제한하는 것'과 '아예 바꿀 수 없게 만드는 것'의 차이를 정리했다."
 categories: [Exploration]
-tags: [java, encapsulation, string, immutable]
+tags: [java]
 ---
 
 ## 들어가며

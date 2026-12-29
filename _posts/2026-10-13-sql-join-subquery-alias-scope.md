@@ -4,7 +4,7 @@ title: "서브쿼리 안의 e.manager_id는 누구의 e일까: JOIN과 서브쿼
 date: 2026-10-13 17:39:00 +0900
 description: "MySQL 둘째 날 JOIN과 서브쿼리를 배우고 사원 DB로 실습했다. LEFT/RIGHT JOIN으로 짝 없는 행을 찾는 패턴, 체인에서 LEFT를 유지해야 하는 이유, 스칼라·다중 컬럼·FROM 절 서브쿼리를 정리했다. 그러다 관리자 여부를 구하는 CASE 쿼리에서 서브쿼리 안의 e.manager_id가 바깥 쿼리의 e를 가리켜 의도와 다른 상관 서브쿼리가 된다는 점을 발견했다."
 categories: [Exploration]
-tags: [mysql, sql, join, subquery, null]
+tags: [sql]
 ---
 
 ## 들어가며

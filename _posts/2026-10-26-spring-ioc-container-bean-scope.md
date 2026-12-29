@@ -4,7 +4,7 @@ title: "프로토타입이라고 이름 붙인 Bean은 싱글톤이었다: IoC �
 date: 2026-10-26 15:29:00 +0900
 description: "Spring Core 첫 수업에서 결제 서비스 예제로 IoC 컨테이너를 배웠다. new로 구현체를 직접 만들던 코드를 인터페이스와 @Configuration으로 옮기고, Bean 스코프를 확인하는 실습까지 했다. 정리하며 다시 실행해 보니 'proto' Bean에도 @Scope(\"singleton\")이 붙어 있어서 프로토타입 시연이 실제로는 싱글톤이었다. 스코프를 고친 결과와 함께, 싱글톤 Bean에 상태를 두면 왜 위험한지, @Configuration 클래스가 왜 프록시인지 정리했다."
 categories: [Exploration]
-tags: [java, spring, ioc, bean-scope, singleton]
+tags: [spring]
 ---
 
 ## 들어가며

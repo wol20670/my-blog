@@ -4,7 +4,7 @@ title: "로그는 Loki에 도착했는데 JSON이 아니었다: 한 칸 밖에 �
 date: 2026-12-24 10:30:00 +0900
 description: "Logback의 JsonLayout 설정을 appender 밖에 두었더니 앱은 정상으로 뜨고 로그도 전송되는데 본문만 일반 텍스트였다. 배너 위 WARN 두 줄에서 원인을 찾고, MDC와 TaskDecorator로 @Async 스레드까지 requestId를 이은 뒤 LogQL로 확인한 과정을 정리했다."
 categories: [Troubleshooting]
-tags: [java, spring-boot, observability, loki, logback, mdc]
+tags: [spring, observability]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "setInterval(fn, 1000)은 정말 1초마다 실행될까: 밀리는 Node,
 date: 2026-11-20 13:39:00 +0900
 description: "타이머 실습의 배달 카운트다운을 시각과 함께 찍어 보니, Node에서는 tick이 1015, 2018, 3020, 4033ms로 조금씩 밀렸고 그 때문에 3초 치킨 타이머가 세 번째 tick을 앞질렀다. 같은 코드를 브라우저에서 돌리면 밀림이 쌓이지 않았다. 콜백이 1초보다 오래 걸리는 경우까지 재 보니 setInterval은 밀린 tick을 몰아서 실행하지 않았고, 재귀 setTimeout은 간격을 보장하는 대신 주기가 더 길어졌다."
 categories: [Exploration]
-tags: [javascript, asynchronous, timer, event-loop]
+tags: [javascript, asynchronous]
 mermaid: true
 ---
 

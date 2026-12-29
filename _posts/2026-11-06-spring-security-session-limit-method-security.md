@@ -4,7 +4,7 @@ title: "비어 있던 TODO 두 개: equals 없는 UserDetails와 걸리지 않�
 date: 2026-11-06 11:39:00 +0900
 description: "Spring Security 실습에서 URL 단위 권한(authorizeHttpRequests), 메서드 단위 권한(@PreAuthorize), 한 계정 동시 접속 1개 제한(maximumSessions)을 설정했다. TODO를 다 채운 줄 알았는데 두 개가 비어 있었다. 그 결과 USER 계정이 'ADMIN 권한 확인 완료!' 화면을 봤고, 같은 계정이 두 브라우저에서 동시에 로그인했고, 관리자 화면의 활성 사용자 수는 실제 2명을 4명으로 셌다. 에러는 하나도 나지 않았다. 두 TODO를 채워 다시 실행한 결과까지 정리했다."
 categories: [Exploration]
-tags: [java, spring, spring-security, authorization, session]
+tags: [spring, security]
 ---
 
 ## 들어가며

@@ -4,7 +4,7 @@ title: "주석 하나가 규칙 두 개를 살리고 하나를 죽였다: CSS �
 date: 2026-09-03 09:29:00 +0900
 description: "CSS 첫 이틀 동안 태그·아이디·클래스 선택자부터 속성, 자손/후손, 반응, 구조, 부정, 문자 선택자와 우선순위까지 배웠다. 실습 페이지를 브라우저로 열어 실제로 적용된 규칙과 계산된 스타일을 확인했더니, 주석 안에 주석을 넣은 탓에 끄려던 ::first-letter는 켜지고 켜 두려던 ::selection은 사라져 있었다. 속성 선택자 6개를 걸어 둔 div 4개는 전부 마지막 규칙의 orchid 하나로 칠해졌고, font: 60px bold의 bold는 굵기가 아니라 글꼴 이름이 됐다."
 categories: [Exploration]
-tags: [css, selector, specificity]
+tags: [html-css]
 ---
 
 ## 들어가며

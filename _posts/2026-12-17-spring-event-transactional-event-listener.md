@@ -4,7 +4,7 @@ title: "이벤트로 바꿨는데 왜 아직 롤백될까: @EventListener에서 
 date: 2026-12-17 10:40:00 +0900
 description: "결제가 수강 승인과 알림을 직접 호출하던 코드를 스프링 이벤트로 바꿨다. 코드 의존성은 사라졌지만 알림이 실패하면 결제는 여전히 롤백됐다. @EventListener가 같은 스레드, 같은 트랜잭션에서 동기로 돈다는 걸 확인하고, @TransactionalEventListener로 커밋 이후에 실행되게 바꿨다. 그런데 커밋 뒤의 리스너에서 DB를 바꾸려면 REQUIRES_NEW가 필요했다. 그 이유를 TransactionSynchronization 문서로 정리했다."
 categories: [Exploration]
-tags: [java, spring, spring-event, transaction, propagation]
+tags: [spring, transaction]
 mermaid: true
 ---
 

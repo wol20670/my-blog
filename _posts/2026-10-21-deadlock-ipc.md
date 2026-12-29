@@ -4,7 +4,7 @@ title: "열쇠가 두 개가 되면 멈추고, 메모리를 나누지 않으면 
 date: 2026-10-21 17:20:00 +0900
 description: "서블릿으로 스레드와 프로세스를 정리한 다음, 남겨 둔 두 질문을 이어서 파고들었다. 락이 두 개가 되면 왜 스레드가 영원히 멈추는지, 메모리를 공유하지 않는 프로세스끼리는 어떻게 데이터를 주고받는지. 결국 둘 다 '무엇을 공유하는가'라는 질문으로 돌아온 기록."
 categories: [Exploration]
-tags: [thread, process, deadlock, ipc, socket]
+tags: [concurrency]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "TypeScript 첫걸음: 타입은 컴파일 시점에만 존재한다"
 date: 2026-11-30 09:00:00 +0900
 description: "JavaScript의 동적 타입 때문에 10 + '20'이 '1020'이 되는 문제를 TypeScript의 정적 타입으로 막는 것부터 시작했다. 그런데 실험해보니 tsx는 타입 에러가 있어도 그대로 실행되고, tsc도 에러를 내면서 JS 파일은 만들어냈다. 타입 검사와 실행이 분리되어 있다는 점, 그리고 tsconfig의 moduleDetection이 왜 필요한지 정리했다."
 categories: [Exploration]
-tags: [typescript, tsc, tsconfig, static-typing]
+tags: [typescript]
 mermaid: true
 ---
 

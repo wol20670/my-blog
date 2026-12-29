@@ -4,7 +4,7 @@ title: "FK를 int 대신 객체로 들고 있으면 — 편해지는 만큼 DAO�
 date: 2026-10-21 09:30:00 +0900
 description: "DTO에서 외래키를 int 번호가 아니라 그 테이블의 DTO 객체로 잡는 방법을 배웠다. 팀 프로젝트의 주문 DTO에 적용해 보면 어떤 필드가 사라질지 골라 보다가, 필드 기본값과 NullPointerException을 거쳐 '그 객체를 누가 채우는가'라는 질문에 도착한 기록."
 categories: [Exploration]
-tags: [java, dto, jdbc, foreign-key, null-pointer-exception]
+tags: [java, sql, architecture]
 mermaid: true
 ---
 

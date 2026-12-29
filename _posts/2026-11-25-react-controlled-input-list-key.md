@@ -4,7 +4,7 @@ title: "React state는 고치지 않고 바꿔 끼운다: 제어 컴포넌트, �
 date: 2026-11-25 11:20:00 +0900
 description: "props와 state 다음으로 이벤트 처리와 반복 렌더링을 실습했다. 회원가입 폼에서 input을 state에 묶는 제어 컴포넌트를, 이름 목록에서 map·filter와 key를 다뤘다. 두 실습 모두 '객체와 배열 state는 수정하지 않고 새로 만들어 교체한다'는 규칙으로 이어졌고, 그 이유가 React의 변경 감지 방식에 있다는 걸 정리했다. 쉼표 하나로 폼 전체가 멈춘 일과 초기화 버튼이 input을 못 비운 이유도 함께 기록했다."
 categories: [Exploration]
-tags: [react, state, form-event, controlled-component, key]
+tags: [react]
 mermaid: true
 ---
 

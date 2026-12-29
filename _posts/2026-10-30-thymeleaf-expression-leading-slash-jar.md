@@ -4,7 +4,7 @@ title: "IDE에선 되는데 jar에선 500: 타임리프 뷰 이름 앞의 슬래
 date: 2026-10-30 11:47:00 +0900
 description: "타임리프 실습 템플릿에는 주석이 빽빽했다. 주석에 적힌 동작을 하나씩 실제로 돌려 확인하다가 '뷰 이름 앞에 /를 붙이면 jar로 배포했을 때 템플릿을 못 찾을 수 있다'는 한 줄에서 멈췄다. bootRun과 java -jar로 같은 코드를 띄워 보니 정말 200과 500으로 갈렸고, 원인은 templates//lecture/... 경로를 파일 시스템은 받아 주고 jar는 받아 주지 않는 데 있었다."
 categories: [Exploration]
-tags: [spring, thymeleaf, spring-boot, executable-jar]
+tags: [spring, spring-mvc, deploy]
 mermaid: true
 ---
 

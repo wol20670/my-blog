@@ -4,7 +4,7 @@ title: "SQL은 쓴 순서대로 실행되지 않는다: 실행 순서로 다시 
 date: 2026-10-12 14:31:00 +0900
 description: "MySQL 첫날 SELECT, ORDER BY, WHERE, DISTINCT, LIMIT, GROUP BY, HAVING을 하나씩 배웠다. 따로 외우면 헷갈리던 규칙들이 FROM부터 LIMIT까지의 논리적 실행 순서 하나로 설명된다는 걸 정리했다. 그 과정에서 ORDER BY '연산결과'처럼 따옴표로 쓴 별칭이 정렬을 하지 않는다는 점과, IS NULL 정렬이 값 정렬까지 해주지는 않는다는 점도 다시 확인했다."
 categories: [Exploration]
-tags: [mysql, sql, select, group-by, null]
+tags: [sql]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "서버 밖에서 서버 안을 보는 창: Spring Boot Actuator의 healt
 date: 2026-12-22 10:00:00 +0900
 description: "LMS 서버에 Actuator를 붙이고 관리 포트를 분리했다. health에 외부 결제 시스템 상태를 더하고, 코드 한 줄 없이 나오는 메트릭으로 요청 수·응답 시간·@Async 스레드를 확인하고, 재시작 없이 로그 레벨을 바꿔 봤다. 무엇을 열고 무엇을 닫을지, 숫자가 실제로 무엇을 말해 주는지 정리했다."
 categories: [Exploration]
-tags: [java, spring-boot, actuator, observability, micrometer]
+tags: [spring, observability]
 mermaid: true
 ---
 

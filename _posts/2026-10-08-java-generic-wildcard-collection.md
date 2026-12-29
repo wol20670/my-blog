@@ -4,7 +4,7 @@ title: "? super Bunny인데 왜 Rabbit으로 꺼내질까: 제네릭 와일드�
 date: 2026-10-08 10:19:00 +0900
 description: "Rabbit → Bunny → DrunkenBunny 계층으로 제네릭 상한 제한과 와일드카드(PECS)를 배우고, List/Set/Map을 실습했다. List<? super Bunny>에서는 Object로만 꺼낼 수 있었는데, RabbitFarm<? super Bunny>에서는 getAnimal().cry()가 그대로 컴파일됐다. 클래스 선언의 T extends Rabbit이 와일드카드와 합쳐진 결과였다. 타입 인자 없이 쓴 raw List가 읽는 순간 ClassCastException을 내는 것, HashSet이 넣은 순서를 지키지 않는 것까지 실행해서 확인했다."
 categories: [Exploration]
-tags: [java, generic, wildcard, collection]
+tags: [java]
 ---
 
 ## 들어가며

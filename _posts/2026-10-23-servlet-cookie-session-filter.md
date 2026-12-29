@@ -4,7 +4,7 @@ title: "쿠키는 값, 세션은 번호표 — Network 탭으로 따라간 쿠�
 date: 2026-10-23 15:30:00 +0900
 description: "쿠키 예제에서 첫 제출은 '없음!', 두 번째 제출에서야 값이 보였다. 그 이유를 요청·응답 헤더로 확인하고, 세션의 JSESSIONID를 지우고 만료시키다가 NullPointerException까지 만났다. 마지막으로 그 검사를 한 곳에 모으는 필터까지 이어서 정리한 기록."
 categories: [Exploration]
-tags: [servlet, cookie, session, filter, null-pointer-exception]
+tags: [java, security]
 mermaid: true
 ---
 

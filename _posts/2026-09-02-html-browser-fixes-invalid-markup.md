@@ -4,7 +4,7 @@ title: "브라우저는 틀린 HTML에 에러를 내지 않는다: 조용히 고
 date: 2026-09-02 10:15:00 +0900
 description: "HTML 첫 수업에서 글자, 목록, 표, 영역, 이미지, 미디어, 링크, 폼 태그를 배우고 오후 내내 작은 페이지 30여 개를 만들었다. 다시 브라우저로 열어 DOM을 확인해 보니, p 안에 넣은 h3와 ul은 p 밖으로 쫓겨나 빈 p가 하나 더 생겼고, </th>로 잘못 닫은 칸들은 전부 td로 남아 있었다. input type=\"datetime\"은 text가 됐고, max=10인 수량 칸에는 10을 넣을 수 없었다. 화면은 멀쩡해 보였지만 브라우저가 고친 결과였다."
 categories: [Exploration]
-tags: [html, dom, form, table]
+tags: [html-css]
 ---
 
 ## 들어가며

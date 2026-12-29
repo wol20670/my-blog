@@ -4,7 +4,7 @@ title: "setTimeout(fn, 0)은 왜 바로 실행되지 않을까 — 콜 스택, �
 date: 2026-11-20 12:00:00 +0900
 description: "떡볶이 가게 비유로 동기/비동기를 배우고, setTimeout으로 '주문 먼저, 조리 완료는 나중' 순서를 확인했다. 그런데 JavaScript는 싱글 스레드라는데 3초 기다리는 일은 누가 하고 있을까? 콜 스택, Web API, 태스크 큐, 이벤트 루프를 따라가며 정리하고, 지연 시간 0과 마이크로태스크까지 생각을 넓혀봤다."
 categories: [Exploration]
-tags: [javascript, asynchronous, event-loop, task-queue, call-stack]
+tags: [javascript, asynchronous]
 mermaid: true
 ---
 

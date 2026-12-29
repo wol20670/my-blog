@@ -4,7 +4,7 @@ title: "TypeScript 유니온과 인터섹션: |는 쓸 수 있는 게 줄고, &�
 date: 2026-11-30 10:30:00 +0900
 description: "A | B(유니온)와 A & B(인터섹션)를 배우고 User | null로 로그인 여부를 처리하는 예제를 실습했다. 유니온을 '합치기'라고 배웠는데, 실제로는 쓸 수 있는 속성이 공통 속성으로 줄어들고, 인터섹션은 속성이 늘어나며 충돌하면 never가 됐다. 이름과 반대처럼 느껴지는 이유를 값의 집합으로 정리했다."
 categories: [Exploration]
-tags: [typescript, union-type, intersection-type, type-narrowing, null-check]
+tags: [typescript]
 mermaid: true
 ---
 

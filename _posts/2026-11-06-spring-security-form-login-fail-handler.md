@@ -4,7 +4,7 @@ title: "로그인 실패 메시지가 남의 것으로 바뀌었다: 폼 로그�
 date: 2026-11-06 11:38:00 +0900
 description: "Spring Security 세션 로그인 실습에서 UserDetailsService, UserDetails, PasswordEncoder, 성공·실패 핸들러를 채워 넣었다. 다시 실행해 보니 '존재하지 않는 아이디' 분기는 한 번도 타지 않았고, 잠긴 계정은 올바른 비밀번호로도 잠김 메시지를 받았다. 그리고 잠긴 계정 요청과 없는 아이디 요청을 동시에 섞어 보내자 600건 중 10건 넘게 서로의 실패 메시지를 받았다. 싱글톤 실패 핸들러의 필드를 요청마다 바꾸던 setDefaultFailureUrl이 원인이었다."
 categories: [Exploration]
-tags: [java, spring, spring-security, authentication, singleton]
+tags: [spring, security]
 mermaid: true
 ---
 

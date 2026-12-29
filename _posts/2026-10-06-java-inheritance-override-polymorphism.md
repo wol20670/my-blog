@@ -4,7 +4,7 @@ title: "경찰차는 달리는데 isRunning()은 false였다: 상속, 오버라�
 date: 2026-10-06 14:51:00 +0900
 description: "Car를 상속한 CapsCar, Animal을 상속한 Raccoon과 Koala로 상속, 오버라이딩, 다형성, 인터페이스를 배웠다. 실행해 보니 CapsCar는 run()을 오버라이드하며 super.run()을 주석 처리해서, 달리고 있다고 출력하면서도 부모의 isRunning()은 false였다. soundHorn()까지 오버라이드해서 드러나지 않았을 뿐이었다. 부모 타입 변수를 자식으로 캐스팅할 때의 ClassCastException과, Java 8 이후 인터페이스의 default 메서드까지 정리했다."
 categories: [Exploration]
-tags: [java, inheritance, override, polymorphism, interface]
+tags: [java]
 ---
 
 ## 들어가며

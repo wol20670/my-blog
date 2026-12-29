@@ -4,7 +4,7 @@ title: "byte 127에 1을 더했더니 -128이 나왔다 — 두 개의 +1을 구
 date: 2026-09-28 15:00:00 +0900
 description: "127 + 1은 128이어야 하는데 Java는 -128을 출력했다. 범위는 언어가 정한다고 생각했고, 당연히 -127~127일 줄 알았고, 2의 보수의 +1과 덧셈의 +1을 같은 것으로 봤다. 세 가지 착각을 하나씩 걷어낸 기록."
 categories: [Exploration]
-tags: [java, byte, twos-complement, overflow, type-casting]
+tags: [java]
 mermaid: true
 ---
 

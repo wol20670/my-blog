@@ -4,7 +4,7 @@ title: "preview 배포가 production DB에 쓰고 있었다 — 값을 못 보�
 date: 2026-09-21 13:40:00 +0900
 description: "문서에는 production과 integration이 분리돼 있다고 적혀 있었다. 콘솔을 열어 보니 Neon 프로젝트는 하나였다. 사용자가 쓰고 있는 DB를 무중단으로 갈라내고, 접속 문자열을 한 글자도 보지 못한 채 그게 맞는지 증명한 이야기."
 categories: [Troubleshooting]
-tags: [neon, vercel, postgresql, migration]
+tags: [deploy, sql]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "서블릿 객체는 하나인데 요청은 여러 개 — 콘솔 로그�
 date: 2026-10-21 16:30:00 +0900
 description: "서블릿 생명주기 예제를 새로고침하다가 생성자는 한 번, service()는 매번 찍히는 걸 봤다. 객체가 하나라면 동시에 들어온 요청은 누가 처리할까? 스레드 이름, 작업 관리자의 PID, 필드와 지역 변수, synchronized까지 하나씩 확인하며 따라간 기록."
 categories: [Exploration]
-tags: [java, servlet, thread, process, synchronized]
+tags: [java, concurrency]
 mermaid: true
 ---
 

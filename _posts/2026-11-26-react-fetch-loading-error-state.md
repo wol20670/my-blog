@@ -4,7 +4,7 @@ title: "useEffect로 fetch하기, 그리고 fetch가 404에서 에러를 안 던
 date: 2026-11-26 10:20:00 +0900
 description: "useEffect 안에서 회원 목록 API를 불러오는 실습을 했다. TODO는 금방 끝났는데, 다시 보니 요청이 실패하면 '불러오는 중...'에서 영원히 멈추고, 빈 배열과 로딩 상태도 구분이 안 됐다. fetch가 404/500에서 reject하지 않는다는 걸 직접 확인하고 loading/error state로 정리했다."
 categories: [Exploration]
-tags: [react, use-effect, fetch, async-await, error-handling]
+tags: [react, asynchronous]
 mermaid: true
 ---
 

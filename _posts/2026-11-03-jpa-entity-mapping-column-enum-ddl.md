@@ -4,7 +4,7 @@ title: "@Column은 테이블을 만들 때의 이야기였다: 무시된 DEFAULT
 date: 2026-11-03 11:29:00 +0900
 description: "JPA 엔티티 매핑 수업에서 @Column의 nullable, unique, length, columnDefinition과 @Enumerated를 배웠다. ddl-auto: create로 Hibernate가 만든 DDL을 확인하고, 각 옵션이 실행 중에도 데이터를 막아 주는지 실험했다. columnDefinition의 default 'Y'는 JPA로 저장하면 적용되지 않아 NULL이 들어갔다. 수업 주석이 숙제로 남긴 ORDINAL 실험에서는 enum 순서만 바꿨는데 관리자로 저장한 회원이 에러 없이 일반 회원으로 읽혔다."
 categories: [Exploration]
-tags: [java, jpa, entity, hibernate, enum]
+tags: [jpa, sql]
 ---
 
 ## 들어가며

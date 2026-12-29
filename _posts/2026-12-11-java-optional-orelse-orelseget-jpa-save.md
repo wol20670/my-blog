@@ -4,7 +4,7 @@ title: "orElse와 orElseGet, 성능이 아니라 부작용의 문제였다: JPA 
 date: 2026-12-11 09:10:00 +0900
 description: "방문 기록을 찾고 없으면 새로 저장하는 코드에 orElseGet을 썼다. 흔히 orElseGet은 '불필요한 객체 생성을 줄이는 성능 최적화'로 설명되는데, 정말 그런지 orElse(save), orElse(new) 후 조건부 save, orElseGet(save) 세 가지를 Hibernate 통계와 응답 시간으로 재 봤다. 응답 시간 차이는 없었고, 차이는 고유 키 위반으로 실패하느냐였다."
 categories: [Exploration]
-tags: [java, optional, jpa, lazy-evaluation, hibernate]
+tags: [java, jpa]
 mermaid: true
 ---
 

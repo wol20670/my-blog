@@ -4,7 +4,7 @@ title: "JSX 없이 시작하는 React: createElement가 만드는 건 DOM이 아
 date: 2026-11-23 20:00:00 +0900
 description: "React 첫 수업에서 CDN으로 React를 불러와 React.createElement와 함수형 컴포넌트만으로 화면을 그려봤다. 엘리먼트와 컴포넌트의 차이, createRoot().render()가 하는 일, 그리고 '컴포넌트 이름은 대문자'가 정말 암묵적 규칙일 뿐인지를 따라가 봤다."
 categories: [Exploration]
-tags: [react, react-element, component, virtual-dom]
+tags: [react]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "조건 순서를 바꿨더니 빨라졌다? nanoTime이 잰 건 if가 �
 date: 2026-09-30 11:21:00 +0900
 description: "제어문 수업에서 '자주 참이 되는 조건을 앞에 두면 빠르다'는 걸 System.nanoTime()으로 재 보는 실습을 했다. 다시 돌려 보니 '효율적인 순서' 블록은 25살에게 학생 할인을 주고 있었고, 잰 시간은 타이머 눈금(100ns) 수준이었다. 블록 순서를 뒤집으면 먼저 실행된 쪽이 느리게 나왔다. 조건 순서가 실제로 의미를 가지는 &&/|| 단축 평가를 따로 실험해서 정리했다."
 categories: [Exploration]
-tags: [java, control-flow, short-circuit, microbenchmark]
+tags: [java, performance]
 mermaid: true
 ---
 

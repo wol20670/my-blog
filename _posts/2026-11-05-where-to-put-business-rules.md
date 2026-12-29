@@ -4,7 +4,7 @@ title: "규칙은 어디에 둘까: Service에 쌓이던 if 문을 DTO, Entity, 
 date: 2026-11-05 09:00:00 +0900
 description: "메뉴 관리 미니 프로젝트에서 메뉴 등록 Service에 if 문이 쌓이자 정작 무슨 일을 하는 메서드인지 안 보이기 시작했다. 규칙을 '무엇을 보면 판단할 수 있는가'라는 질문 하나로 DTO, Entity, Policy에 나눠 담고, 그 결과 Service에는 흐름만 남고 도메인 규칙은 스프링 없이 테스트할 수 있게 된 과정을 정리했다. 조회 후 저장 사이의 동시성 한계도 같이 적었다."
 categories: [Exploration]
-tags: [java, spring-boot, jpa, entity, dto, validation]
+tags: [architecture, jpa, spring]
 mermaid: true
 ---
 

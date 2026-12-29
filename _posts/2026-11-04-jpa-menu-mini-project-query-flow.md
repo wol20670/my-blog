@@ -4,7 +4,7 @@ title: "JPA 메뉴 미니 프로젝트: 메뉴 조회, 가격 검색, 카테고�
 date: 2026-11-04 10:00:00 +0900
 description: "TODO로 비어 있는 메뉴 관리 미니 프로젝트에서 메뉴 1건 조회, 가격 검색, 카테고리 조회 기능을 채웠다. JpaRepository 상속, 쿼리 메서드와 @Query native query, Optional.orElseThrow, Entity → DTO 변환, @ResponseBody와 fetch, @RequestParam 검증, @ControllerAdvice까지 정리했다. 검증 메시지가 엉뚱하게 나오던 문제와, SQL 에러가 빈 200 응답으로 숨던 문제도 같이 기록했다."
 categories: [Exploration]
-tags: [java, jpa, spring-boot, spring-data-jpa, dto, entity, validation, native-query]
+tags: [jpa, spring]
 mermaid: true
 ---
 

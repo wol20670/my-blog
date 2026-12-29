@@ -4,7 +4,7 @@ title: "JPA를 배우기 전에, JDBC로 직접 짜 보며 모은 네 가지 불
 date: 2026-11-02 11:40:00 +0900
 description: "JPA 첫 수업은 JPA가 아니라 JDBC 코드로 시작했다. 메뉴를 조회하는 코드를 네 번 짜 보면서 반복되는 코드, SQL에 끌려다니는 개발, 객체와 테이블의 관계 차이, 같은 행인데 다른 객체가 되는 문제를 차례로 만났다. 네 문제가 사실 '객체를 개발자가 직접 new 한다'는 한 지점에서 나온다는 걸 정리하고, 같은 예제를 JPA로 바꿔 1~3번이 어떻게 풀리는지 실행해 본 기록."
 categories: [Exploration]
-tags: [java, jdbc, jpa, orm, spring-boot]
+tags: [jpa, sql]
 mermaid: true
 ---
 

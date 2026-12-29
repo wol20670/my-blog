@@ -4,7 +4,7 @@ title: "남의 테마 위에 CSS 얹기 — 추측한 selector, 충돌한 @keyfr
 date: 2026-09-03 16:20:00 +0900
 description: "Chirpy 테마 블로그에 배운 CSS를 적용하다가 세 번 틀렸다. 테마 소스를 직접 확인하지 않으면 왜 안 되는지, 그리고 목차를 조용히 망가뜨린 이름 충돌 이야기."
 categories: [Troubleshooting]
-tags: [css, scss, jekyll, chirpy, animation]
+tags: [html-css]
 mermaid: true
 ---
 

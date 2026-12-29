@@ -4,7 +4,7 @@ title: "기다리지 않게 만들었더니 생긴 질문들: @Async에서 @Retr
 date: 2026-12-18 09:00:00 +0900
 description: "결제 시스템 응답 3초를 사용자가 기다리지 않도록 @Async로 바꿨다. 그러자 예외는 어디로 가는지, 스레드 풀이 넘치면 어떻게 되는지, 응답이 안 오면 실패로 볼지 같은 질문이 생겼다. 직접 돌려본 로그와 응답 시간으로 @Async, CompletableFuture, @Retryable, @Scheduled가 각각 어떤 문제를 맡는지 정리했다."
 categories: [Exploration]
-tags: [java, spring, asynchronous, thread, retry]
+tags: [spring, asynchronous, concurrency]
 mermaid: true
 ---
 

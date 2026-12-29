@@ -4,7 +4,7 @@ title: "HTML은 누가 만드나: 타임리프(SSR)와 React(CSR), 그리고 Nex
 date: 2026-11-24 21:00:00 +0900
 description: "Spring + 타임리프로 화면을 만들다가 React로 넘어오니 index.html에 빈 div 하나만 있었다. HTML을 서버가 완성해서 보내는 SSR과 브라우저가 JS로 그리는 CSR의 차이를 정리하고, react-router-dom 실습으로 SPA가 정말 새로고침 없이 동작하는지 확인했다. 마지막으로 React(CSR)와 Next.js(SSR)의 렌더링 방식 차이까지 확장해 봤다."
 categories: [Exploration]
-tags: [ssr, csr, spa, react, nextjs]
+tags: [react]
 mermaid: true
 ---
 

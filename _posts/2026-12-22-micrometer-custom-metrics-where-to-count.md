@@ -4,7 +4,7 @@ title: "무엇을, 어디서 셀 것인가: Micrometer 커스텀 메트릭을 �
 date: 2026-12-22 12:24:40 +0900
 description: "LMS 서버에 커스텀 메트릭을 붙였다. Interceptor, AOP, ControllerAdvice, 도메인 코드는 각자 볼 수 있는 것이 달랐다. API는 202로 성공했는데 결제는 실패한 경우를 통해, 운영에 필요한 지표를 어떻게 설계하고 어디서 세야 하는지 정리했다."
 categories: [Exploration]
-tags: [java, spring-boot, observability, micrometer, aop]
+tags: [spring, observability]
 mermaid: true
 ---
 

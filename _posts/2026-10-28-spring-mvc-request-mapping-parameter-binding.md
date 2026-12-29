@@ -4,7 +4,7 @@ title: "@RequestParam은 400을 내고 @ModelAttribute는 null을 넣는다: 요
 date: 2026-10-28 14:05:00 +0900
 description: "Spring Web MVC 첫날, 요청 URL과 HTTP 메서드를 핸들러 메서드에 연결하는 법과 요청 파라미터를 꺼내는 세 가지 방법(WebRequest, @RequestParam, @ModelAttribute)을 배웠다. 다시 실행해 보니 method를 지정하지 않은 @RequestMapping은 DELETE까지 받았고, 검색 폼의 name 속성이 DTO 필드와 달라 @ModelAttribute가 에러 없이 null과 0을 채웠다. 같은 이름 불일치에 @RequestParam은 400을, @ModelAttribute는 침묵을 돌려준다는 차이를 정리했다."
 categories: [Exploration]
-tags: [java, spring, spring-mvc, data-binding]
+tags: [spring, spring-mvc]
 ---
 
 ## 들어가며

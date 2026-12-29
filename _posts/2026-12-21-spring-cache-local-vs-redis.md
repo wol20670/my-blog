@@ -4,7 +4,7 @@ title: "캐시는 붙이는 것보다 지우는 시점이 어렵다: 요구사�
 date: 2026-12-21 09:00:00 +0900
 description: "강좌 목록 조회에 @Cacheable을 붙여 캐시 적중과 미스를 직접 확인했다. 그다음 질문은 '어디에 붙일까'보다 '언제 갱신하고 언제 지울까', '서버가 여러 대면 어떻게 될까'였다. 캐시를 쓰는 이유, 로컬 캐시와 분산 캐시의 선택 기준, Hit/Miss와 갱신/파기, TTL, Redis 분산 캐시의 장단점을 정리했다."
 categories: [Exploration]
-tags: [java, spring, cache, caffeine, redis]
+tags: [spring, performance]
 mermaid: true
 ---
 

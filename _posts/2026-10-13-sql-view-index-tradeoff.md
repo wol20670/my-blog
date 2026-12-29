@@ -4,7 +4,7 @@ title: "뷰는 빨라지지 않고, 인덱스는 공짜가 아니다: 가상 테
 date: 2026-10-13 14:29:00 +0900
 description: "MySQL 둘째 날 뷰와 인덱스를 배웠다. 수업 메모에는 뷰를 쓰는 이유로 편의성, 보안성, 속도가 적혀 있었다. 그런데 MySQL 뷰는 결과를 저장하지 않는 저장된 쿼리라서 속도는 뷰가 주는 이점이 아니라는 점을 정리했다. 인덱스는 EXPLAIN으로 120행 풀 스캔이 1행으로 줄어드는 걸 확인했고, 그 대가인 DML 비용과 인덱스를 못 쓰게 되는 조건을 첫날 쿼리에서 다시 찾아봤다."
 categories: [Exploration]
-tags: [mysql, sql, view, index, explain]
+tags: [sql, performance]
 ---
 
 ## 들어가며

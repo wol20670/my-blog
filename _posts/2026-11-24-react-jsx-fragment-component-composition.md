@@ -4,7 +4,7 @@ title: "JSX는 결국 createElement였다: Fragment, 함수형 컴포넌트, 컴
 date: 2026-11-24 00:20:00 +0900
 description: "createElement로만 화면을 그리던 React 첫 수업에 이어 JSX를 배웠다. Babel이 JSX를 어떤 createElement 호출로 바꾸는지 따라가 보니, '최상위 요소는 하나'라는 규칙과 Fragment, 컴포넌트 이름 대문자 규칙이 모두 같은 이유로 설명됐다. 실습 코드에서 id 오타로 화면이 안 뜨는 문제와 class 속성 경고도 함께 정리했다."
 categories: [Exploration]
-tags: [react, jsx, babel, component, fragment]
+tags: [react]
 mermaid: true
 ---
 

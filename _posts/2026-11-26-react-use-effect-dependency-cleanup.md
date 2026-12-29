@@ -4,7 +4,7 @@ title: "useEffect: 화면을 그린 다음에 할 일과 의존성 배열, 그�
 date: 2026-11-26 09:40:00 +0900
 description: "API 호출처럼 언제 끝날지 모르는 작업을 렌더링에서 떼어내는 useEffect를 배웠다. 의존성 배열을 생략/빈 배열/[count]로 바꿔가며 콘솔 순서를 비교했고, 타이머 실습으로 정리 함수가 없으면 컴포넌트가 사라져도 setInterval이 계속 돈다는 걸 확인했다."
 categories: [Exploration]
-tags: [react, use-effect, dependency-array, cleanup-function, re-rendering]
+tags: [react]
 mermaid: true
 ---
 

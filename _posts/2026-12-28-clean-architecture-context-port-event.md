@@ -4,7 +4,7 @@ title: "물어볼 때는 포트로, 알릴 때는 이벤트로: 수강과 결제
 date: 2026-12-28 10:20:00 +0900
 description: "LMS의 강좌, 수강, 결제를 컨텍스트로 나누고 포트와 이벤트로 이었다. 결제 한 건이 세 스레드를 지나 수강 승인이 되는 과정을 로그로 따라가고, 같은 409가 서로 다른 곳에서 나오는 이유를 살펴봤다. 의존 규칙은 ArchUnit으로 지키는데, 일부러 깨서 정말 잡아내는지도 확인했다."
 categories: [Exploration]
-tags: [java, spring-boot, clean-architecture, spring-event, archunit, asynchronous]
+tags: [architecture, spring, test]
 mermaid: true
 ---
 

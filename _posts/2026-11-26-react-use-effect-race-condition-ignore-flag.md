@@ -4,7 +4,7 @@ title: "포켓몬 도감으로 본 요청 경쟁 상태: 늦게 온 응답을 ig
 date: 2026-11-26 10:40:00 +0900
 description: "useEffect 단원 종합 실습인 포켓몬 도감을 만들었다. id가 바뀔 때마다 PokeAPI를 다시 요청하는데, 버튼을 빠르게 누르면 이전 요청의 응답이 늦게 도착해 최신 데이터를 덮어쓸 수 있다. 화면 쪽의 pokemon.id === id 조건만으로는 왜 부족한지 따라가 보고, 정리 함수와 클로저로 동작하는 ignore 플래그를 정리했다."
 categories: [Exploration]
-tags: [react, use-effect, race-condition, cleanup-function, closure]
+tags: [react, concurrency]
 mermaid: true
 ---
 

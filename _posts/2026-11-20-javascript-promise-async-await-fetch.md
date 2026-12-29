@@ -4,7 +4,7 @@ title: "await는 코드를 동기로 만들지 않는다: 콜백 지옥, Promise
 date: 2026-11-20 13:39:00 +0900
 description: "1초마다 10P씩 적립되는 포인트 예제를 콜백, Promise, async/await 세 방식으로 바꿔 짰다. 수업 메모에는 async/await가 '비동기 처리를 동기 방식으로 동작하게 만든다'고 적었는데, Node로 실행해 보니 await로 6초를 기다리는 동안에도 다음 줄의 코드와 다른 타이머가 계속 실행됐다. 멈춘 건 그 함수 하나뿐이었다. fetch 실습에서는 res가 '문자열 json'이 아니라 Response 객체라는 것, 404에서도 fetch가 에러를 던지지 않는다는 것까지 확인했다."
 categories: [Exploration]
-tags: [javascript, promise, async-await, fetch]
+tags: [javascript, asynchronous]
 ---
 
 ## 들어가며

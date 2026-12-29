@@ -4,7 +4,7 @@ title: "잠갔는데 아직 열려 있다: 늦게 온 세션 응답과 실패한
 date: 2026-12-03 17:12:00 +0900
 description: "매장 PC를 같이 쓰는 서비스에서 원장 PIN을 잠갔는데, 화면에는 'PIN 인증 중' 표시와 전체 연락처가 그대로 남는 문제가 세 번 연달아 나왔다. 늦게 도착한 결제 응답, 잠금 전에 출발한 세션 응답, 잠금 뒤 실패한 다시 읽기. 같은 뿌리를 가진 세 버그를 팀원과 나눠 고친 과정과, 마지막 실패 경로를 막은 방법을 정리했다."
 categories: [Troubleshooting]
-tags: [react, typescript, race-condition, session, fetch]
+tags: [react, concurrency, security]
 mermaid: true
 ---
 

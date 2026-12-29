@@ -4,7 +4,7 @@ title: "확장자 없는 파일 하나에 500이 났다: MultipartFile 업로드
 date: 2026-10-30 11:11:00 +0900
 description: "MVC 셋째 날 MultipartFile로 단일·다중 파일 업로드를 구현했다. 원본 이름 대신 UUID로 저장하고, /uploads/** 요청을 저장 폴더에 연결해 이미지를 다시 보여 줬다. 정리하며 경계 값을 넣어 보니, 확장자 없는 파일이나 파일을 고르지 않은 제출에서 lastIndexOf가 -1을 돌려줘 StringIndexOutOfBoundsException이 났다. 단일 업로드는 IOException만 잡고 있어 500이 됐고, 다중 업로드는 먼저 저장한 파일을 지우는 롤백이 실제로 동작했다."
 categories: [Exploration]
-tags: [spring, spring-mvc, file-upload, multipart]
+tags: [spring, spring-mvc]
 ---
 
 ## 들어가며

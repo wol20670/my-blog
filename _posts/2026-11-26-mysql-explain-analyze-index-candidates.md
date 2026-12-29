@@ -4,7 +4,7 @@ title: "인덱스 후보 다섯 개 중 두 개만 넣은 이유: EXPLAIN ANALYZ
 date: 2026-11-26 12:29:00 +0900
 description: "팀 프로젝트의 성능 점검용 시드(고객 3,000 · 방문 1.9만 · 예약 2만)로 주요 화면 쿼리를 쟀다. 대시보드 쿼리 하나는 19,901행을 읽고 0행을 돌려주고 있었다. 인덱스 후보 다섯 개를 데모 DB에 임시로 걸어 같은 조건으로 다시 잰 결과, 두 개만 효과가 있었고 하나는 오히려 느려졌다. 측정 방법과 넣지 않은 이유까지 정리했다."
 categories: [Troubleshooting]
-tags: [mysql, index, sql, explain, performance]
+tags: [sql, performance]
 mermaid: true
 ---
 

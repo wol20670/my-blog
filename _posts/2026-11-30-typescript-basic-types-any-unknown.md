@@ -4,7 +4,7 @@ title: "TypeScript 기본 타입: any는 검사를 끄고, unknown은 검사를 
 date: 2026-11-30 09:30:00 +0900
 description: "타입 주석과 타입 추론, 배열/튜플/객체 타입, readonly와 선택 속성, 함수 타입을 실습했다. any로 선언한 변수에 toUpperCase()를 호출하니 컴파일은 통과하고 런타임에 TypeError가 났고, 같은 코드를 unknown으로 바꾸니 컴파일 시점에 막혔다. 둘의 차이를 typeof 좁히기와 함께 정리했다."
 categories: [Exploration]
-tags: [typescript, type-inference, any, unknown, type-narrowing]
+tags: [typescript]
 mermaid: true
 ---
 

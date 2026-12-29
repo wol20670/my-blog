@@ -4,7 +4,7 @@ title: "@Around가 예외를 감싸자 catch가 빗나갔다: 횡단 관심사�
 date: 2026-10-27 14:52:00 +0900
 description: "회원 서비스의 모든 메서드에 반복되던 로깅·성능 측정 코드를 AOP로 떼어 냈다. 다섯 가지 Advice가 실제로 어떤 순서로 실행되는지, 컨테이너가 돌려준 MemberService가 왜 프록시인지 실행 결과로 확인했다. 그러다 존재하지 않는 회원을 조회한 테스트에서 예외 메시지 앞에 java.lang.IllegalArgumentException이 붙어 나오는 걸 발견했다. 성능 측정용 @Around가 예외를 RuntimeException으로 감싸서 생긴 일이었고, 그 때문에 타입으로 잡는 catch가 빗나간다는 걸 확인했다."
 categories: [Exploration]
-tags: [java, spring, aop, proxy, try-catch]
+tags: [spring, exception]
 mermaid: true
 ---
 

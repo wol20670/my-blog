@@ -4,7 +4,7 @@ title: "Tailwind로 다시 만들었는데 카드가 세로로 쌓였다: Flex, 
 date: 2026-09-03 12:34:00 +0900
 description: "상품 카드를 Flexbox와 Grid로 배치하고, 호버 효과와 깜빡이는 배지를 직접 CSS로 만든 뒤 같은 화면을 Tailwind 클래스로 다시 만들었다. 직접 쓴 CSS는 카드 세 장이 가로로 놓였는데, Tailwind 버전은 세로로 쌓이고 썸네일이 화면 너비만큼 늘어났다. 페이지가 불러온 건 Tailwind가 아니라 Bootstrap CSS였다. .flex, .w-44는 Bootstrap에 없고 .border, .p-4는 같은 이름이 있어서 일부만 우연히 적용됐다는 걸 계산된 스타일로 확인했다."
 categories: [Exploration]
-tags: [css, flexbox, grid, tailwind]
+tags: [html-css]
 ---
 
 ## 들어가며

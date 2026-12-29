@@ -4,7 +4,7 @@ title: "TypeScript 타입 별칭: DTO 같지만 DTO는 아니다"
 date: 2026-11-30 10:00:00 +0900
 description: "같은 객체 구조를 여러 곳에서 반복해 적는 문제를 type 별칭으로 해결했다. 수업에서는 Java의 DTO 같은 역할이라고 배웠는데, 실험해보니 변수에 담은 객체는 속성이 하나 더 있어도 그대로 대입되고 객체 리터럴만 막혔다. 이름이 아니라 모양으로 타입을 비교하는 구조적 타이핑을 정리했다."
 categories: [Exploration]
-tags: [typescript, type-alias, structural-typing, dto]
+tags: [typescript]
 ---
 
 ## 들어가며

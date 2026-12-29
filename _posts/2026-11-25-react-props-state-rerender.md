@@ -4,7 +4,7 @@ title: "props는 createElement의 두 번째 인자, state는 렌더링마다 �
 date: 2026-11-25 00:30:00 +0900
 description: "JSX 다음 수업에서 props와 state를 배웠다. props가 createElement의 두 번째 인자라는 걸 따라가 보니 children과 구조 분해 할당이 자연스럽게 이해됐고, state는 '렌더링마다 고정된 스냅샷'이라는 관점으로 보니 setCount(count + 1)을 세 번 불러도 1만 오르는 이유가 설명됐다. 실습 중 화면이 통째로 안 뜬 ReferenceError와 Too many re-renders 에러도 함께 정리했다."
 categories: [Exploration]
-tags: [react, props, state, use-state, re-rendering]
+tags: [react]
 mermaid: true
 ---
 

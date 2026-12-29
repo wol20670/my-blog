@@ -4,7 +4,7 @@ title: "DTO는 왜 Entity로 옮겨 담아야 할까: Service에서 Repository, 
 date: 2026-11-03 11:00:00 +0900
 description: "회원 등록 코드에서 Service가 DTO를 Entity로 바꾸고 Repository가 EntityManager에 넘기는 흐름이 잘 안 잡혔다. member 객체 하나를 따라가다가 이름과 비밀번호가 뒤바뀐 채 저장되는 버그를 찾았고, 왜 컴파일러가 못 잡았는지, SQL은 누가 만드는지, IDENTITY 전략에서 INSERT가 언제 나가는지를 직접 실행해서 확인했다."
 categories: [Exploration]
-tags: [java, jpa, dto, entity, spring-boot, transaction]
+tags: [jpa, transaction, architecture]
 mermaid: true
 ---
 

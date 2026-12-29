@@ -4,7 +4,7 @@ title: "에러 페이지는 떴는데 상태 코드는 200이었다: @Controller
 date: 2026-10-29 14:10:00 +0900
 description: "MVC 둘째 날 @ExceptionHandler, @ControllerAdvice로 예외를 처리하고 HandlerInterceptor로 요청 처리 시간을 쟀다. 실습을 다시 띄워 보니 화면은 모두 기대대로 나왔지만 속은 달랐다. 전역 Default 예외 데모는 의도한 배열 예외가 아니라 매핑을 못 찾은 NoResourceFoundException을 잡고 있었고, 없는 URL까지 전부 200으로 응답했다. 인터셉터는 정적 파일 요청에서 매번 NullPointerException을 던지고 있었다. 각각의 원인과 고친 결과를 정리했다."
 categories: [Exploration]
-tags: [spring, spring-mvc, exception-handler, interceptor, http-status]
+tags: [spring, spring-mvc, exception]
 ---
 
 ## 들어가며

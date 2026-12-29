@@ -4,7 +4,7 @@ title: "where id = 99는 실패가 아니었다: 제약 조건이 막는 것과 
 date: 2026-10-13 14:54:00 +0900
 description: "DDL로 제약 조건을 만들고, DML로 일부러 위반해 보고, 계좌이체 예제로 트랜잭션을 배웠다. FK가 고아 데이터를 막는 방식, DROP·TRUNCATE·DELETE의 차이를 정리했다. 그러다 롤백 실습에서 존재하지 않는 계좌로 UPDATE를 해도 에러가 나지 않는다는 점에 주목했다. 실패를 판단하는 건 DB가 아니라 실행하는 쪽이고, 규칙을 DB로 옮기면 그 실패가 에러가 된다는 점을 정리했다."
 categories: [Exploration]
-tags: [mysql, sql, constraint, foreign-key, transaction]
+tags: [sql, transaction]
 mermaid: true
 ---
 

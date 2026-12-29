@@ -4,7 +4,7 @@ title: "메시지는 맞는데 처리가 틀렸다 — catch는 메시지가 아
 date: 2026-10-08 16:00:00 +0900
 description: "예외 처리 예제가 잘 돌아가는 것만 보고 넘어가기 싫어서 사용자 정의 예외를 일부러 엇갈리게 던져봤다. 메시지만 고치면 출력은 멀쩡해 보였지만 엉뚱한 catch 블록이 실행되고 있었다. try-catch-finally부터 checked/unchecked 기준까지 다시 쌓아 올린 기록."
 categories: [Exploration]
-tags: [java, exception, try-catch, checked-exception, custom-exception]
+tags: [java, exception]
 mermaid: true
 ---
 

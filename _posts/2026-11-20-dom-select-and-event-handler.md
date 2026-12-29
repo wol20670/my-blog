@@ -4,7 +4,7 @@ title: "브라우저에 일을 맡기는 법: DOM 요소 취득부터 이벤트 
 date: 2026-11-20 08:40:00 +0900
 description: "JavaScript 문법을 배운 뒤 처음으로 브라우저의 DOM을 다뤘다. getElementById로 중복 id를 가져오면 첫 번째만 잡히고, HTMLCollection에는 forEach가 없었다. 이벤트 핸들러 3가지 등록 방식을 비교하다가 오타 하나로 ReferenceError가 났는데도 document의 클릭 핸들러는 그대로 실행되는 걸 보고 이벤트 전파를 확인했다. 이벤트 객체의 값을 바꾸는 코드가 왜 아무 효과가 없는지도 브라우저에서 직접 확인했다."
 categories: [Exploration]
-tags: [javascript, dom, event-handler, event-object, this-binding]
+tags: [javascript]
 mermaid: true
 ---
 

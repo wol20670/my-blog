@@ -4,7 +4,7 @@ title: "redirect하면 Model은 사라지고, flash 값은 세션을 타고 딱 
 date: 2026-10-29 10:56:00 +0900
 description: "Spring MVC에서 뷰를 반환하는 방법(String, void, ModelAndView)과 forward, redirect의 차이를 배웠다. 실습 코드를 다시 빌드하니 같은 시그니처의 redirect 메서드가 두 개라 컴파일조차 되지 않았다. 고쳐서 실행하며 redirect 뒤에 Model 값이 사라지는 것, RedirectAttributes의 flash 값이 JSESSIONID 세션을 타고 다음 요청에서 한 번만 보이는 것, 그리고 회원가입 뒤 redirect가 새로고침 중복 실행을 막는 이유(PRG)를 확인했다."
 categories: [Exploration]
-tags: [spring, spring-mvc, redirect, session, flash-attribute]
+tags: [spring, spring-mvc]
 mermaid: true
 ---
 

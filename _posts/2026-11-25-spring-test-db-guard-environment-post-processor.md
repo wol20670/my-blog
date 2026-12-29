@@ -4,7 +4,7 @@ title: "테스트가 개발 DB를 건드리고 있었다: OS 환경 변수를 �
 date: 2026-11-25 18:35:00 +0900
 description: "팀 프로젝트의 백엔드 테스트가 .env의 개발 DB를 그대로 쓰고 있었고, 일부 테스트는 모든 매장의 데이터를 바꾸는 메서드를 불렀다. 테스트 전용 application.yaml로 막으려 했지만 Spring에서는 OS 환경 변수가 설정 파일보다 우선해 막히지 않았다. 테스트 전용 EnvironmentPostProcessor로 DB 주소를 가장 앞선 속성으로 고정하고, DB 이름 규칙과 연결 확인으로 실수하면 바로 실패하게 만든 과정을 정리했다."
 categories: [Troubleshooting]
-tags: [spring-boot, test, mysql, docker, environment-variable]
+tags: [spring, test, deploy]
 mermaid: true
 ---
 

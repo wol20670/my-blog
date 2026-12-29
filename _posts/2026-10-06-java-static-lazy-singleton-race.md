@@ -4,7 +4,7 @@ title: "싱글톤인데 인스턴스가 두 개 생겼다: static, final, 그리
 date: 2026-10-06 12:27:00 +0900
 description: "static 키워드, 싱글톤 패턴의 이른 초기화(Eager)와 게으른 초기화(Lazy), final을 배웠다. 실습의 LazySingleton은 getInstance()를 두 번 불러 hashCode가 같은 걸로 싱글톤을 확인했다. 그런데 16개 스레드가 동시에 getInstance()를 부르는 시도를 2000번 해 보니 7번은 인스턴스가 두 개 이상 생겼다. if (lazy == null) 검사와 생성 사이의 틈이 원인이었고, synchronized를 붙이니 0번이 됐다."
 categories: [Exploration]
-tags: [java, static, singleton, final, thread]
+tags: [java, concurrency]
 ---
 
 ## 들어가며

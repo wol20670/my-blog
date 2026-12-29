@@ -4,7 +4,7 @@ title: "같은 객체를 돌려준 건 영속성 컨텍스트였다: 1차 캐시
 date: 2026-11-02 14:30:00 +0900
 description: "JDBC에서 false였던 menu1 == menu2가 JPA에서는 true가 됐다. 그런데 트랜잭션을 빼면 다시 false였다. 그 경계가 영속성 컨텍스트라는 걸 따라가면서, EntityManager를 직접 만들어 1차 캐시, 쓰기 지연, 변경 감지가 SQL을 언제 내보내는지, 그리고 비영속·영속·준영속·삭제·병합 상태에서 엔티티가 어떻게 다뤄지는지 로그로 확인한 기록."
 categories: [Exploration]
-tags: [java, jpa, persistence-context, dirty-checking, entity-lifecycle, transaction]
+tags: [jpa, transaction]
 mermaid: true
 ---
 

@@ -4,7 +4,7 @@ title: "TypeScript 제네릭: 빈 배열의 첫 번째 원소는 T일까?"
 date: 2026-11-30 11:00:00 +0900
 description: "호출할 때 타입이 결정되는 제네릭 함수 test<T>와 getFirst<T>를 실습했다. Java의 List<MemberDTO>와 같은 개념이라 익숙했는데, getFirst에 빈 배열을 넣어보니 반환 타입은 T인데 실제로는 undefined가 나와 런타임 TypeError가 났다. 기본 strict 설정이 배열 인덱스 접근을 낙관적으로 본다는 점과 noUncheckedIndexedAccess를 정리했다."
 categories: [Exploration]
-tags: [typescript, generic, type-inference, strict-mode]
+tags: [typescript]
 ---
 
 ## 들어가며

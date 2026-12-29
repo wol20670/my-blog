@@ -4,7 +4,7 @@ title: "flush만 하고 닫지 않은 파일은 지워지지 않았다: FileWrit
 date: 2026-10-08 16:25:00 +0900
 description: "예외 처리 다음 시간에 FileWriter와 FileReader로 파일 입출력을 배웠다. 실습 코드는 flush()만 하고 close()는 하지 않았다. 실험해 보니 flush도 close도 하지 않으면 JVM이 끝난 뒤에도 파일이 0바이트였고, flush만 한 파일은 내용은 저장됐지만 Windows에서 삭제되지 않았다. 읽기만 한 FileReader도 닫지 않으면 파일을 붙잡고 있었다. try-with-resources로 바꾸자 두 문제가 함께 사라졌다."
 categories: [Exploration]
-tags: [java, file-io, try-catch, try-with-resources]
+tags: [java, exception]
 ---
 
 ## 들어가며

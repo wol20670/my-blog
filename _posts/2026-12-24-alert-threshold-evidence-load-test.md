@@ -4,7 +4,7 @@ title: "알람의 임계점은 어디서 오는가: 장애를 직접 내며 확�
 date: 2026-12-24 11:40:00 +0900
 description: "LMS 서버에 결제 거절, 결제 몰림, 큐 초과, 서버 종료를 차례로 일으키고 알람이 볼 값이 어떻게 움직이는지 쟀다. 임계점의 근거와 알람마다 보이는 것과 안 보이는 것, 그리고 부하 전에 이미 찍혀 있던 ERROR 1건의 정체, Grafana 알람이 실제로 울리고 풀리기까지 걸린 시간을 정리했다."
 categories: [Exploration]
-tags: [java, spring-boot, observability, prometheus, loki, grafana, k6]
+tags: [observability, test, performance]
 mermaid: true
 ---
 
