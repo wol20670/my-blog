@@ -365,8 +365,8 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
 .posts { max-width: var(--page); margin-inline: auto; padding: calc(22 * var(--u)) calc(57 * var(--u)) calc(64 * var(--u)); color: var(--text);
   h2 { align-items: center; margin: 0; font-size: calc(55 * var(--u)); line-height: 1.3; gap: calc(22 * var(--u)); letter-spacing: -0.03em; &::before { width: calc(29 * var(--u)); } }
   ol { margin: calc(14 * var(--u)) 0 0; padding: 0; list-style: none; }
-  li + li { border-top: 1px solid var(--line-strong); }
-  li a {
+  ol > li + li { border-top: 1px solid var(--line-strong); }
+  ol > li > a {
     display: grid;
     grid-template-columns: calc(207 * var(--u)) minmax(0, 1fr) calc(196 * var(--u)) calc(22 * var(--u));
     column-gap: calc(12 * var(--u));
@@ -386,10 +386,17 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
 .posts-cat { font: 400 calc(21.5 * var(--u)) / 1.3 var(--serif); }
 :root[data-bs-theme='dark'] .posts time { color: var(--accent); }
 
-.pagination { justify-content: center; gap: 6px; margin: calc(34 * var(--u)) 0 0 !important; font-family: var(--serif);
-  .page-item .page-link { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); font-size: 18px; &:hover { color: var(--accent); background: none; } }
-  .page-item.active .page-link { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
-  .page-item.disabled { cursor: default; opacity: 0.45; }
+.pagination { justify-content: center; gap: 4px; margin: calc(34 * var(--u)) 0 0 !important; font-family: var(--serif); font-size: 18px; line-height: 1; font-variant-numeric: lining-nums tabular-nums;
+  /* 테마의 .active, .disabled, :hover 규칙보다 우선하도록 li 를 붙인다 */
+  li.page-item.page-item { margin: 0; opacity: 1;
+    .page-link { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); font-size: inherit; line-height: 1; }
+    a.page-link:hover { color: var(--accent); background: none; box-shadow: none; }
+    i { font-size: 15px; }
+    &.active .page-link { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+    &.disabled .page-link { color: var(--muted); }
+    &.disabled a.page-link { opacity: 0.45; }
+  }
+  .page-index { min-width: 64px; text-align: center; }
 }
 
 /* ---- 글 상단 ---- */
@@ -578,7 +585,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   .posts { padding: 14px 20px 36px;
     h2 { font-size: 27px; gap: 7px; &::before { width: 20px; } }
     ol { margin-top: 6px; border-top: 1px solid var(--line); }
-    li a { grid-template-columns: auto minmax(0, 1fr) 13px; column-gap: 0; min-height: 71px; padding: 13px 4px 13px 1px; align-content: center; }
+    ol > li > a { grid-template-columns: auto minmax(0, 1fr) 13px; column-gap: 0; min-height: 71px; padding: 13px 4px 13px 1px; align-content: center; }
     time { grid-area: 1 / 1; color: var(--accent); font: 400 13px/1.4 var(--sans); }
     .posts-cat { grid-area: 1 / 2; color: var(--muted); font: 400 13px/1.4 var(--sans); &::before { content: '·'; margin: 0 10px; } }
     .posts-title { grid-area: 2 / 1 / 3 / 3; white-space: normal; padding: 3px 6px 0 0; }
