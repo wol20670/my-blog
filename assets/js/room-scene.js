@@ -10,8 +10,15 @@ const POSES = 17;
 const HOLD = [8, 2, 1, 3, 2, 5, 3, 3, 4, 4, 6, 8, 5, 4, 4, 7];
 /** 본편에서 앞발 동작이 시작되는 프레임 */
 const TAP_FRAME = { a: 138, b: 124 };
-/** 옆으로 이어 그릴 때 걸레받이 선이 계속 이어지도록 맞춘 기울기 */
-const SLOPE = { a: 0.33, b: 0.33, c: 0.27 };
+/**
+ * C 영상은 카메라가 원화 밖으로 나가면서 왼쪽에 원화를 뒤집어 늘린 벽이 들어 있다(원본 렌더링의 plate).
+ * 카메라 위치로 그 폭을 구해 CSS 가 같은 만큼 벽 색으로 녹인다. 값은 원본 render.cjs 의 camera() 와 같다.
+ */
+const padOf = (time) => {
+    const p = Math.min(1, Math.max(0, (time * 50 - 40) / 111));
+    const t = p * p * (3 - 2 * p);
+    return (63 * t) / (312 - 54 * t);
+};
 const QUIET = 18000;
 const DESKTOP = '(min-width: 768px)';
 const FINE = '(hover: hover) and (pointer: fine)';
@@ -26,14 +33,13 @@ export class RoomScene {
     o;
     ac = new AbortController();
     frame = el('div', 'scene-frame');
-    ext = el('canvas', 'scene-ext');
+    shade = el('div', 'scene-shade');
     poster = el('img', 'scene-poster');
     intro = el('video', 'scene-video');
     loop = el('video', 'scene-video');
     canvas = el('canvas', 'scene-canvas');
     ctx;
     patch = document.createElement('canvas');
-    edge = document.createElement('canvas');
     reduce = matchMedia(REDUCE);
     poses = [];
     posesReady = false;
@@ -55,7 +61,6 @@ export class RoomScene {
     dist = 0;
     key = '';
     io;
-    ro;
     constructor(root, o) {
         this.root = root;
         this.o = { ...o };
@@ -63,8 +68,6 @@ export class RoomScene {
         this.canvas.width = W;
         this.canvas.height = H;
         this.patch.width = this.patch.height = 208;
-        this.edge.width = 1;
-        this.edge.height = 180;
         this.poster.alt = '';
         this.poster.decoding = 'async';
         this.poster.draggable = false;
@@ -78,7 +81,7 @@ export class RoomScene {
         }
         this.loop.loop = true;
         this.frame.append(this.poster, this.loop, this.intro, this.canvas);
-        root.append(this.ext, this.frame);
+        root.append(this.frame, this.shade);
         const on = { signal: this.ac.signal };
         this.intro.addEventListener('ended', () => this.settle(), on);
         this.frame.addEventListener('pointerdown', this.down, on);
@@ -97,8 +100,6 @@ export class RoomScene {
                 this.rest(); }, on);
         this.io = new IntersectionObserver(([e]) => { this.offscreen = !e.isIntersecting; this.sync(); }, { threshold: 0.02 });
         this.io.observe(root);
-        this.ro = new ResizeObserver(() => this.extend());
-        this.ro.observe(root);
         void this.open(o.intro && this.canAutoplay());
     }
     /* ── 밖에서 쓰는 조작 ── */
@@ -129,13 +130,12 @@ export class RoomScene {
         this.token++;
         this.ac.abort();
         this.io.disconnect();
-        this.ro.disconnect();
         cancelAnimationFrame(this.raf);
-        this.stopEdge();
+        this.stopPad();
         for (const v of [this.intro, this.loop])
             this.unload(v);
         this.poses = [];
-        this.ext.remove();
+        this.shade.remove();
         this.frame.remove();
     }
     /* ── 불러오기 ── */
@@ -175,13 +175,13 @@ export class RoomScene {
             return;
         // 새 그림이 준비됐으니 이전 테마의 영상과 포즈를 걷어 낸다
         this.canvas.classList.remove('on');
-        this.stopEdge();
+        this.stopPad();
         this.unload(this.intro);
         this.unload(this.loop);
         this.poses = [];
         this.posesReady = false;
         this.root.dataset.ready = '';
-        this.extend();
+        this.pad(intro ? 0 : Infinity);
         if (intro)
             await this.play(0);
         else if (this.canAutoplay())
@@ -241,7 +241,7 @@ export class RoomScene {
         this.intro.pause();
         this.loop.pause();
         this.userPaused = false;
-        this.stopEdge();
+        this.stopPad();
         this.resetPointer();
         this.set('still');
         // 대기 그림이 준비된 뒤에 영상을 내려야 처음 장면이 잠깐 비치지 않는다
@@ -255,7 +255,7 @@ export class RoomScene {
             this.intro.classList.remove('on');
             this.loop.classList.remove('on');
             delete this.root.dataset.live;
-            this.extend(img);
+            this.pad(Infinity);
         };
         img.decode().then(swap, swap);
         this.sync();
@@ -300,7 +300,7 @@ export class RoomScene {
             return;
         }
         if (this.o.scene === 'c')
-            this.followEdge();
+            this.followPad();
         // 본편이 끝나기 전에 대기 장면을 준비한다
         if (this.posed())
             void this.loadPoses();
@@ -337,9 +337,9 @@ export class RoomScene {
             this.reveal(this.loop, () => {
                 if (this.state !== 'rest')
                     return;
-                this.stopEdge();
+                this.stopPad();
                 this.intro.classList.remove('on');
-                this.extend();
+                this.pad(Infinity);
             });
         }
         this.sync();
@@ -527,45 +527,25 @@ export class RoomScene {
         }
     };
     up = () => { this.drag = null; this.dist = 0; this.frame.style.cursor = ''; };
-    /* ── 벽 이어 그리기 ── */
-    extend(src) {
-        const gap = this.root.clientWidth - this.frame.offsetWidth;
-        const h = this.root.clientHeight;
-        if (gap < 2 || !h) {
-            this.ext.width = 0;
+    /* ── C 영상의 왼쪽 여백 ── */
+    pad(time) {
+        if (this.o.scene === 'c')
+            this.root.style.setProperty('--bleed', padOf(time).toFixed(4));
+    }
+    /** 본편 중 카메라가 움직이는 동안 실제로 보이는 프레임에 맞춰 여백 폭을 따라간다 */
+    followPad() {
+        this.stopPad();
+        if (!('requestVideoFrameCallback' in this.intro)) {
+            this.pad(Infinity);
             return;
         }
-        const from = src ?? [this.intro, this.loop].find((v) => v.classList.contains('on') && v.readyState > 1) ?? this.poster;
-        if (from === this.poster && !this.poster.naturalWidth)
-            return;
-        const right = this.o.scene === 'b';
-        const w = gap + 2;
-        if (this.ext.width !== w || this.ext.height !== h) {
-            this.ext.width = w;
-            this.ext.height = h;
-        }
-        // 가장자리 3px을 세로로만 부드럽게 줄여 결이 줄무늬로 늘어나지 않게 한다
-        const e = this.edge.getContext('2d');
-        e.drawImage(from, right ? W - 3 : 0, 0, 3, H, 0, 0, 1, 180);
-        const g = this.ext.getContext('2d');
-        const s = SLOPE[this.o.scene];
-        g.setTransform(1, 0, 0, 1, 0, 0);
-        g.drawImage(this.edge, 0, 0, 1, 1, 0, 0, w, h);
-        if (right)
-            g.setTransform(1, s, 0, 1, 0, 0);
-        else
-            g.setTransform(1, -s, 0, 1, 0, s * w);
-        g.drawImage(this.edge, 0, 0, w, h);
+        const step = (_, m) => {
+            this.pad(m?.mediaTime ?? this.intro.currentTime);
+            this.vfc = this.intro.requestVideoFrameCallback(step);
+        };
+        step(0);
     }
-    /** C는 본편 중 카메라가 움직이므로 옆 벽도 프레임마다 따라간다 */
-    followEdge() {
-        if (!('requestVideoFrameCallback' in this.intro))
-            return;
-        const step = () => { this.extend(this.intro); this.vfc = this.intro.requestVideoFrameCallback(step); };
-        this.stopEdge();
-        step();
-    }
-    stopEdge() {
+    stopPad() {
         if (this.vfc)
             this.intro.cancelVideoFrameCallback(this.vfc);
         this.vfc = 0;
