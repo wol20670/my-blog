@@ -48,10 +48,12 @@ script_includes:
         {% endfor %}
       {% else %}
           원병찬
-          {% endif %}
+          {%- endif -%}
         </span>
         <span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y. %-m. %-d.' }}</time></span>
-        {% if page.last_modified_at and page.last_modified_at != page.date %}
+        {% assign posted_on = page.date | date: '%Y%m%d' %}
+        {% assign edited_on = page.last_modified_at | date: '%Y%m%d' %}
+        {% if page.last_modified_at and edited_on != posted_on %}
           <span>수정 <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%Y. %-m. %-d.' }}</time></span>
         {% endif %}
         <span>{{ site.data.locales[lang].post.read_time.prompt }} {% include read-time.html content=content lang=lang %}</span>

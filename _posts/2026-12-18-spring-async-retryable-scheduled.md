@@ -291,7 +291,7 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-    A[느린 작업] -->|@Async| B[사용자는 안 기다림]
+    A[느린 작업] -->|"@Async"| B[사용자는 안 기다림]
     B --> C{결과가 필요한가?}
     C -->|Yes| D[CompletableFuture]
     C -->|No| E[void: 예외는 로그로만]

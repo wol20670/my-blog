@@ -21,6 +21,21 @@ addEventListener('storage', (e) => { if (e.key === 'theme') follow() })
 addEventListener('pageshow', (e) => { if (e.persisted) follow() })
 paintTheme()
 
+/* ── 다이어그램: 글자를 읽을 수 있는 크기까지만 줄이고, 더 좁으면 옆으로 넘겨 본다 ── */
+const content = $('.content')
+if (content?.querySelector('.mermaid, .language-mermaid')) {
+  const narrow = matchMedia('(max-width: 767px)')
+  const fit = () => {
+    for (const svg of content.querySelectorAll('.mermaid > svg')) {
+      const min = Math.round(svg.viewBox.baseVal.width * (narrow.matches ? 0.7 : 0.5)) + 'px'
+      if (svg.style.minWidth !== min) svg.style.minWidth = min
+    }
+  }
+  new MutationObserver(fit).observe(content, { childList: true, subtree: true })
+  narrow.addEventListener('change', fit)
+  fit()
+}
+
 /* ── 좁은 화면 메뉴: 여닫기는 Chirpy, 여기서는 Esc와 상태 표시만 보탠다 ── */
 const menuBtn = $('#sidebar-trigger')
 const menuOpen = () => document.body.hasAttribute('sidebar-display')

@@ -120,6 +120,7 @@
   --prompt-danger-bg: var(--surface);
   --footnote-target-bg: var(--surface);
   --language-border-color: transparent;
+  --bs-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Noto Sans KR', 'Courier New', monospace; /* 한글은 본문 글꼴로 */
   --highlight-bg-color: var(--code);
   --highlighter-rouge-color: var(--text);
   --highlight-lineno-color: #8f8480;
@@ -410,7 +411,8 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
 }
 .post-band .post-meta { display: flex; flex-wrap: wrap; margin: 20px 0 0; font-size: 15px; color: var(--muted);
   a, time, em { color: inherit; font-style: normal; font-weight: 400; }
-  > span + span::before { content: '·'; padding: 0 14px; }
+  > span + span::before { content: none; }
+  > span:not(:last-child)::after { content: '·'; padding: 0 14px; } /* 줄이 바뀌어도 점이 줄 앞에 오지 않게 뒤에 붙인다 */
 }
 .post-art { position: absolute; left: calc(50% + 84px); top: 50%; width: 514px; aspect-ratio: 1400 / 626; translate: 0 -50%; background: var(--reading) center / contain no-repeat; }
 
@@ -452,7 +454,8 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
   > h4 { margin: 1.7em 0 0.5em; font-size: 19px; }
   ul, ol { padding-left: 1.3em; li { margin-block: 0.35em; } li::marker { color: var(--accent); } }
   hr { height: 1px; margin: 2.5em 0; border: 0; background: var(--line); opacity: 1; }
-  code.highlighter-rouge { font-size: 0.86em; }
+  code.highlighter-rouge { font-size: 0.86em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  blockquote code.highlighter-rouge { background: color-mix(in srgb, var(--text) 9%, transparent); }
 }
 .content blockquote { margin: 1.6em 0; padding: 22px 24px; border: 0; border-left: 4px solid var(--accent); border-radius: 0 7px 7px 0; background: var(--surface); color: var(--text); font-family: 'Noto Serif KR', var(--serif); > :last-child { margin-bottom: 0; } }
 .content blockquote[class^='prompt-'] { padding-left: 54px; }
@@ -464,10 +467,36 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
   li > a:only-child { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 3px 5px; text-decoration: none; &:hover { text-decoration: underline; } &::after { content: ''; flex: none; width: 14px; height: 14px; background: currentcolor; mask: var(--arrow) center / contain no-repeat; } }
 }
 
+.content .table-wrapper > table { min-width: 100%; }
+.table-wrapper td:first-child code { white-space: nowrap; }
 .table-wrapper { margin-block: 1.6em; > table { min-width: 100%; border: 0; font-size: 16px; line-height: 1.7;
   thead { border: 0; border-bottom: 1px solid var(--line-strong); background: none; th { padding: 10px 14px 10px 0; border: 0; color: var(--text); font-weight: 700; } }
   tbody tr { border-bottom: 1px solid var(--line); td { padding: 12px 14px 12px 0; border: 0; white-space: normal; } } } }
-.mermaid { margin: 1.6em 0; text-align: center; background: none; }
+
+/* ---- 다이어그램. Mermaid 가 SVG 안에 #id 로 색을 넣으므로 !important 가 필요하다. 글꼴을 바꾸면 칸 크기와 어긋나니 색만 바꾼다 ---- */
+.mermaid { --mm-2: #6d8a63; margin: 1.6em 0; overflow-x: auto; background: none; color: var(--text); scrollbar-width: thin; scrollbar-color: var(--line) transparent;
+  > svg { display: block; margin-inline: auto; } /* 최소 너비는 room.js 가 정한다 */
+  :is(rect.actor, .label-container, .labelBox, .activation0, .activation1, .activation2) { fill: var(--surface) !important; stroke: var(--line-strong) !important; }
+  :is(text.actor, text.actor > tspan, .messageText, .noteText, .noteText > tspan, .labelText, .labelText > tspan, .loopText, .loopText > tspan, .sectionTitle, .sectionTitle > tspan, .commit-label) { fill: var(--text) !important; stroke: none !important; }
+  :is(.nodeLabel, .edgeLabel, .cluster-label, .cluster-label span) { color: var(--text) !important; }
+  .messageText { stroke: var(--bg) !important; stroke-width: 5px !important; paint-order: stroke; } /* 세로선 위에서도 읽히게 */
+  rect.note { fill: color-mix(in srgb, var(--accent) 15%, var(--bg)) !important; stroke: color-mix(in srgb, var(--accent) 55%, var(--bg)) !important; }
+  .actor-line { stroke: var(--line-strong) !important; }
+  :is(.messageLine0, .messageLine1, .flowchart-link, .transition, .relationshipLine, .loopLine) { stroke: var(--muted) !important; }
+  marker, .arrowMarkerPath { fill: var(--muted) !important; stroke: var(--muted) !important; }
+  :is(.edgeLabel, .edgeLabel p, .labelBkg) { background-color: var(--bg) !important; }
+  .cluster rect { fill: color-mix(in srgb, var(--surface) 45%, transparent) !important; stroke: var(--line) !important; }
+  .state-start { fill: var(--muted) !important; stroke: var(--muted) !important; }
+  .branch { stroke: var(--line-strong) !important; }
+  :is(.label0, .commit0) { fill: var(--accent) !important; }
+  :is(.arrow0, .commit0) { stroke: var(--accent) !important; }
+  :is(.label1, .commit1) { fill: var(--mm-2) !important; }
+  :is(.arrow1, .commit1) { stroke: var(--mm-2) !important; }
+  :is(.branch-label0, .branch-label1) text { fill: var(--bg) !important; }
+  .commit-merge { fill: var(--bg) !important; }
+  .commit-label-bkg { fill: var(--bg) !important; opacity: 0.8; }
+}
+:root[data-bs-theme='dark'] .mermaid { --mm-2: #9dbb8f; }
 
 /* ---- 코드: 낮에도 어두운 바탕을 쓴다 ---- */
 .content > div[class^='language-'] { margin: 1.5em 0; border-radius: 13px; overflow: hidden; background: var(--code); box-shadow: none; }
@@ -492,12 +521,12 @@ div[class^='language-'] .code-header { height: 44px; margin: 0; padding: 0 20px 
 /* ---- 글 끝: 태그, 공유, 이전·다음, 관련 글 ---- */
 .post-tail-wrapper { margin: 56px 0 0; padding: 0; border: 0; font-size: 14.5px; color: var(--muted); }
 .post-tags { display: flex; flex-wrap: wrap; gap: 2px 18px; }
-.post-tags .post-tag { padding: 4px 0; border: 0; border-radius: 0; background: none; color: var(--accent); font-size: 16px; line-height: 1.6; &:hover { color: var(--accent); background: none; text-decoration: underline !important; text-underline-offset: 4px; } }
+.post-tags .post-tag { min-width: 0; margin: 0; padding: 4px 0; border: 0; border-radius: 0; background: none; color: var(--accent); font-size: 16px; line-height: 1.6; &:hover { color: var(--accent); background: none; text-decoration: underline !important; text-underline-offset: 4px; } }
 .post-tail-bottom { margin-top: 12px !important; padding: 0 !important; gap: 8px 24px; }
 .post-navigation { display: grid; grid-template-columns: 1fr 1fr; margin: 26px 0 0; padding: 26px 0; border: solid var(--line); border-width: 1px 0;
   > * + * { padding-left: 28px; border-left: 1px solid var(--line); }
   > :first-child { padding-right: 28px; }
-  a { color: var(--text); font-weight: 700; font-size: 17.5px; line-height: 1.6; &:hover { text-decoration: none; color: var(--accent); } }
+  a { color: var(--text); font-weight: 700; font-size: 17.5px; line-height: 1.6; text-wrap: balance; &:hover { text-decoration: none; color: var(--accent); } }
   small { display: block; margin-bottom: 10px; color: var(--muted); font-size: 15px; font-weight: 400; }
   .next { text-align: right; .i-back { margin: 0 0 0 0.65em; rotate: 180deg; } }
 }
@@ -557,7 +586,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   :root[data-bs-theme], :root:not([data-bs-theme]) { --top: 56px; --pad: 20px; --page: 640px; --line-strong: var(--line); }
 
   #topbar-wrapper.room-top { padding-inline: 20px; font-family: var(--sans); nav { gap: 12px; font-size: 13px; font-weight: 700; } }
-  #topbar-wrapper .room-brand { gap: 7px; font-size: 15.5px; font-weight: 700; }
+  #topbar-wrapper.room-top .room-brand { gap: 7px; font-size: 15.5px; font-weight: 700; }
   .i-cat { width: 27px; height: 21px; margin-left: -2px; }
   .i-whisk, .room-top .wide-only { display: none; }
   #room-theme { margin: 0; svg { width: 22px; height: 22px; } }
@@ -602,7 +631,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   .post-crumb { padding-top: 13px; font-size: 13.5px; .room-copy { display: inline-grid; } }
   .post-band .eyebrow { margin-top: 27px; font-size: 10.5px; }
   .post-band h1 { width: auto; margin-top: 8px; font-size: 29px; line-height: 37px; .t-rest { margin-top: 8px; font-size: 16px; } }
-  .post-band .post-meta { margin-top: 13px; font-size: 13px; > span + span::before { padding: 0 8px; } }
+  .post-band .post-meta { margin-top: 13px; font-size: 13px; > span:not(:last-child)::after { padding: 0 8px; } }
   .post-art { position: static; translate: none; width: auto; margin: 22px 8px 0; }
   .post-cols { padding-top: 20px; }
   .post-lead { margin-bottom: 26px; font-size: 15px; }
@@ -613,7 +642,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   .content > div[class^='language-'] { margin-inline: 0; border-radius: 9px; }
   div[class^='language-'] .code-header { height: 38px; padding: 0 12px 0 15px; span { line-height: 38px; &::after { font-size: 13.5px; } } button { font-size: 13px; i { display: none; } &::after { margin: 0; } } }
   :root[data-bs-theme] .highlight { padding: 14px 0 16px; pre { font-size: 13.5px; } td.rouge-gutter { display: none; } td.rouge-code { padding-left: 15px; } }
-  .table-wrapper > table { font-size: 14.5px; }
+  .table-wrapper > table { font-size: 14.5px; :is(th, td):not(:first-child) { min-width: 5.6em; } }
 
   .post-tags .post-tag { font-size: 14px; }
   .post-navigation { grid-template-columns: 1fr; padding: 0; > * { padding: 16px 0 !important; } > * + * { border: 0; border-top: 1px solid var(--line); } > span { display: none; } a { font: 600 17px/1.5 'Noto Serif KR', var(--serif); } small { font: 400 13.5px/1.5 var(--sans); margin-bottom: 5px; } .next { text-align: left; } }

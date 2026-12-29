@@ -1,7 +1,9 @@
 {%- comment -%}
-  "앞부분: 뒷부분" 제목에서 뒷부분을 작게 보여 준다. 글자는 원문 그대로 모두 남는다.
+  "앞부분: 뒷부분" 또는 "앞부분 — 뒷부분" 제목에서 뒷부분을 작게 보여 준다. 글자는 원문 그대로 모두 남는다.
 {%- endcomment -%}
-{%- assign _head = include.title | split: ': ' | first -%}
-{%- assign _rest = include.title | remove_first: _head | remove_first: ': ' -%}
+{%- assign _sep = ': ' -%}
+{%- unless include.title contains _sep -%}{%- assign _sep = ' — ' -%}{%- endunless -%}
+{%- assign _head = include.title | split: _sep | first -%}
+{%- assign _rest = include.title | remove_first: _head | remove_first: _sep -%}
 <span class="t-head">{{ _head | escape_once }}</span>
-{%- if _rest != '' -%}<span class="t-sep">: </span><span class="t-rest">{{ _rest | escape_once }}</span>{%- endif -%}
+{%- if _rest != '' -%}<span class="t-sep">{{ _sep }}</span><span class="t-rest">{{ _rest | escape_once }}</span>{%- endif -%}
