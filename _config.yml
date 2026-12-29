@@ -16,6 +16,10 @@ description: >- # used by seo meta and the atom feed
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
 url: "https://wol20670.github.io"
 
+# 상단 메뉴의 포트폴리오 주소. 로컬에서는 _config.local.yml 에서 덮어쓴다.
+#   bundle exec jekyll serve --baseurl /my-blog --config _config.yml,_config.local.yml
+portfolio_url: "https://wol20670.github.io/"
+
 github:
   username: wol20670
 
@@ -72,9 +76,8 @@ pageviews:
 #     light — Use the light color scheme
 #     dark — Use the dark color scheme
 #
-# 명조 테마 — 흑조(다크)가 기본, 라하이 로이(라이트)는 사이드바 토글로 고른다.
-# 여기에 값을 넣으면 Chirpy 가 한쪽 색만 출력하고 토글을 지워 버리므로 비워 둔다.
-# "처음 방문은 흑조" 는 _includes/metadata-hook.html 의 스크립트가 맡는다.
+# Room 테마는 낮(라이트)과 밤(다크)을 모두 쓴다. 처음에는 시스템 설정을 따르고, 고른 값은 포트폴리오와 함께 쓴다.
+# 여기에 값을 넣으면 Chirpy 가 한쪽 색만 출력하므로 비워 둔다.
 theme_mode: # [light | dark]
 
 # The CDN endpoint for media resources.
@@ -155,6 +158,7 @@ pwa:
     # shares the same domain name as the current website.
     deny_paths:
       # - "/example"  # URLs match `<SITE_URL>/example/*` will not be cached by the PWA
+      - "/assets/room" # 방 장면의 영상과 그림. 오프라인 캐시에 쌓이지 않게 한다
 
 paginate: 10
 

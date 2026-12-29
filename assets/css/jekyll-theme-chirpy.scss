@@ -13,2075 +13,590 @@
 ';
 
 /* ============================================================
-   Custom CSS  —  이 아래만 수정한다.
-   위쪽 front matter(---)와 @use 2줄은 Chirpy v7.6.0 원본 그대로다.
-   저 두 줄을 지우면 사이트 CSS가 통째로 사라지므로 건드리지 않는다.
-   ============================================================
+   Room 테마. 이 아래만 수정한다.
+   위쪽 front matter(---)와 @use 2줄은 Chirpy v7.6.0 원본 그대로다. 지우면 사이트 CSS 가 통째로 사라진다.
 
-   테마: 명조(Wuthering Waves) — 흑조(다크, 기본) + 라하이 로이(라이트, 설원).
-   _config.yml 의 theme_mode 는 비워 둔다. 첫 방문을 흑조로 고정하는 일은
-   _includes/metadata-hook.html 의 스크립트가 한다.
-   색은 1)과 2-L)의 토큰만 고친다. 컴포넌트 규칙은 두 모드가 같이 쓴다.
+   색과 크기는 디자인 시안에서 뽑은 값이고 포트폴리오의 src/styles.css 와 같은 토큰을 쓴다.
+   순서: 토큰 / Chirpy 변수 / 기본 / 상단 메뉴 / 검색 / 홈 / 글 / 본문 / 코드 / 글 끝 / 탭 페이지 / 푸터 / 좁은 화면
+   ============================================================ */
 
-   ── 이 파일의 순서 (바꾸지 말 것) ──────────────────────────
-     1  색 토큰              --wuwa-* 정의 (흑조)
-     2-L 라하이 로이          라이트 모드에서 1)·2)를 다시 정의
-     2  Chirpy 변수 매핑      테마 변수를 토큰에 연결
-     3  Bootstrap 지역 변수   :root 로는 닿지 않는 것들
-     4  하드코딩 색 보정      변수를 안 쓰고 박혀 있는 색들
-     5  폰트
-     6  형태 — 모따기
-     7  전역 연출
-     8  사이드바
-     9  상단바
-    10  홈 — 공명자 선택형 좌우 분할
-    11  본문 타이포그래피
-    12  코드 블록 / 프롬프트
-    13  태그 · 카테고리 · 아카이브
-    14  페이지네이션 · TOC · 기타
-    15  새로 짠 템플릿의 부품
-    16  접근성: 움직임 최소화   ← 반드시 마지막
------------------------------------------------------------- */
-
-
-/* ---- 1) 색 토큰 ---------------------------------------------------
-   선택자가 왜 이 모양인가:
-
-   Chirpy는 색을 네 군데에 나눠 정의한다.
-     :root[data-bs-theme=light]
-     :root[data-bs-theme=dark]
-     @media(prefers-color-scheme: light) { :root:not([data-bs-theme]) }
-     @media(prefers-color-scheme: dark)  { :root:not([data-bs-theme]) }
-
-   theme_mode: dark 를 넣으면 Chirpy는 두 번째 하나만 출력하고 나머지는 사라진다.
-   하지만 그 전(= 지금 배포된 사이트, 콘솔 붙여넣기 미리보기)에는 넷이 다 살아 있다.
-   그래서 "속성이 있든 없든" 두 경우를 모두 잡는다. 요소는 반드시 둘 중 하나이므로
-   이 두 줄이면 빠짐이 없다.
-
-   특이도는 (0,2,0)으로 Chirpy와 동점이고 우리 CSS가 뒤에 출력되므로 이긴다.
-   @media 는 특이도를 올리지 않으므로 미디어쿼리 안의 정의도 같이 이긴다.
-   → !important 불필요.
-
-   ⚠ 이 목록에 문법이 틀린 선택자를 하나라도 덧붙이면 목록 전체가 무효가 된다.
------------------------------------------------------------------- */
-
+/* ---- 토큰: 밤(다크)과 낮(라이트) ---- */
 :root[data-bs-theme],
 :root:not([data-bs-theme]) {
-  /* 스크롤바·폼 컨트롤 같은 브라우저 기본 UI까지 다크로.
-     라이트 선호 사용자가 들어와도 흰 스크롤바가 튀지 않는다. */
   color-scheme: dark;
 
-  /* 바탕 — 실제 게임 UI 스크린샷의 픽셀을 세어서 정한 값이다.
-     터미널(메뉴) 화면 상위 색: #000000 33.8%, #101010 13.2%, #102020 9.3%,
-     #101020 6.3%, #202020 5.5% — 즉 푸른 기가 거의 없는 "중성 검정"이다.
-     이전 버전의 남색(#0e1317) 바탕은 인상만으로 잡은 오판이었고,
-     그래서 명조가 아니라 일반적인 사이버펑크처럼 보였다.
+  --bg: #21181b;
+  --band: linear-gradient(#221e25, #282438);
+  --surface: #32292a;
+  --line: #57443e;
+  --line-strong: #bf885c;
+  --text: #fdeed8;
+  --text-2: #ecdcc8;
+  --muted: #c3a998;
+  --accent: #ffb477;
+  --star: #f99f5e;
+  --btn: rgb(43 32 38 / 86%);
+  --code: #15151b;
+  --still: url('../room/home-still-night.webp');
+  --reading: url('../room/reading-night.webp');
 
-     패널은 불투명한 색이 아니라 검정 위에 아주 옅게 얹은 흰 막이다.
-     게임 UI의 패널이 전부 반투명이라 그 층위를 그대로 옮긴다. */
-  --wuwa-black: #060607;
-  --wuwa-bg: #0a0a0b;
-  --wuwa-surface: rgb(255 255 255 / 3.5%);
-  --wuwa-surface-2: rgb(255 255 255 / 7%);
-  --wuwa-well: #050506;
-  /* 떠 있는 메뉴(드롭다운)의 바탕. 패널 막처럼 반투명이면 뒤의 글자가 비쳐 겹쳐 보인다 → 불투명 */
-  --wuwa-menu: #161617;
-
-  /* 글자 — 차가운 회색이 아니라 따뜻한 뼈색 흰색이다.
-     대비는 WCAG AA(4.5:1) 이상. muted 는 바탕 위 6.7:1. */
-  --wuwa-text: #d8d3c9;
-  --wuwa-text-hi: #f0ece4;
-  --wuwa-muted: #9b958a;
-  --wuwa-muted-hi: #bdb7ab;
-
-  /* 강조는 금색 하나다.
-     게임 UI에서 라벨(Birthday / SOL3 Phase / Union Level), 선택 표시,
-     수치 강조, 코너 브래킷이 전부 금색이다. 시안은 UI 크롬에 존재하지 않고
-     속성 아이콘 색으로만 쓰인다 — 그래서 여기서는 아예 쓰지 않는다. */
-  --wuwa-accent: #c8a972;
-  --wuwa-accent-hi: #e3c78b;
-  --wuwa-accent-dim: #8a7448;
-  /* 강조색의 RGB 채널만 따로 둔다. 반투명 강조(막·발광)는 전부
-     rgb(var(--wuwa-accent-rgb) / N%) 로 이 값에서 파생되므로,
-     라하이 로이 모드는 이 한 줄만 바꿔도 금빛 발광이 청색 발광으로 따라온다. */
-  --wuwa-accent-rgb: 200 169 114;
-  --wuwa-accent-08: rgb(var(--wuwa-accent-rgb) / 8%);
-  --wuwa-accent-18: rgb(var(--wuwa-accent-rgb) / 18%);
-  --wuwa-accent-35: rgb(var(--wuwa-accent-rgb) / 35%);
-  /* 강조색으로 채운 면 위의 글자 (활성 페이지 번호 등) */
-  --wuwa-on-accent: var(--wuwa-black);
-  --wuwa-gold: var(--wuwa-accent);
-  --wuwa-red: #e0503e;
-  --wuwa-red-text: #f2705f;
-
-  /* 선 — 기본 구조선은 뼈색 저알파, 금색 선은 "선택됨"에만 쓴다.
-     게임 UI가 정확히 이 두 단계로만 선을 쓴다. */
-  --wuwa-line: rgb(232 228 220 / 13%);
-  --wuwa-line-soft: rgb(232 228 220 / 7%);
-  --wuwa-line-gold: rgb(var(--wuwa-accent-rgb) / 45%);
-
-  /* 화면 전체 연출(7번 섹션 body::before) — 위에서 내려오는 빛과 가장자리 비네팅 */
-  --wuwa-glow: rgb(var(--wuwa-accent-rgb) / 5%);
-  --wuwa-vignette: rgb(0 0 0 / 55%);
-
-  /* 모따기 크기. 컴포넌트에서 이 값만 다시 정의하면 모양이 따라온다. */
-  --wuwa-cut: 14px;
-  --wuwa-cut-sm: 8px;
-
-  /* 폰트 스택.
-     Advent Pro 는 명조 공식 사이트가 실제로 쓰는 서체다 (그 사이트 CSS에
-     base64로 박힌 폰트의 내부 이름이 "Advent Pro Light"이다).
-     라틴 전용이라 한글은 자동으로 다음 폰트로 떨어진다 = 한글은 웹폰트를 기다리지 않는다.
-     Chirpy 기본값에 있던 "Microsoft Yahei"는 중국어 폰트라 ko-KR에 맞지 않아 뺐다. */
-  --wuwa-font-body:
-    'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont,
-    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
-  --wuwa-font-display: 'Advent Pro', 'Pretendard Variable', Pretendard,
-    'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --u: clamp(0.56px, 0.07402vw, 1.12px); /* 홈 시안(1351px)의 1px */
+  --page: calc(1351 * var(--u));
+  --top: 64px;
+  --pad: 24px;
+  --serif: 'Source Serif 4', 'Noto Serif KR', 'Nanum Myeongjo', batang, serif;
+  --sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --logo: 'Jost', 'Noto Sans KR', system-ui, sans-serif;
+  --star-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 0c1.3 8.5 5.3 12.6 14 14-8.7 1.4-12.7 5.5-14 14-1.3-8.5-5.3-12.6-14-14C8.7 12.6 12.7 8.5 14 0Z'/%3E%3C/svg%3E");
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 13.5 13 3M5 2.8h8.2V11' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round'/%3E%3C/svg%3E");
 }
-
-
-/* ---- 2) Chirpy 변수 매핑 -------------------------------------------
-   Chirpy 테마 변수를 위 토큰에 연결한다. 색을 바꾸고 싶으면 1)만 고치면 된다.
-   ⚠ 표시가 붙은 것은 "그냥 어둡게 만들면 고장 나는" 변수다.
------------------------------------------------------------------- */
-
-:root[data-bs-theme],
-:root:not([data-bs-theme]) {
-  /* 뼈대 */
-  --main-bg: var(--wuwa-bg);
-  --main-border-color: var(--wuwa-line-soft);
-  /* ⚠ --mask-bg 는 모바일에서 사이드바를 열 때 본문을 덮는 막이다.
-     새까맣게 만들면 페이지가 죽은 것처럼 보인다. 반투명 유지. */
-  --mask-bg: rgb(0 0 0 / 78%);
-
-  /* 글자 */
-  --text-color: var(--wuwa-text);
-  --text-muted-color: var(--wuwa-muted);
-  /* ⚠ 이름과 달리 --text-muted-highlight-color 는 muted 보다 "밝은" 값이다
-     (라이트 테마에선 inherit). 어둡게 하면 강조가 거꾸로 뒤집힌다. */
-  --text-muted-highlight-color: var(--wuwa-muted-hi);
-  --heading-color: var(--wuwa-text-hi);
-  --label-color: var(--wuwa-muted-hi);
-  --blockquote-border-color: var(--wuwa-accent-35);
-  --blockquote-text-color: var(--wuwa-muted);
-  --link-color: var(--wuwa-accent);
-  --link-underline-color: var(--wuwa-accent-35);
-
-  /* 버튼.
-     --checkbox-checked-color 와 --btn-backtotop-color 는 각각
-     --link-color / --text-color 를 가리키는 별칭이다. 다시 정의하지 않는다.
-     별칭을 덮으면 연결이 끊겨 나중에 색을 바꿔도 따라오지 않는다. */
-  --button-bg: var(--wuwa-surface);
-  --btn-border-color: var(--wuwa-line);
-  --btn-backtotop-border-color: var(--wuwa-line);
-  --card-header-bg: var(--wuwa-surface-2);
-  --checkbox-color: var(--wuwa-line);
-
-  /* ⚠ --img-bg 와 --shimmer-bg 는 색이 아니라 그라디언트다.
-     단색을 넣으면 이미지 로딩 시 반짝이는 효과가 조용히 사라진다. */
-  --img-bg: radial-gradient(circle, #131313 0%, #070707 100%);
-  --shimmer-bg: linear-gradient(
-    90deg,
-    rgb(var(--wuwa-accent-rgb) / 0%) 0%,
-    rgb(var(--wuwa-accent-rgb) / 10%) 50%,
-    rgb(var(--wuwa-accent-rgb) / 0%) 100%
-  );
-
-  /* 드롭다운 */
-  --menu-bg: var(--wuwa-menu);
-  --menu-border-color: var(--wuwa-line);
-  --menu-shadow-color: rgb(0 0 0 / 60%);
-  --menu-active-color: var(--wuwa-accent);
-  --menu-highlight-bg: var(--wuwa-accent-08);
-
-  /* 사이드바 */
-  --site-title-color: var(--wuwa-text-hi);
-  --site-subtitle-color: var(--wuwa-muted);
-  /* #sidebar 는 background 단축속성을 쓰므로 그라디언트를 넣을 수 있다 */
-  --sidebar-bg: linear-gradient(180deg, #0d0d0e 0%, #060607 100%);
-  --sidebar-border-color: var(--wuwa-line-soft);
-  --sidebar-muted-color: var(--wuwa-muted);
-  --sidebar-active-color: var(--wuwa-accent);
-  --sidebar-hover-bg: var(--wuwa-accent-08);
-  --sidebar-btn-bg: var(--wuwa-surface-2);
-  --sidebar-btn-color: var(--wuwa-muted);
-  /* 아바타 테두리는 box-shadow 로 그려진다 → 변수만 바꿔도 금색 링이 생긴다 */
-  --avatar-border-color: var(--wuwa-accent);
-
-  /* 상단바 — ⚠ 반투명을 유지해야 한다. #topbar-wrapper 에 backdrop-filter 가
-     걸려 있어서 불투명하게 만들면 유리 효과가 통째로 사라진다. */
-  --topbar-bg: rgb(10 10 11 / 72%);
-  --topbar-text-color: var(--wuwa-text);
-  --search-border-color: var(--wuwa-line);
-  --search-icon-color: var(--wuwa-accent-dim);
-  --input-focus-border-color: var(--wuwa-accent);
-  --search-tag-bg: var(--wuwa-surface-2);
-
-  /* 카드 — 이 파일에서 이득이 가장 큰 두 줄 */
-  --card-bg: var(--wuwa-surface);
-  /* ⚠ --card-hover-bg 는 "배경"이 아니라 .post-preview::before 에 opacity .3 으로
-     덮이는 "막"이다. 어두운 색을 넣으면 hover 가 고장 난 것처럼 보인다.
-     금색 원색을 넣어야 30% 농도의 공명 물결이 된다. */
-  --card-hover-bg: var(--wuwa-accent);
-  /* ⚠ --card-shadow 는 2겹이고 둘째 겹(0 0 0 1px)은 그림자가 아니라 카드의
-     1px 테두리다. 한 겹으로 바꾸면 모든 카드의 테두리가 사라진다.
-     → 공짜로 얻는 발광 해어라인. */
-  --card-shadow: 0 4px 16px rgb(0 0 0 / 55%), 0 0 0 1px var(--wuwa-line);
-
-  /* 목록 · 페이지네이션.
-     --btn-paginator-hover-color 는 --sidebar-bg 별칭이라 건드리지 않는다. */
-  --post-list-text-color: var(--wuwa-text);
-  --btn-patinator-text-color: var(--wuwa-muted);
-
-  /* TOC · 태그 · 표. --tb-border-color 는 --tb-odd-bg 별칭. */
-  --toc-highlight: var(--wuwa-accent);
-  --toc-popup-border-color: var(--wuwa-line);
-  --tag-hover: var(--wuwa-accent-18);
-  --tag-border: var(--wuwa-line);
-  --tag-shadow: transparent;
-  --tb-odd-bg: #121212;
-  --tb-even-bg: #0c0c0d;
-  --dash-color: var(--wuwa-line-soft);
-  --footnote-target-bg: var(--wuwa-accent-18);
-  --btn-share-color: var(--wuwa-muted);
-  --btn-share-hover-color: var(--wuwa-accent);
-
-  /* ⚠ prompt 4종은 의미(팁/정보/경고/위험)를 담고 있다.
-     전부 금색으로 통일하면 신호가 죽는다. 색조만 옮기고 구분은 남긴다. */
-  --prompt-text-color: var(--wuwa-text);
-  --prompt-tip-bg: rgb(23 62 56 / 60%);
-  --prompt-tip-icon-color: #3fd9a4;
-  --prompt-info-bg: rgb(16 46 66 / 60%);
-  --prompt-info-icon-color: #4fb4d8;
-  --prompt-warning-bg: rgb(66 52 18 / 60%);
-  --prompt-warning-icon-color: var(--wuwa-gold);
-  --prompt-danger-bg: rgb(66 24 18 / 60%);
-  --prompt-danger-icon-color: var(--wuwa-red);
-
-  /* 카테고리 · 아카이브 */
-  --categories-border: var(--wuwa-line-soft);
-  --categories-hover-bg: var(--wuwa-accent-08);
-  --categories-icon-hover-color: var(--wuwa-accent);
-  --timeline-node-bg: var(--wuwa-accent);
-  --timeline-color: var(--wuwa-line-soft);
-
-  /* 코드 — ⚠ --highlight-bg-color 는 --main-bg 보다 "더 어두워야" 한다.
-     코드 블록이 한 단 파인 것처럼 보이는 이 관계가 가독성을 만든다. */
-  --language-border-color: var(--wuwa-line-soft);
-  --highlight-bg-color: var(--wuwa-well);
-  --highlight-lineno-color: #5f5a52;
-  --highlighter-rouge-color: var(--wuwa-accent);
-  --inline-code-bg: var(--wuwa-accent-08);
-  --code-color: var(--wuwa-text);
-  --code-header-text-color: var(--wuwa-muted);
-  --code-header-muted-color: var(--wuwa-line-soft);
-  --code-header-icon-color: var(--wuwa-muted);
-  --clipboard-checked-color: #3fd9a4;
-  --filepath-text-color: var(--wuwa-gold);
-  --kbd-wrap-color: var(--wuwa-line);
-  --kbd-text-color: var(--wuwa-text);
-  --kbd-bg-color: var(--wuwa-surface-2);
-
-  /* Bootstrap 쪽 */
-  --bs-body-bg: var(--wuwa-bg);
-  --bs-body-color: var(--wuwa-text);
-  --bs-emphasis-color: var(--wuwa-text-hi);
-  --bs-heading-color: var(--wuwa-text-hi);
-  --bs-link-color: var(--wuwa-accent);
-  --bs-link-hover-color: var(--wuwa-accent-hi);
-  --bs-border-color: var(--wuwa-line-soft);
-  --bs-secondary-bg: #121212;
-  --bs-tertiary-bg: #0c0c0d;
-  --bs-body-font-family: var(--wuwa-font-body);
-  --bs-font-sans-serif: var(--wuwa-font-body);
-}
-
-
-/* ---- 2-L) 라하이 로이 — 라이트 모드 ---------------------------------
-   흑조가 "터미널 화면의 중성 검정 + 금색"이라면, 라이트는 라하이 로이의
-   지상 설원이다. 레퍼런스(눈보라 속 폐허 스크린샷)를 픽셀로 재 보니
-   전부 한 줄의 청색 계열이었다.
-     p3  #0e1e30  가장 어두운 남색      → 글자
-     p15 #203a58  폭풍 그림자
-     p50 #5a839c  중간 폭풍 청색
-     p90 #c0d9db  밝은 안개             → 바탕 쪽
-     p98 #f3f5ed  빛이 새는 곳(유일하게 따뜻함) → 상단 빛 번짐
-   금색은 한 픽셀도 없었다. 그래서 이 모드의 강조는 금색이 아니라 폭풍 청색이다.
-   (흑조에서 시안을 뺀 이유는 "검정 위에 빛나는 쨍한 시안 = 사이버펑크"였다.
-    여기 청색은 채도가 낮은 먹빛이라 그 문제가 없다.)
-
-   선택자 특이도 (0,2,0) 으로 1)·2)와 동점이고 뒤에 있으므로 이긴다.
-   대비(바탕 #e6eef0 기준): 본문 15:1 이상, muted 5.1:1, 강조 6.2:1 — 모두 AA 이상.
------------------------------------------------------------------- */
 
 :root[data-bs-theme='light'] {
   color-scheme: light;
 
-  /* 바탕 — 순백이 아니라 차가운 안개. 패널은 흑조와 같은 원리로
-     "바탕 위에 얹은 막"인데, 여기선 흰 서리 막이라 불투명도가 높다. */
-  --wuwa-black: #d3dfe4;
-  --wuwa-bg: #e6eef0;
-  --wuwa-surface: rgb(255 255 255 / 45%);
-  --wuwa-surface-2: rgb(255 255 255 / 72%);
-  --wuwa-well: #dbe6ea;
-  --wuwa-menu: #f4f7f8;
-
-  --wuwa-text: #14263a;
-  --wuwa-text-hi: #0e1e30;
-  --wuwa-muted: #4a667d;
-  --wuwa-muted-hi: #33506a;
-
-  /* 강조 — 폭풍 청색. 밝은 바탕에서는 hover 가 "더 밝게"가 아니라 "더 짙게"다. */
-  --wuwa-accent: #2c5a7c;
-  --wuwa-accent-hi: #1b4262;
-  --wuwa-accent-dim: #7b9bb1;
-  --wuwa-accent-rgb: 44 90 124;
-  --wuwa-on-accent: #f3f5ed;
-  --wuwa-red: #b83a2a;
-  --wuwa-red-text: #a3301f;
-
-  --wuwa-line: rgb(14 30 48 / 14%);
-  --wuwa-line-soft: rgb(14 30 48 / 8%);
-
-  /* 위에서 새어 드는 흰 빛 + 가장자리에 몰려 있는 눈보라 청색 */
-  --wuwa-glow: rgb(243 245 237 / 90%);
-  --wuwa-vignette: rgb(32 58 88 / 16%);
-
-  /* ── 2)에서 흑조 값이 직접 박혀 있던 Chirpy 변수들 ── */
-  --mask-bg: rgb(14 30 48 / 45%);
-  --img-bg: radial-gradient(circle, #eef3f5 0%, #d3dfe4 100%);
-  --menu-shadow-color: rgb(14 30 48 / 16%);
-  --sidebar-bg: linear-gradient(180deg, #dbe6ea 0%, #cddbe1 100%);
-  --topbar-bg: rgb(230 238 240 / 72%);
-  --card-shadow: 0 4px 16px rgb(14 30 48 / 7%), 0 0 0 1px var(--wuwa-line);
-  --tb-odd-bg: #dce6ea;
-  --tb-even-bg: #e2eaed;
-
-  /* prompt 4종은 의미색을 유지한다. 경고는 강조색(여기선 청색)을 따라가면
-     정보와 구분이 안 되므로 호박색을 따로 준다. */
-  --prompt-tip-bg: rgb(31 122 92 / 10%);
-  --prompt-tip-icon-color: #1f7a5c;
-  --prompt-info-bg: rgb(44 90 124 / 10%);
-  --prompt-info-icon-color: #2c5a7c;
-  --prompt-warning-bg: rgb(160 110 20 / 12%);
-  --prompt-warning-icon-color: #8a5d0f;
-  --prompt-danger-bg: rgb(184 58 42 / 10%);
-
-  --highlight-lineno-color: #8197a8;
-  --clipboard-checked-color: #1f7a5c;
-  --bs-secondary-bg: #dce6ea;
-  --bs-tertiary-bg: #e2eaed;
+  --bg: #fdf7ef;
+  --band: linear-gradient(#fff8ee, #f9eddb);
+  --surface: #f7ebdb;
+  --line: #dccab9;
+  --line-strong: #cab2a1;
+  --text: #33211d;
+  --text-2: #43302a;
+  --muted: #7d5b4d;
+  --accent: #a8401d;
+  --star: #b54218;
+  --btn: rgb(255 249 240 / 86%);
+  --code: #302c2c;
+  --still: url('../room/home-still-day.webp');
+  --reading: url('../room/reading-day.webp');
 }
 
-
-/* ---- 3) Bootstrap 지역 변수 -----------------------------------------
-   Bootstrap 5는 컴포넌트가 자기 변수를 "자기 자신 위에" 선언한다.
-     .pagination { --bs-pagination-active-bg: #0d6efd; ... }
-   이러면 :root 에 아무리 써도 컴포넌트에 가려져 효과가 없다.
-   에러도 안 나고 색만 안 바뀌어 원인을 찾기 어렵다. → 컴포넌트에 직접 쓴다.
------------------------------------------------------------------- */
-
-.pagination {
-  --bs-pagination-color: var(--wuwa-muted);
-  --bs-pagination-bg: transparent;
-  --bs-pagination-border-color: transparent;
-  --bs-pagination-hover-color: var(--wuwa-accent);
-  --bs-pagination-hover-bg: var(--wuwa-accent-08);
-  --bs-pagination-hover-border-color: var(--wuwa-line);
-  --bs-pagination-focus-color: var(--wuwa-accent);
-  --bs-pagination-focus-bg: var(--wuwa-accent-08);
-  --bs-pagination-focus-box-shadow: 0 0 0 0.2rem var(--wuwa-accent-18);
-  --bs-pagination-active-color: var(--wuwa-on-accent);
-  --bs-pagination-active-bg: var(--wuwa-accent);
-  --bs-pagination-active-border-color: var(--wuwa-accent);
-  --bs-pagination-disabled-color: var(--wuwa-line-soft);
-  --bs-pagination-disabled-bg: transparent;
-  --bs-pagination-disabled-border-color: transparent;
+/* ---- Chirpy 변수 연결. prompt 4종은 의미색이라 아이콘 색은 테마 기본값을 둔다 ---- */
+:root[data-bs-theme],
+:root:not([data-bs-theme]) {
+  --main-bg: var(--bg);
+  --mask-bg: transparent;
+  --main-border-color: var(--line);
+  --text-color: var(--text-2);
+  --text-muted-color: var(--muted);
+  --text-muted-highlight-color: var(--text);
+  --heading-color: var(--text);
+  --label-color: var(--text);
+  --blockquote-border-color: var(--accent);
+  --blockquote-text-color: var(--text);
+  --link-color: var(--accent);
+  --link-underline-color: var(--line);
+  --button-bg: var(--bg);
+  --btn-border-color: var(--line);
+  --card-bg: var(--surface);
+  --card-header-bg: var(--surface);
+  --img-bg: var(--surface);
+  --shimmer-bg: transparent;
+  --topbar-bg: var(--bg);
+  --search-border-color: var(--line);
+  --search-icon-color: var(--muted);
+  --input-focus-border-color: var(--accent);
+  --toc-highlight: var(--accent);
+  --tb-odd-bg: transparent;
+  --tb-even-bg: transparent;
+  --tb-border-color: var(--line);
+  --btn-share-color: var(--muted);
+  --btn-share-hover-color: var(--accent);
+  --kbd-wrap-color: var(--line);
+  --kbd-text-color: var(--text);
+  --kbd-bg-color: var(--surface);
+  --prompt-text-color: var(--text);
+  --prompt-tip-bg: var(--surface);
+  --prompt-info-bg: var(--surface);
+  --prompt-warning-bg: var(--surface);
+  --prompt-danger-bg: var(--surface);
+  --footnote-target-bg: var(--surface);
+  --language-border-color: transparent;
+  --highlight-bg-color: var(--code);
+  --highlighter-rouge-color: var(--text);
+  --highlight-lineno-color: #8f8480;
+  --inline-code-bg: var(--surface);
+  --code-color: var(--text);
+  --code-header-text-color: #f1d9ba;
+  --code-header-muted-color: transparent;
+  --code-header-icon-color: #f1e3d1;
+  --clipboard-checked-color: #ffb477;
+  --filepath-text-color: var(--text);
+  --bs-body-bg: var(--bg);
+  --bs-body-color: var(--text-2);
 }
 
-.dropdown-menu {
-  --bs-dropdown-bg: var(--wuwa-menu);
-  --bs-dropdown-color: var(--wuwa-text);
-  --bs-dropdown-border-color: var(--wuwa-line);
-  --bs-dropdown-link-color: var(--wuwa-text);
-  --bs-dropdown-link-hover-color: var(--wuwa-accent);
-  --bs-dropdown-link-hover-bg: var(--wuwa-accent-08);
-  --bs-dropdown-link-active-color: var(--wuwa-on-accent);
-  --bs-dropdown-link-active-bg: var(--wuwa-accent);
+/* ---- 기본 ---- */
+html {
+  background: var(--bg);
+  scroll-padding-top: calc(var(--top) + 28px);
 }
-
-.list-group {
-  --bs-list-group-bg: transparent;
-  --bs-list-group-color: var(--wuwa-text);
-  --bs-list-group-border-color: var(--wuwa-line-soft);
-  --bs-list-group-active-color: var(--wuwa-on-accent);
-  --bs-list-group-active-bg: var(--wuwa-accent);
-  --bs-list-group-active-border-color: var(--wuwa-accent);
-}
-
-/* PWA "새 콘텐츠가 있습니다 [업데이트]" 알림의 버튼. 부트스트랩 기본 파랑(#0d6efd)이
-   두 모드 모두에서 혼자 튄다. 강조색으로 채우고 글자는 --wuwa-on-accent. */
-.btn-primary {
-  --bs-btn-color: var(--wuwa-on-accent);
-  --bs-btn-bg: var(--wuwa-accent);
-  --bs-btn-border-color: var(--wuwa-accent);
-  --bs-btn-hover-color: var(--wuwa-on-accent);
-  --bs-btn-hover-bg: var(--wuwa-accent-hi);
-  --bs-btn-hover-border-color: var(--wuwa-accent-hi);
-  --bs-btn-active-color: var(--wuwa-on-accent);
-  --bs-btn-active-bg: var(--wuwa-accent-hi);
-  --bs-btn-active-border-color: var(--wuwa-accent-hi);
-}
-
-.card {
-  --bs-card-bg: transparent;
-  --bs-card-border-color: var(--wuwa-line-soft);
-  --bs-card-color: var(--wuwa-text);
-  --bs-card-cap-bg: var(--wuwa-surface-2);
-}
-
-
-/* ---- 4) 하드코딩된 색 보정 -------------------------------------------
-   Chirpy가 변수를 쓰지 않고 색을 직접 박아 둔 자리들. 토큰으로는 절대 닿지 않는다.
-   /archives/ 의 흰색 줄무늬가 제일 위험하다 — 홈만 보며 작업하면 안 보인다.
------------------------------------------------------------------- */
-
-/* 링크 hover 가 전부 주황(#d2603a !important)으로 박혀 있다.
-   이 파일에서 !important 를 쓰는 유일한 자리다. 상대가 !important 라
-   특이도나 순서로는 이길 수 없다. 선택자 목록은 원본 그대로 옮겼다. */
-#page-category a:hover,
-#page-tag a:hover,
-#access-lastmod a:hover,
-.post-tail-wrapper .license-wrapper > a:hover,
-.post-edit > a:hover,
-#search-results a:hover,
-footer a:hover,
-#topbar #breadcrumb a:hover,
-.post-meta a:not([class]):hover,
-.content a:not(.img-link):hover {
-  color: var(--wuwa-accent) !important;
-  border-bottom-color: var(--wuwa-accent);
-}
-
-/* (아카이브의 흰색 줄무늬 #archives ul li:nth-child(odd) 와 타임라인 점 후광 보정은
-    지웠다. _layouts/archives.html 을 덮어쓰며 id 를 #wuwa-archives 로 바꿔서
-    Chirpy 의 #archives 규칙이 더는 어떤 요소에도 닿지 않는다.) */
-
-/* 카테고리 접기 버튼 — 원본이 !important 라 같이 써야 한다 */
-.category-trigger {
-  color: var(--wuwa-muted) !important;
-}
-
-/* 비활성 페이지네이터 */
-.pagination .page-item.disabled .page-link,
-.pagination .disabled {
-  color: var(--wuwa-line-soft);
-}
-
-/* 각종 회색 아이콘 */
-#toc-bar button i,
-#topbar button i,
-#toc-popup .header button i,
-#search-results > article i {
-  color: var(--wuwa-muted);
-}
-
-/* 카테고리/태그 페이지의 회색 글머리 → 금색 마름모 */
-#page-category ul > li::before,
-#page-tag ul > li::before {
-  background: var(--wuwa-accent);
-  transform: rotate(45deg);
-}
-
-/* 이미지 캡션 */
-.content a.popup + em,
-.embed-video + em {
-  color: var(--wuwa-muted);
-}
-
-/* 검색창 포커스가 부트스트랩 기본 파랑으로 뜬다 */
-.form-control:focus {
-  border-color: var(--wuwa-accent);
-  box-shadow: 0 0 0 0.2rem var(--wuwa-accent-18);
-}
-
-
-/* ---- 5) 폰트 --------------------------------------------------------
-   폰트 <link> 는 _includes/metadata-hook.html 에 있다.
-   여기에 @import 를 쓸 수 없기 때문이다 — CSS 규칙상 @import 는 모든 스타일
-   규칙보다 앞서야 하는데, 이 블록 위에는 이미 Chirpy의 규칙 수천 줄이 출력돼 있다.
-   브라우저가 조용히 버리고 에러도 내지 않는다. @use 위로 옮기는 것도 불가능하다
-   (Dart Sass 가 @use 를 맨 앞에 요구한다 → 컴파일 에러).
------------------------------------------------------------------- */
 
 body {
-  font-family: var(--wuwa-font-body);
-}
-
-/* 라틴·숫자·UI 라벨만 Advent Pro. 한글은 스택 다음 순서로 자동 폴백된다.
-   덕분에 한글 본문은 웹폰트 로딩을 기다리지 않는다. */
-#sidebar .site-title,
-#sidebar ul li.nav-item a.nav-link span,
-.post-meta,
-.post-meta time,
-.pagination,
-.code-header .filepath,
-.tag,
-.post-tag {
-  font-family: var(--wuwa-font-display);
-}
-
-/* 게임 UI 라벨 톤 — 자간을 벌린다. 한글에는 영향이 거의 없다. */
-#sidebar ul li.nav-item a.nav-link span,
-.post-meta,
-.tag,
-.post-tag {
-  letter-spacing: 0.06em;
-}
-
-/* 숫자 폭을 고정해 날짜가 흔들리지 않게 한다 */
-.post-meta,
-.pagination {
-  font-variant-numeric: tabular-nums;
-}
-
-
-/* ---- 6) 형태 — 모따기 ----------------------------------------------
-   명조 UI의 정체성 절반은 "모서리를 깎은 각진 프레임"이다.
-   이걸 CSS로 만드는 방법을 셋 검토했고, 결론은 2단 구성이다.
-
-   ✗ clip-path: polygon()
-     모양은 정확하지만 box-shadow 와 outline 까지 같이 잘라낸다.
-     발광을 잃는 건 참을 수 있어도 포커스 링이 사라지는 건 접근성 문제다.
-     (부모에 filter: drop-shadow 로 우회하면 그 부모가 fixed/absolute 자식의
-      기준 상자가 되어 #toc-wrapper 의 sticky 가 깨진다)
-   ✗ border-image
-     1px 사선 테두리를 만들 수 없고 border-radius 를 통째로 무력화한다.
-   ✓ 비대칭 border-radius + corner-shape
-
-   1단(모든 브라우저): 마주 보는 두 모서리만 둥글린다 → 이미 각져 보인다.
-   2단(Chromium 139+): corner-shape: bevel 을 얹으면 그 둥근 모서리가
-        사선으로 깎인다. background·border·outline·box-shadow·overflow 가
-        전부 이 모양을 따라간다 — clip-path 가 만든 문제를 전부 피한다.
-        corner-shape 는 border-radius 가 0이 아니어야 동작하므로
-        두 단계는 "대안"이 아니라 "한 쌍"이다.
-   지원하지 않는 브라우저는 둥근 모서리로 보인다. 다른 모습이지 깨진 모습이 아니다.
------------------------------------------------------------------- */
-
-/* 1단 — Chirpy가 10px 둥근 모서리를 주는 면들을 그대로 대상으로 삼는다 */
-.post-preview,
-.post-preview::before,
-.highlight,
-div[class^='language-'],
-blockquote[class^='prompt-'],
-.preview-img,
-.categories.card,
-.embed-video {
-  border-radius: 0 var(--wuwa-cut) 0 var(--wuwa-cut);
-}
-
-/* 안쪽 이미지는 바깥보다 1~2px 작게. 같은 값이면 모서리에 밝은 실선이 비친다 */
-.preview-img img {
-  border-radius: 0 calc(var(--wuwa-cut) - 1px) 0 calc(var(--wuwa-cut) - 1px);
-}
-
-.tag,
-.post-tag,
-#back-to-top,
-.code-header button,
-.pagination .page-link,
-#search-input,
-search {
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-}
-
-/* 2단 — 깎기 */
-@supports (corner-shape: bevel) {
-  .post-preview,
-  .post-preview::before,
-  .highlight,
-  div[class^='language-'],
-  blockquote[class^='prompt-'],
-  .preview-img,
-  .preview-img img,
-  .categories.card,
-  .embed-video,
-  .tag,
-  .post-tag,
-  #back-to-top,
-  .code-header button,
-  .pagination .page-link,
-  #search-input,
-  search {
-    corner-shape: bevel;
-  }
-}
-
-/* 아바타 — 마크업에 Bootstrap 의 .rounded-circle(50% !important)이 붙어 있어
-   !important 없이는 못 이긴다. 원형을 깨고 육각형에 가까운 각진 형태로. */
-#sidebar #avatar.rounded-circle {
-  border-radius: 0 var(--wuwa-cut) 0 var(--wuwa-cut) !important;
-  box-shadow: var(--wuwa-accent) 0 0 0 2px, 0 0 18px rgb(var(--wuwa-accent-rgb) / 25%);
-}
-
-@supports (corner-shape: bevel) {
-  #sidebar #avatar.rounded-circle {
-    corner-shape: bevel;
-  }
-}
-
-
-/* ---- 7) 전역 연출 ---------------------------------------------------
-   ⚠ 이전 버전에는 화면 전체에 72px 격자를 깔았는데, 그게 이 테마가
-   "명조가 아니라 사이버펑크"로 읽히던 가장 큰 원인이었다.
-   실제 게임 UI에는 화면을 덮는 격자·스캔라인 패턴이 없다.
-   대신 어두운 막 + 가장자리 비네팅 + 아주 옅은 따뜻한 빛이 전부다.
-
-   body::before 를 쓰는 이유: background-attachment: fixed 는 iOS Safari 에서
-   스크롤 리페인트가 심하다. 고정 가상요소가 같은 결과를 훨씬 싸게 낸다.
-   z-index: -1 이면 본문 뒤로 가되 캔버스 배경보다는 위에 그려진다.
------------------------------------------------------------------- */
-
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    /* 상단에서 내려오는 아주 옅은 따뜻한 빛 */
-    radial-gradient(140% 60% at 50% -10%, var(--wuwa-glow) 0%, transparent 60%),
-    /* 가장자리 비네팅 — 중앙의 글을 향해 시선을 모은다 */
-    radial-gradient(120% 90% at 50% 45%, transparent 45%, var(--wuwa-vignette) 100%);
-}
-
-::selection {
-  background: var(--wuwa-accent-35);
-  color: var(--wuwa-text-hi);
-}
-
-/* 스크롤바. #sidebar 와 #toc-wrapper 는 Chirpy가 일부러 숨겨 두었으므로 건드리지 않는다. */
-html {
-  scrollbar-width: thin;
-  scrollbar-color: var(--wuwa-accent-dim) var(--wuwa-black);
-}
-
-body::-webkit-scrollbar {
-  width: 10px;
-}
-
-body::-webkit-scrollbar-track {
-  background: var(--wuwa-black);
-}
-
-body::-webkit-scrollbar-thumb {
-  background: var(--wuwa-accent-dim);
-  border: 2px solid var(--wuwa-black);
-}
-
-/* 포커스 표시. Chirpy 가 .nav-link:focus-visible { outline: 0 } 으로 지워 두어
-   같은 특이도(0,2,0)로 되살린다. 키보드 사용자에게 필수다. */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-.nav-link:focus-visible,
-.wuwa-tile:focus-visible {
-  outline: 2px solid var(--wuwa-accent);
-  outline-offset: 2px;
-}
-
-
-/* ---- 8) 사이드바 ----------------------------------------------------
-   theme_mode: dark 를 켜면 Chirpy 가 라이트/다크 토글 버튼과 그 옆 구분선
-   (.icon-border)을 아예 렌더링하지 않는다. .sidebar-bottom 에 GitHub 아이콘만
-   남아 허전해지므로 정렬을 다시 잡아 준다.
------------------------------------------------------------------- */
-
-#sidebar {
-  border-right: 1px solid var(--wuwa-line);
-}
-
-#sidebar .site-title {
-  font-size: 1.25rem;
-  letter-spacing: -0.025em;
+  background: var(--bg);
+  color: var(--text-2);
+  font-family: var(--sans);
+  overflow-x: clip;
   word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
-/* 제목 앞 금색 마름모.
-   게임 메뉴의 "Terminal" 제목 앞에 붙는 작은 금색 문양과 같은 역할이다.
-   명조 UI는 이런 작은 마름모/브래킷으로 위계를 표시하지 큰 장식을 쓰지 않는다. */
-#sidebar .site-title::before {
-  content: '';
-  display: inline-block;
-  width: 0.45rem;
-  height: 0.45rem;
-  margin-right: 0.55rem;
-  vertical-align: middle;
-  background: var(--wuwa-accent);
-  transform: rotate(45deg);
-}
-
-/* 우측 패널 제목(최근 업데이트 / 인기 태그)도 같은 라벨 문법으로.
-   금색 작은 글씨 + 아래로 길게 빠지는 얇은 금색 선. */
-#panel-wrapper .panel-heading,
-#search-hints .panel-heading {
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.08em;
-  color: var(--wuwa-accent);
-  border-bottom: 1px solid var(--wuwa-line-gold);
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.85rem;
-}
-
-/* 최근 업데이트 목록에 01·02·03 번호를 붙인다.
-   에코 화면 우측의 번호 레일과 같은 문법이다. 템플릿을 고칠 필요 없이
-   CSS 카운터로 만든다.
-
-   ⚠ Chirpy 는 이 <li> 에 .text-truncate(white-space:nowrap + ellipsis)를 준다.
-   li 를 flex 로 바꾸면 그 말줄임이 죽으므로, 말줄임 책임을 안쪽 <a> 로 옮긴다. */
-#access-lastmod ul {
-  counter-reset: wuwa-recent;
-}
-
-#access-lastmod ul li {
-  counter-increment: wuwa-recent;
-  display: flex;
-  align-items: baseline;
-  gap: 0.65rem;
-  padding-bottom: 0.3rem;
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-#access-lastmod ul li::before {
-  content: counter(wuwa-recent, decimal-leading-zero);
-  flex: none;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: var(--wuwa-accent);
-  opacity: 0.7;
-}
-
-#access-lastmod ul li > a {
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-#sidebar .site-subtitle {
-  font-size: 88%;
-  letter-spacing: 0.02em;
-}
-
-/* 메뉴 목록 위 섹션 라벨.
-   게임 UI의 라벨은 "금색 작은 글씨 + 그 아래 얇은 금색 선" 형태다.
-   선을 라벨 폭이 아니라 패널 폭으로 길게 빼는 것이 그쪽 문법이다.
-   ⚠ 반드시 ul.nav 로 좁힌다. 그냥 #sidebar ul 이면 사이드바 하단의 테마 토글
-   드롭다운(<ul class="dropdown-menu">)에도 NAVIGATION 라벨이 붙는다. */
-#sidebar ul.nav::before {
-  content: 'NAVIGATION';
-  display: block;
-  margin: 0 1.5rem 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--wuwa-line-gold);
-  font-family: var(--wuwa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  color: var(--wuwa-accent);
-}
-
-/* 활성/hover 표시는 가상요소 대신 inset box-shadow 로 그린다.
-   Chirpy 가 이미 쓰는 가상요소와 충돌하지 않고, 움직임이 없어
-   "동작 줄이기" 설정에서 따로 꺼 줄 것도 없다. */
-/* 에코 화면의 좌측 아이콘 레일처럼 — 아이콘을 키우고 라벨은 줄여
-   세로로 일정한 리듬을 만든다. 아이콘이 먼저 읽히고 글자가 따라온다.
-   활성 항목에서만 아이콘이 금색이 되어 "지금 여기"를 알린다. */
-#sidebar ul li.nav-item a.nav-link {
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  padding-top: 0.72rem;
-  padding-bottom: 0.72rem;
-  transition: box-shadow 0.25s ease, background-color 0.25s ease;
-}
-
-#sidebar ul li.nav-item a.nav-link i {
-  font-size: 1.05rem;
-  opacity: 1;
-  margin-right: 1.15rem;
-  color: var(--wuwa-muted);
-  transition: color 0.25s ease;
-}
-
-#sidebar ul li.nav-item a.nav-link:hover i,
-#sidebar ul li.nav-item.active a.nav-link i {
-  color: var(--wuwa-accent);
-}
-
-#sidebar ul li.nav-item a.nav-link span {
-  font-size: 82%;
-  letter-spacing: 0.1em;
-}
-
-#sidebar ul li.nav-item a.nav-link:hover {
-  box-shadow: inset 2px 0 0 var(--wuwa-accent-35);
-}
-
-#sidebar ul li.nav-item.active a.nav-link {
-  box-shadow: inset 2px 0 0 var(--wuwa-accent), 0 0 14px rgb(var(--wuwa-accent-rgb) / 12%);
-}
-
-/* 하단 줄(테마 토글 + GitHub + RSS) 간격 */
-#sidebar .sidebar-bottom {
-  gap: 0.6rem;
-  justify-content: flex-start;
-}
-
-
-/* ---- 9) 상단바 ------------------------------------------------------ */
-
-#topbar-wrapper {
-  border-bottom: 1px solid var(--wuwa-line);
-}
-
-#topbar #breadcrumb {
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.08em;
-}
-
-search {
-  border-color: var(--wuwa-line);
-}
-
-/* 게임 UI의 정보 표기는 일관되게 "금색 라벨 + 뼈색 값"이다
-   (Birthday / SOL3 Phase / Union Level 행이 전부 그 형태다).
-   블로그에서 라벨 역할을 하는 건 .post-meta 의 달력·폴더 아이콘이므로
-   아이콘만 금색으로 두고 글자는 값 쪽 색을 유지한다. */
-.post-meta i,
-.post-tail-wrapper .post-meta i {
-  color: var(--wuwa-accent);
-  opacity: 0.8;
-}
-
-
-/* ---- 10) 홈 — 공명자 선택형 좌우 분할 --------------------------------
-   여기부터는 CSS 만으로 되는 일이 아니라서 _layouts/home.html 을 직접 덮어썼다.
-   (Jekyll 은 사이트 소스의 같은 경로 파일을 gem 보다 먼저 쓴다.
-    이 저장소에서 그게 실제로 동작한다는 건 _includes/metadata-hook.html 로 확인했다)
-   마크업 구조와 "타일을 왜 <a> 로 두는가"는 그 파일 주석에 적어 두었다.
-
-   레퍼런스(공명자 선택 화면)의 배치:
-     왼쪽  선택 목록 — 번호 + 이름이 붙은 좁은 타일이 세로로 쌓인다
-     오른쪽 상세     — 이름, 라벨-값 스탯 행, 설명, 진입 버튼
-     선택된 타일은 목록에서 살짝 튀어나온다
-
-   ⚠ 폭 계산 근거: Chirpy 의 xl 레이아웃에서 본문 칸은 806px, 우측 패널이 269px 다.
-   그 806px 안에서 다시 좌우로 쪼개는 것이므로 목록을 17rem(272px)으로 묶고
-   나머지를 상세에 준다. 850px(Chirpy lg) 미만에서는 상세를 숨기고
-   목록만 평범한 링크 목록으로 쓴다 — 좁은 화면에서 좌우 분할은 둘 다 못 읽게 만든다.
------------------------------------------------------------------- */
-
-.wuwa-select {
-  margin-top: 2rem;
-}
-
-@media (min-width: 850px) {
-  .wuwa-select {
-    display: grid;
-    grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
-    gap: 1.75rem;
-    align-items: start;
-  }
-}
-
-/* ── 좌: 선택 목록 ────────────────────────────────────────────── */
-
-.wuwa-roster__label {
-  margin: 0 0 0.75rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--wuwa-line-gold);
-  font-family: var(--wuwa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.28em;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-roster__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.wuwa-roster__list li + li {
-  margin-top: 0.4rem;
-}
-
-.wuwa-tile {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  background-color: var(--wuwa-surface);
-  color: var(--wuwa-text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.wuwa-tile:hover,
-.wuwa-tile:focus-visible,
-.wuwa-tile.is-active {
-  border-color: var(--wuwa-accent);
-  background-color: var(--wuwa-accent-08);
-  text-decoration: none;
-}
-
-/* 선택된 타일이 오른쪽으로 밀려 나온다 —
-   게임에서 선택된 공명자 카드가 목록 밖으로 튀어나오는 그 동작이다. */
-.wuwa-tile.is-active {
-  transform: translateX(4px);
-}
-
-.wuwa-tile__no {
-  flex: none;
-  font-family: var(--wuwa-font-display);
-  font-size: 1.1rem;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  color: var(--wuwa-muted);
-  opacity: 0.45;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.wuwa-tile:hover .wuwa-tile__no,
-.wuwa-tile:focus-visible .wuwa-tile__no,
-.wuwa-tile.is-active .wuwa-tile__no {
-  color: var(--wuwa-accent);
-  opacity: 1;
-}
-
-.wuwa-tile__body {
-  /* flex 자식은 기본 min-width 가 auto 라 내용보다 작아지지 않는다.
-     0 으로 풀어 주지 않으면 아래 말줄임이 걸리지 않고 타일이 삐져나간다. */
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-}
-
-.wuwa-tile__title {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.92rem;
+h1, h2, h3, h4, h5 {
+  font-family: var(--serif);
   font-weight: 600;
-  color: var(--wuwa-text-hi);
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
-.wuwa-tile__meta {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--wuwa-muted);
+[hidden] { display: none !important; }
+
+:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
 }
 
-.wuwa-tile__pin {
-  flex: none;
-  font-size: 0.75rem;
-  color: var(--wuwa-accent);
-}
-
-/* ── 우: 상세 ─────────────────────────────────────────────────── */
-
-@media (max-width: 849px) {
-  .wuwa-detail {
-    display: none;
-  }
-}
-
-.wuwa-panel {
-  padding: 1.6rem 1.75rem 1.4rem;
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut) 0 var(--wuwa-cut);
-  background-color: var(--wuwa-surface);
-}
-
-.wuwa-panel__eyebrow {
-  margin: 0 0 0.35rem;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-panel__title {
-  margin: 0 0 1.1rem;
-  font-size: 1.5rem;
-  line-height: 1.35;
-}
-
-.wuwa-panel__title a {
-  color: var(--wuwa-text-hi);
-  text-decoration: none;
-}
-
-.wuwa-panel__title a:hover {
-  color: var(--wuwa-accent);
-  text-decoration: none;
-}
-
-/* 라벨 ─── 값 스탯 행. 에코 화면의 HP / ATK / DEF 목록과 같은 문법으로,
-   라벨은 금색 작은 글씨로 왼쪽, 값은 오른쪽 끝에 붙인다. */
-.wuwa-stats {
-  margin: 0 0 1.2rem;
-}
-
-.wuwa-stats__row {
+.h-star,
+.content > h2 {
   display: flex;
   align-items: baseline;
-  gap: 0.75rem;
-  padding: 0.4rem 0;
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
+  gap: 0.45em;
 
-.wuwa-stats dt {
-  flex: none;
-  width: 5.5rem;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.68rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-stats dd {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  text-align: right;
-  font-size: 0.85rem;
-  color: var(--wuwa-text);
-  overflow-wrap: anywhere;
-}
-
-.wuwa-panel__summary {
-  font-size: 0.92rem;
-  line-height: 1.7;
-  color: var(--wuwa-muted);
-}
-
-.wuwa-panel__summary p {
-  margin: 0;
-}
-
-/* 진입 버튼 — 게임 하단 조작 버튼과 같은 "채움 없는 테두리형" */
-.wuwa-panel__go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 1.25rem;
-  padding: 0.45rem 1.1rem;
-  border: 1px solid var(--wuwa-line-gold);
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  font-family: var(--wuwa-font-display);
-  font-size: 0.78rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--wuwa-accent);
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.wuwa-panel__go:hover {
-  background-color: var(--wuwa-accent-18);
-  color: var(--wuwa-accent-hi);
-  text-decoration: none;
-}
-
-/* 모따기는 여기서도 2단 구성(6번 섹션 참고) */
-@supports (corner-shape: bevel) {
-  .wuwa-tile,
-  .wuwa-panel,
-  .wuwa-panel__go {
-    corner-shape: bevel;
+  &::before {
+    content: '';
+    flex: none;
+    width: 0.76em;
+    aspect-ratio: 1;
+    translate: 0 6%;
+    background: var(--star);
+    mask: var(--star-shape) center / contain no-repeat;
   }
 }
 
-/* ---- 타일 등장 --------------------------------------------------
-   이전 구조(카드 목록)의 등장 애니메이션을 새 구조로 옮겼다.
-
-   ⚠ 이름은 여전히 고유해야 한다. Chirpy 가 이미 @keyframes fade-up 을 정의해
-   목차(#toc-wrapper)에 쓰고 있어서, 같은 이름을 다시 정의하면 나중 것이
-   앞 것을 조용히 대체한다.
------------------------------------------------------------------- */
-
-@keyframes post-card-fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.wuwa-roster__list li {
-  /* both = 시작 전엔 from, 끝난 뒤엔 to 를 유지. 없으면 delay 동안 깜빡인다. */
-  animation: post-card-fade-up 0.35s ease-out both;
-}
-
-/* _config.yml 의 paginate: 10 → 한 페이지에 최대 10개 */
-@for $i from 1 through 10 {
-  .wuwa-roster__list li:nth-child(#{$i}) {
-    animation-delay: ($i - 1) * 45ms;
-  }
-}
-
-
-/* ---- 11) 본문 타이포그래피 ------------------------------------------ */
-
-/* 섹션 제목 앞 마커. h2 는 금색 막대, h3 는 금색 마름모. */
-.content h2 {
-  position: relative;
-  padding-left: 0.85rem;
-}
-
-.content h2::before {
-  content: '';
+.room-skip {
   position: absolute;
-  left: 0;
-  top: 0.22em;
-  width: 3px;
-  height: 0.85em;
-  background: var(--wuwa-accent);
-  box-shadow: 0 0 10px var(--wuwa-accent-35);
+  left: 12px;
+  top: -80px;
+  z-index: 50;
+  padding: 10px 14px;
+  background: var(--surface);
+  color: var(--text);
+
+  &:focus { top: 12px; }
 }
 
-.content h3 {
-  position: relative;
-  padding-left: 0.85rem;
-}
-
-.content h3::before {
-  content: '';
-  position: absolute;
-  left: 1px;
-  top: 0.45em;
-  width: 6px;
-  height: 6px;
-  background: var(--wuwa-gold);
-  transform: rotate(45deg);
-}
-
-/* 인용 — 왼쪽 금색 선 + 살짝 올라온 면 */
-.content blockquote {
-  border-left: 2px solid var(--wuwa-accent-35);
-  background: rgb(var(--wuwa-accent-rgb) / 4%);
-  padding: 0.6rem 1rem;
-}
-
-/* 구분선을 음파로. 명조의 "공명" 모티프를 가장 직접적으로 쓰는 자리다. */
-.content hr {
-  height: 12px;
+.room-bare {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
   border: 0;
-  opacity: 1;
-  background-color: transparent;
-  background-repeat: repeat-x;
-  background-position: center;
-  background-size: 120px 12px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='12'%3E%3Cpath d='M0 6h34l5-4 4 8 5-7 4 5 5-2h63' fill='none' stroke='%23c8a972' stroke-opacity='.45' stroke-width='1.2'/%3E%3C/svg%3E");
-  margin: 2.5rem 0;
-}
-
-/* 표 — 헤더 아래에 금색 밑줄 */
-.content table thead {
-  border-bottom: 1px solid var(--wuwa-accent-35);
-}
-
-.content table thead th {
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.04em;
-  color: var(--wuwa-text-hi);
-}
-
-/* 표를 에코 화면의 스탯 목록처럼 — 배경 줄무늬가 아니라 행마다 얇은 선으로
-   나눈다. 게임 UI가 정확히 그 방식이다(HP / ATK / DEF 행).
-   첫 칸은 라벨이므로 값보다 한 단 낮춰 라벨↔값 위계를 만든다. */
-.content table tbody tr {
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-.content table tbody tr:hover {
-  background-color: var(--wuwa-accent-08);
-}
-
-.content table tbody td:first-child {
-  color: var(--wuwa-muted-hi);
-}
-
-
-/* ---- 12) 코드 블록 / 프롬프트 ----------------------------------------
-   ⚠ --highlight-bg-color 만 바꾸면 코드 블록 배경이 바뀌지 않는다.
-   구문 강조(rouge) 테마가 배경색을 변수가 아니라 값으로 직접 박아 두기 때문이다.
-     .highlight { background-color: var(--highlight-bg-color) }   ← (0,1,0)
-     :root[data-bs-theme=dark] .highlight { background-color:#151515 }  ← (0,3,0) 승
-   그래서 같은 (0,3,0) 으로 맞춰 뒤에서 다시 덮는다. 미리보기(속성 없음)까지
-   커버하려고 :not() 쪽도 같이 적는다.
------------------------------------------------------------------- */
-
-:root[data-bs-theme] .highlight,
-:root[data-bs-theme] .highlight .w,
-:root:not([data-bs-theme]) .highlight,
-:root:not([data-bs-theme]) .highlight .w {
-  background-color: var(--wuwa-well);
-  color: var(--wuwa-text);
-}
-
-/* 같은 이유로 박혀 있는 나머지 두 곳.
-   .err 는 예전 배경색(#151515)을 "글자색"으로 쓰고 있어서 새 배경 위에서
-   글자가 사라진다. 잔상 레드로 바꾼다. */
-:root[data-bs-theme] .highlight .gh,
-:root:not([data-bs-theme]) .highlight .gh {
-  background-color: var(--wuwa-well);
-}
-
-:root[data-bs-theme] .highlight .err,
-:root:not([data-bs-theme]) .highlight .err {
-  color: var(--wuwa-red-text);
-}
-
-
-/* Chirpy 는 코드 헤더 왼쪽에 맥OS 창 버튼 같은 회색 점 3개를 그린다
-   (점 하나를 background-color 로, 나머지 둘을 box-shadow 오프셋으로).
-   명조 톤에 맞지 않으므로 금색 막대 하나로 바꾼다. */
-div[class^='language-'] .code-header::before {
-  width: 2px;
-  height: 0.85rem;
-  border-radius: 0;
-  background-color: var(--wuwa-accent);
-  box-shadow: 0 0 8px var(--wuwa-accent-35);
-}
-
-.code-header {
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-/* 언어 라벨 */
-.code-header span.filepath,
-.code-header > span {
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.1em;
-}
-
-/* 프롬프트 박스 왼쪽에 의미색 막대. 아이콘 색과 짝을 맞춘다. */
-blockquote[class^='prompt-'] {
-  border-left: 2px solid var(--wuwa-line-soft);
-}
-
-blockquote.prompt-tip {
-  border-left-color: var(--prompt-tip-icon-color);
-}
-
-blockquote.prompt-info {
-  border-left-color: var(--prompt-info-icon-color);
-}
-
-blockquote.prompt-warning {
-  border-left-color: var(--prompt-warning-icon-color);
-}
-
-blockquote.prompt-danger {
-  border-left-color: var(--prompt-danger-icon-color);
-}
-
-
-/* ---- 13) 태그 · 카테고리 · 아카이브 ---------------------------------
-   /tags/ · /categories/ · /archives/ 는 전부 템플릿을 직접 덮어썼다.
-   태그·카테고리는 타일 격자(.wuwa-grid / .wuwa-cell), 아카이브는 연도별
-   기록 로그(.wuwa-log)이고, 모양은 전부 15번 섹션에 있다.
-
-   여기 남은 것은 글 본문 아래 붙는 태그 칩(.post-tags .post-tag)뿐이다.
-   Chirpy 의 /tags/ 용 .tag 규칙은 이제 대상이 없어서 걷어냈다.
------------------------------------------------------------------- */
-
-.post-tags .post-tag {
-  border: 1px solid var(--wuwa-line);
-}
-
-/* 태그 hover — 카드보다 작은 요소라 움직임도 더 작게(-2px) */
-@media (hover: hover) {
-  .post-tags .post-tag {
-    /* Chirpy 는 transition 을 :hover 안에만 둬서 마우스를 뗄 때는 뚝 끊긴다.
-       기본 상태에 두면 들어올 때와 나갈 때 모두 부드러워진다. */
-    transition:
-      background 0.35s ease-in-out,
-      box-shadow 0.25s ease,
-      transform 0.2s ease;
-  }
-
-  .post-tags .post-tag:hover {
-    /* transform 하나에 여러 함수를 나열하면 순서대로 적용된다.
-       속성을 두 번 쓰면 나중 것이 앞 것을 덮어쓰므로 반드시 한 줄에 적는다. */
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 0 12px rgb(var(--wuwa-accent-rgb) / 20%);
-  }
-}
-
-
-/* ---- 14) 페이지네이션 · TOC · 기타 ---------------------------------- */
-
-.pagination .page-item.active .page-link {
-  box-shadow: 0 0 14px rgb(var(--wuwa-accent-rgb) / 30%);
-}
-
-/* TOC 활성 항목 — 사이드바와 같은 신호 체계(왼쪽 금색 막대)를 쓴다 */
-#toc-wrapper ul .toc-link.active {
-  box-shadow: inset 2px 0 0 var(--wuwa-accent);
-}
-
-/* 하단 조작 힌트 버튼 문법 — 얇은 테두리 + 반투명 채움 + 넓은 자간.
-   게임 화면 아래쪽의 Switch / Auto Equip 버튼이 이 모양이다.
-   채워진 버튼이 아니라 "테두리만 있는 버튼"이라는 게 핵심이다. */
-.pagination .page-link,
-#back-to-top {
-  border: 1px solid var(--wuwa-line);
-  background-color: var(--wuwa-surface);
-  letter-spacing: 0.08em;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
-}
-
-.pagination .page-item:not(.active) .page-link:hover,
-#back-to-top:hover {
-  border-color: var(--wuwa-accent-35);
-  background-color: var(--wuwa-accent-08);
-}
-
-footer {
-  border-top: 1px solid var(--wuwa-line);
-}
-
-
-/* ---- 15) 새로 짠 템플릿의 부품 ---------------------------------------
-   아래 클래스들은 CSS 만으로는 만들 수 없어서 템플릿을 직접 덮어쓰며 생긴 것이다.
-     _includes/sidebar.html   → .wuwa-status  (프로필 스탯 블록)
-     _includes/topbar.html    → .wuwa-hud     (상단 판독값)
-     _layouts/post.html       → .post-meta.wuwa-stats (글 머리 스탯)
-     _layouts/tags.html       → .wuwa-grid / .wuwa-cell
-     _layouts/categories.html → .wuwa-cell--group / .wuwa-subchip
-     _layouts/archives.html   → .wuwa-log     (연도별 기록 로그)
-     _layouts/about.html      → .wuwa-profile (정보 탭 — 공명자 상세)
-     _includes/search-*.html  → .wuwa-hit     (검색 결과)
-     _layouts/guestbook.html  → .wuwa-guestbook (방명록)
-   각 파일 주석에 "왜 그렇게 짰는지"가 적혀 있다.
------------------------------------------------------------------- */
-
-/* ── 사이드바 프로필 스탯 ─────────────────────────────────────── */
-
-.wuwa-status {
-  width: 100%;
-  margin: 1.25rem 0 0;
-}
-
-.wuwa-status__row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.3rem 0;
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-.wuwa-status dt {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.62rem;
-  font-weight: 400;
-  letter-spacing: 0.18em;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-status dd {
-  margin: 0;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--wuwa-text-hi);
-}
-
-/* ── 상단바 HUD 판독값 ───────────────────────────────────────── */
-
-/* 좁은 화면에서는 상단바에 자리가 없어 숨긴다.
-   Bootstrap 유틸리티(d-none/d-lg-inline-flex)를 쓰지 않는 이유는 topbar.html
-   주석에 적어 두었다 — Chirpy 번들에 그 클래스가 없어서 요소가 통째로 사라졌다. */
-.wuwa-hud {
-  display: none;
-}
-
-@media (min-width: 850px) {
-  .wuwa-hud {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.45rem;
-    margin-left: auto;
-    margin-right: 1.25rem;
-    font-family: var(--wuwa-font-display);
-    white-space: nowrap;
-  }
-}
-
-.wuwa-hud__label {
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-hud__value {
-  font-size: 0.85rem;
-  font-variant-numeric: tabular-nums;
-  color: var(--wuwa-muted-hi);
-}
-
-/* 경로 표시 앞의 금색 마름모 — 게임 화면 제목 앞 문양과 같은 역할 */
-#topbar #breadcrumb::before {
-  content: '';
-  display: inline-block;
-  width: 0.38rem;
-  height: 0.38rem;
-  margin-right: 0.55rem;
-  vertical-align: middle;
-  background: var(--wuwa-accent);
-  transform: rotate(45deg);
-}
-
-/* ── 글 머리 스탯 ────────────────────────────────────────────── */
-
-/* .wuwa-stats 의 기본 모양은 10번 섹션에 있다. 여기서는 글 페이지에서만
-   필요한 차이(위아래 여백, 라벨 폭)를 얹는다. */
-.post-meta.wuwa-stats {
-  margin: 1.25rem 0 1.5rem;
-}
-
-.post-meta.wuwa-stats dt {
-  width: 6.5rem;
-}
-
-/* Chirpy 가 .post-meta 안의 <em> 을 기울임 없이 쓰도록 해 둔 걸 유지하되,
-   값 쪽 글자색만 본문색으로 맞춘다. */
-.post-meta.wuwa-stats dd,
-.post-meta.wuwa-stats dd em {
-  color: var(--wuwa-text);
-  font-style: normal;
-}
-
-/* ── 태그 · 카테고리 타일 격자 ───────────────────────────────── */
-
-.wuwa-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 0.75rem;
-  margin-top: 1.5rem;
-}
-
-.wuwa-cell {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding: 0.95rem 1rem;
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  background-color: var(--wuwa-surface);
-  color: var(--wuwa-text);
-  text-decoration: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-a.wuwa-cell:hover,
-a.wuwa-cell:focus-visible {
-  border-color: var(--wuwa-accent);
-  background-color: var(--wuwa-accent-08);
-  text-decoration: none;
-}
-
-/* 수치를 이름보다 크게 올린다 — 게임 타일은 수치가 먼저 읽힌다 */
-.wuwa-cell__count {
-  font-family: var(--wuwa-font-display);
-  font-size: 1.45rem;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-cell__name {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  font-size: 0.85rem;
-  letter-spacing: 0.02em;
-  color: var(--wuwa-text-hi);
-}
-
-/* 카테고리 타일은 <a> 가 아니라 <div> 다 — 안에 하위 카테고리 링크가
-   또 들어가기 때문이다. 링크 안에 링크는 넣을 수 없다. */
-.wuwa-cell--group {
-  grid-column: span 1;
-}
-
-.wuwa-cell__link {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
+  background: none;
   color: inherit;
-  text-decoration: none;
 }
 
-.wuwa-cell__link:hover {
-  text-decoration: none;
-}
-
-.wuwa-cell--group:hover {
-  border-color: var(--wuwa-accent);
-  background-color: var(--wuwa-accent-08);
-}
-
-.wuwa-cell__subs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.3rem;
-  margin-top: 0.55rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--wuwa-line-soft);
-}
-
-.wuwa-subchip {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.3rem;
-  padding: 0.15rem 0.45rem;
-  border: 1px solid var(--wuwa-line-soft);
-  border-radius: 0 4px 0 4px;
-  font-size: 0.72rem;
-  color: var(--wuwa-muted);
-  text-decoration: none;
-}
-
-.wuwa-subchip:hover {
-  border-color: var(--wuwa-accent-35);
-  color: var(--wuwa-accent);
-  text-decoration: none;
-}
-
-.wuwa-subchip span {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.65rem;
-  color: var(--wuwa-accent);
-}
-
-@supports (corner-shape: bevel) {
-  .wuwa-cell,
-  .wuwa-subchip {
-    corner-shape: bevel;
-  }
-}
-
-
-/* ── 아카이브 — 기록 로그 ─────────────────────────────────────────
-   _layouts/archives.html 을 덮어써서 만든 마크업이다.
-   연도 헤더는 게임 섹션 제목 문법(큰 금색 수치 + 작은 라벨 + 오른쪽으로
-   길게 빠지는 선), 행은 홈 선택 목록과 같은 신호 체계를 쓴다 —
-   흐린 번호가 hover 때 금색으로 켜지고, 행이 금색 프레임을 받으며 살짝 밀려 나온다.
-   페이지를 넘나들어도 "같은 게임 UI"로 느껴지게 하려고 일부러 맞췄다. */
-
-.wuwa-log {
-  margin-top: 1.5rem;
-}
-
-.wuwa-log__year + .wuwa-log__year {
-  margin-top: 2.25rem;
-}
-
-.wuwa-log__head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  margin-bottom: 0.6rem;
-}
-
-/* 헤더 오른쪽으로 길게 빠지는 금색 선 */
-.wuwa-log__head::after {
-  content: '';
-  flex: 1;
-  align-self: center;
-  border-top: 1px solid var(--wuwa-line-gold);
-}
-
-.wuwa-log__yr {
+.eyebrow {
   margin: 0;
-  font-family: var(--wuwa-font-display);
-  font-size: 2rem;
+  color: var(--accent);
+  font-family: var(--logo);
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  color: var(--wuwa-accent);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+
+  a { color: inherit; }
 }
 
-.wuwa-log__count {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.68rem;
-  letter-spacing: 0.22em;
-  color: var(--wuwa-muted);
-}
+.i-out { width: 0.78em; height: 0.78em; margin-left: 0.14em; vertical-align: -0.04em; }
+.i-back { width: 1.05em; height: 0.63em; margin-right: 0.65em; }
 
-.wuwa-log__list {
+#main-wrapper {
   margin: 0;
   padding: 0;
-  list-style: none;
-}
+  transform: none !important;
 
-/* 행 구분선은 <li> 에, 선택 프레임은 안쪽 <a> 에 둔다.
-   한 요소에 둘 다 주면 모따기 radius 때문에 평소 구분선 끝이 휘어 보인다. */
-.wuwa-log__list li {
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-.wuwa-log__row {
-  display: grid;
-  grid-template-columns: 2rem 3.4rem minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.9rem;
-  padding: 0.7rem 0.9rem;
-  border: 1px solid transparent;
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  color: var(--wuwa-text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-.wuwa-log__row:hover,
-.wuwa-log__row:focus-visible {
-  border-color: var(--wuwa-accent);
-  background-color: var(--wuwa-accent-08);
-  text-decoration: none;
-  transform: translateX(3px);
-}
-
-.wuwa-log__no {
-  font-family: var(--wuwa-font-display);
-  font-size: 1rem;
-  letter-spacing: 0.06em;
-  color: var(--wuwa-muted);
-  opacity: 0.45;
-  transition: color 0.2s ease, opacity 0.2s ease;
-}
-
-.wuwa-log__row:hover .wuwa-log__no,
-.wuwa-log__row:focus-visible .wuwa-log__no {
-  color: var(--wuwa-accent);
-  opacity: 1;
-}
-
-.wuwa-log__date {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  font-variant-numeric: tabular-nums;
-  color: var(--wuwa-muted-hi);
-}
-
-.wuwa-log__title {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  color: var(--wuwa-text-hi);
-}
-
-.wuwa-log__cat {
-  font-family: var(--wuwa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--wuwa-muted);
-}
-
-/* 좁은 화면에서는 카테고리 칸을 없애고 제목에 폭을 몰아준다 */
-@media (max-width: 575px) {
-  .wuwa-log__row {
-    grid-template-columns: 1.6rem 3rem minmax(0, 1fr);
-    gap: 0.6rem;
-    padding: 0.65rem 0.4rem;
+  > .container {
+    max-width: none;
+    min-height: 60vh;
+    padding: 0 !important; /* 넓은 화면용 !important 여백을 없앤다 */
   }
 
-  .wuwa-log__cat {
-    display: none;
-  }
-
-  .wuwa-log__yr {
-    font-size: 1.6rem;
-  }
+  > .container > .row { margin: 0; }
 }
 
-@supports (corner-shape: bevel) {
-  .wuwa-log__row {
-    corner-shape: bevel;
-  }
-}
+main#content { width: 100%; max-width: none; padding: 0; outline: 0; }
+#tail-wrapper { width: 100%; max-width: 1108px; margin-inline: auto; padding: 0 var(--pad) !important; min-height: 0; > * { max-width: 754px; } }
 
-
-
-/* ── 정보 탭 — 공명자 상세 ────────────────────────────────────────
-   _layouts/about.html 의 마크업이다. 왼쪽 프로필 카드 + 오른쪽 본문.
-   본문은 작성자가 마크다운으로 쓴 그대로이고, 여기서는 모양만 입힌다. */
-
-.wuwa-profile__grid {
-  display: grid;
-  gap: 1.75rem;
-  margin-top: 1.25rem;
-}
-
-@media (min-width: 850px) {
-  .wuwa-profile__grid {
-    grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
-    align-items: start;
-  }
-}
-
-.wuwa-profile__card {
-  padding: 1.4rem 1.3rem;
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut) 0 var(--wuwa-cut);
-  background-color: var(--wuwa-surface);
-}
-
-.wuwa-profile__avatar {
-  width: 9rem;
-  aspect-ratio: 1;
-  margin-bottom: 1.1rem;
-  overflow: hidden;
-  border: 1px solid var(--wuwa-accent);
-  border-radius: 0 var(--wuwa-cut) 0 var(--wuwa-cut);
-  box-shadow: 0 0 18px rgb(var(--wuwa-accent-rgb) / 22%);
-}
-
-.wuwa-profile__avatar img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.wuwa-profile__eyebrow {
-  margin: 0 0 0.3rem;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.24em;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-profile__name {
-  margin: 0;
-  font-family: var(--wuwa-font-display);
-  font-size: 1.6rem;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  color: var(--wuwa-text-hi);
-}
-
-.wuwa-profile__tagline {
-  margin: 0.45rem 0 1rem;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--wuwa-muted);
-}
-
-.wuwa-profile__card .wuwa-panel__go {
-  margin-top: 1.1rem;
-}
-
-/* 본문 — 섹션 제목은 게임 라벨 문법(금색 + 오른쪽으로 빠지는 선).
-   11번 섹션의 .content h2::before 금색 막대는 그대로 살린다. */
-.wuwa-profile__body > :first-child {
-  margin-top: 0;
-}
-
-.wuwa-profile__body h2 {
+/* ---- 상단 메뉴 ---- */
+#topbar-wrapper.room-top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin: 2rem 0 0.75rem;
-  font-size: 1rem;
-  letter-spacing: 0.12em;
-  color: var(--wuwa-accent);
+  justify-content: space-between;
+  height: var(--top);
+  padding-inline: calc(43 * var(--u)) calc(28 * var(--u));
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--logo);
+
+  a { color: inherit; font-weight: inherit; }
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: max(18px, calc(34 * var(--u)));
+    font-size: max(15px, calc(20.5 * var(--u)));
+    font-weight: 500;
+
+    > a { padding-block: 10px; white-space: nowrap; }
+    > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    [aria-current] { color: var(--accent); }
+  }
 }
 
-.wuwa-profile__body h2::after {
-  content: '';
-  flex: 1;
-  border-top: 1px solid var(--wuwa-line-gold);
+.room-brand { display: inline-flex; align-items: center; gap: 0.42em; font-size: max(18px, calc(27 * var(--u))); line-height: 1; }
+.i-cat { width: 1.5em; height: 1.16em; flex: none; }
+
+#room-theme,
+#search-trigger { display: grid; width: 44px; height: 44px; margin-inline: -6px; }
+#room-theme svg { width: max(22px, calc(33 * var(--u))); height: max(22px, calc(33 * var(--u))); }
+#room-theme .i-moon { display: none; }
+:root[data-bs-theme='dark'] #room-theme { .i-moon { display: block; } .i-sun { display: none; } }
+.room-top #search-trigger svg { width: 22px; height: 22px; }
+#search-trigger.d-none { visibility: hidden; display: grid !important; }
+
+body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
+.room-progress { position: absolute; left: 0; bottom: -2px; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+#sidebar-trigger { display: none; }
+#sidebar.room-menu {
+  display: none;
+  position: absolute;
+  inset: calc(100% - 4px) 20px auto auto;
+  width: 190px;
+  height: auto;
+  padding: 6px 18px;
+  transform: none;
+  background: var(--bg);
+  border: 1px solid var(--line);
+
+  ul { margin: 0; padding: 0; list-style: none; }
+  li + li { border-top: 1px solid var(--line); }
+  a { display: block; padding: 11px 0; color: var(--text); font: 500 15px/1.4 var(--sans); }
+  a[aria-current] { color: var(--accent); }
 }
 
-/* 목록은 에코 스탯 행처럼 — 금색 마름모 + 행마다 얇은 선 */
-.wuwa-profile__body ul {
-  margin: 0 0 1rem;
-  padding-left: 0;
-  list-style: none;
-}
-
-.wuwa-profile__body ul li {
-  display: flex;
-  align-items: baseline;
-  gap: 0.7rem;
-  padding: 0.45rem 0.2rem;
-  border-bottom: 1px solid var(--wuwa-line-soft);
-}
-
-.wuwa-profile__body ul li::before {
-  content: '';
-  flex: none;
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--wuwa-accent);
-  transform: translateY(-1px) rotate(45deg);
-}
-
-/* ── 검색 결과 — 선택 목록 ───────────────────────────────────────
-   _includes/search-results.html · search-loader.html 의 마크업이다.
-
-   ⚠ 여기 선택자가 전부 #search-results 로 시작하는 이유:
-   Chirpy 가 결과 영역에 ID 특이도로 규칙을 박아 두었다.
-     #search-results a { font-size: 1.4rem; line-height: 1.5rem }
-       → 카드 전체를 링크로 만들면 발췌문까지 1.4rem 으로 커진다
-     #search-results > article { width: 45% } + nth-child 좌우 여백
-     #search-results > article:last-child:nth-child(odd) { right: 24.3% }  ← (1,2,1)
-   클래스만으로는 못 이기므로 같은 ID 로 특이도를 맞추고 뒤에서 덮는다. */
-
-#search-results.wuwa-hits {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-/* (1,2,1) — Chirpy 의 가장 센 규칙과 동점, 뒤에 나오므로 이긴다 */
-#search-results.wuwa-hits > article.wuwa-hit {
-  position: static;
-  right: auto;
-  width: 100%;
-  margin: 0;
-}
-
-#search-results .wuwa-hit__link {
-  display: block;
-  padding: 1rem 1.15rem;
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  background-color: var(--wuwa-surface);
-  font-family: var(--wuwa-font-body);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--wuwa-text);
-  text-decoration: none;
-  transition:
-    border-color 0.2s ease,
-    background-color 0.2s ease,
-    transform 0.2s ease;
-}
-
-#search-results .wuwa-hit__link:hover,
-#search-results .wuwa-hit__link:focus-visible {
-  border-color: var(--wuwa-accent);
-  background-color: var(--wuwa-accent-08);
-  text-decoration: none;
-  transform: translateX(3px);
-}
-
-.wuwa-hit__meta {
-  display: flex;
-  flex-wrap: wrap;
+/* ---- 검색: Chirpy 스크립트가 d-flex / d-none 으로 여닫는다 ---- */
+#search {
+  display: none;
   align-items: center;
-  gap: 0.35rem 0.45rem;
-  margin-bottom: 0.45rem;
+  gap: 12px;
+  width: calc(100% - 2 * var(--pad));
+  max-width: 1060px;
+  margin: 36px auto 0;
+  padding: 0 0 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: none;
+
+  svg { flex: none; width: 24px; height: 24px; color: var(--muted); }
+}
+#search-input { flex: 1; padding: 8px 0; color: var(--text); font: 400 20px/1.5 var(--sans); &:focus { box-shadow: none; outline: 0 !important; } &::placeholder { color: var(--muted); } }
+#search-cancel { display: block; border: 0; padding: 8px; background: none; color: var(--accent); font-size: 15px; }
+#search-result-wrapper { height: auto; > .content { width: 100%; max-width: 1108px; margin: 0 auto; padding: 24px var(--pad) 72px; } }
+#search-hints { padding: 0; h2 { font-size: 20px; } .post-tag { margin: 0 20px 10px 0; padding: 0; border: 0; background: none; color: var(--accent); font-size: 16px; } }
+#search-results { display: block; padding: 0; }
+#search-results > article.room-hit { width: 100%; max-width: none; margin: 0; border-top: 1px solid var(--line); &:first-child { border-top: 0; } }
+#search-results .room-hit__link { display: block; text-decoration: none !important; padding: 20px 0; color: var(--text-2); border: 0; &:hover { text-decoration: none; .room-hit__title { text-decoration: underline; text-underline-offset: 4px; } } }
+.room-hit__meta { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--muted); font-size: 14px; }
+.room-hit__cat { color: var(--accent); }
+#search-results .room-hit__title { margin: 6px 0; padding: 0; font-size: 21px; line-height: 1.45; }
+.room-hit__excerpt { display: -webkit-box; overflow: hidden; margin: 0; font-size: 15px; line-height: 1.75; color: var(--muted); -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.room-hit__empty { color: var(--muted); }
+
+/* ---- 홈: 방 장면. 영상은 16:9 그대로 두고 남는 옆 벽은 .scene-ext 가 이어 그린다 ---- */
+.hero { position: relative; overflow: hidden; height: min(40.9vw, 880px); }
+.scene { position: absolute; inset: 0; mask-image: linear-gradient(transparent, #000 22px); }
+.scene-frame { position: absolute; top: 0; left: 0; height: 100%; aspect-ratio: 16 / 9; user-select: none; touch-action: pan-y pinch-zoom; }
+.scene-ext { position: absolute; top: 0; right: 0; height: 100%; }
+.scene-poster, .scene-video, .scene-canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.scene-video, .scene-canvas { visibility: hidden; &.on { visibility: visible; } }
+.scene:not([data-ready]) .scene-poster { visibility: hidden; }
+.scene-still { display: none; }
+.scene-ctl { position: absolute; right: calc(26 * var(--u)); bottom: calc(25 * var(--u)); z-index: 2; display: flex; align-items: center; gap: 8px; visibility: hidden; }
+.hero.ready .scene-ctl { visibility: visible; }
+.scene-btn, .scene-skip { border: 0; background: var(--btn); color: var(--text); }
+.scene-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; svg { width: 24px; } .i-play { display: none; } &.stopped { .i-play { display: block; } .i-pause { display: none; } } }
+.scene-skip { height: 40px; padding: 0 16px; border-radius: 20px; font-size: 13px; font-weight: 500; }
+
+.hero-text {
+  position: absolute;
+  z-index: 1;
+  right: calc(50 * var(--u)); /* 넓은 화면에서도 오른쪽 벽에 붙는다 */
+  top: calc(66 * var(--u));
+  color: var(--text);
+  pointer-events: none;
+
+  .eyebrow { font-size: calc(19.5 * var(--u)); line-height: 1.4; white-space: nowrap; }
+  h1 { margin: calc(12 * var(--u)) 0 0 calc(-3 * var(--u)); font-size: calc(68 * var(--u)); line-height: 1.12; letter-spacing: -0.045em; white-space: nowrap; }
+  .hero-sub { margin: calc(9 * var(--u)) 0 0 calc(3 * var(--u)); font: 500 calc(22 * var(--u)) / 1.4 var(--serif); }
 }
 
-/* 카테고리·태그가 둘 다 없는 글이면 빈 줄을 남기지 않는다 */
-.wuwa-hit__meta:empty {
-  display: none;
-}
-
-.wuwa-hit__cat {
-  margin-right: 0.3rem;
-  font-family: var(--wuwa-font-display);
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--wuwa-accent);
-}
-
-.wuwa-hit__tag {
-  padding: 0.05rem 0.45rem;
-  border: 1px solid var(--wuwa-line-soft);
-  border-radius: 0 4px 0 4px;
-  font-size: 0.7rem;
-  color: var(--wuwa-muted);
-}
-
-/* .content h2 의 금색 막대·들여쓰기가 여기까지 따라오지 않게 끊는다 */
-#search-results .wuwa-hit__title {
-  margin: 0 0 0.35rem;
-  padding-left: 0;
-  font-family: var(--wuwa-font-body);
-  font-size: 1.1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--wuwa-text-hi);
-}
-
-#search-results .wuwa-hit__title::before {
-  display: none;
-}
-
-/* 발췌는 두 줄까지 — 목록이 한눈에 훑어지도록 */
-.wuwa-hit__excerpt {
-  display: -webkit-box;
-  margin: 0;
-  overflow: hidden;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  font-size: 0.85rem;
-  line-height: 1.6;
-  color: var(--wuwa-muted);
-}
-
-#search-results .wuwa-hit__empty {
-  margin: 3rem 0 0;
-  text-align: center;
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.16em;
-  color: var(--wuwa-muted);
-}
-
-/* 검색창을 누르면 뜨는 추천 태그 — 다른 태그 칩과 같은 문법으로.
-   Chirpy 가 btn-outline-primary 클래스를 붙여 두어 hover 가 부트스트랩 파랑으로
-   뜨는데, ID 특이도(1,2,0)가 .btn:hover(0,2,0)를 이긴다. */
-#search-hints .post-tag {
-  border: 1px solid var(--wuwa-line);
-  border-radius: 0 var(--wuwa-cut-sm) 0 var(--wuwa-cut-sm);
-  background: var(--wuwa-surface);
-  font-family: var(--wuwa-font-display);
-  letter-spacing: 0.06em;
-  color: var(--wuwa-text);
-}
-
-#search-hints .post-tag:hover {
-  border-color: var(--wuwa-accent);
-  background: var(--wuwa-accent-08);
-  color: var(--wuwa-accent);
-}
-
-@supports (corner-shape: bevel) {
-  .wuwa-profile__card,
-  .wuwa-profile__avatar,
-  #search-results .wuwa-hit__link,
-  #search-hints .post-tag {
-    corner-shape: bevel;
+.posts { max-width: var(--page); margin-inline: auto; padding: calc(22 * var(--u)) calc(57 * var(--u)) calc(64 * var(--u)); color: var(--text);
+  h2 { align-items: center; margin: 0; font-size: calc(55 * var(--u)); line-height: 1.3; gap: calc(22 * var(--u)); letter-spacing: -0.03em; &::before { width: calc(29 * var(--u)); } }
+  ol { margin: calc(14 * var(--u)) 0 0; padding: 0; list-style: none; }
+  li + li { border-top: 1px solid var(--line-strong); }
+  li a {
+    display: grid;
+    grid-template-columns: calc(207 * var(--u)) minmax(0, 1fr) calc(196 * var(--u)) calc(22 * var(--u));
+    column-gap: calc(12 * var(--u));
+    align-items: center;
+    min-height: calc(71 * var(--u));
+    padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u));
+    color: var(--text);
+    &:hover { text-decoration: none; .t-head { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
   }
+  time { color: var(--muted); font: 500 calc(24 * var(--u)) / 1 var(--serif); }
+  .i-out { width: 100%; height: auto; margin: 0; }
+}
+.posts-head { display: flex; justify-content: space-between; align-items: center; #search-trigger { margin-right: calc(4 * var(--u)); svg { width: max(22px, calc(32 * var(--u))); } } }
+.posts-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: 4px; font-family: var(--serif); i { font-size: 0.7em; color: var(--accent); } }
+.posts-title .t-head { font-size: calc(26 * var(--u)); font-weight: 600; letter-spacing: -0.03em; }
+.posts-title :is(.t-sep, .t-rest) { color: var(--muted); font-size: max(12px, calc(18 * var(--u))); letter-spacing: -0.02em; }
+.posts-cat { font: 400 calc(21.5 * var(--u)) / 1.3 var(--serif); }
+:root[data-bs-theme='dark'] .posts time { color: var(--accent); }
+
+.pagination { justify-content: center; gap: 6px; margin: calc(34 * var(--u)) 0 0 !important; font-family: var(--serif);
+  .page-item .page-link { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--text); font-size: 18px; &:hover { color: var(--accent); background: none; } }
+  .page-item.active .page-link { color: var(--accent); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+  .page-item.disabled { cursor: default; opacity: 0.45; }
 }
 
-/* 방명록 (_layouts/guestbook.html).
-   카드를 씌우지 않는다 — 머리말 아래 해어라인 하나로 영역만 나눈다.
-   글 목록 영역은 giscus iframe 이라 여기서 손댈 수 없다.
-   iframe 안의 색은 assets/css/giscus-dark.css · giscus-light.css 가 맡는다. */
-/* Chirpy 가 h1 위에 주는 여백(2rem, 850px 이상 3rem)을 보조 제목 위로 옮긴다.
-   그대로 두면 GUESTBOOK 이 상단바 선에 붙고 제목과는 멀어진다.
-   850px 미만에서는 Chirpy 가 h1 을 숨기고 상단바에 제목을 띄운다. */
-.wuwa-guestbook__head {
-  margin-bottom: 2rem;
-  padding: 2rem 0 1.5rem;
-  border-bottom: 1px solid var(--wuwa-line);
+/* ---- 글 상단 ---- */
+.post-band { position: relative; overflow: hidden; background: var(--band); border-bottom: 1px solid var(--line); }
+.post-band__in { position: relative; z-index: 1; max-width: 1108px; min-height: 316px; margin-inline: auto; padding: 38px var(--pad) 32px; }
+.post-crumb { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); a { color: inherit; } .room-copy { display: none; } }
+.post-band .eyebrow { margin-top: 38px; font-family: var(--sans); font-size: 14.5px; font-weight: 700; letter-spacing: 0.21em; }
+.post-band h1 { width: 58%; margin: 12px 0 0; font-family: 'Noto Serif KR', var(--serif); font-size: 42px; line-height: 1.32; letter-spacing: -0.045em; text-wrap: balance;
+  .t-sep { display: none; }
+  .t-rest { display: block; margin-top: 10px; font-size: 20px; line-height: 1.5; letter-spacing: -0.03em; color: var(--muted); }
+}
+.post-band .post-meta { display: flex; flex-wrap: wrap; margin: 20px 0 0; font-size: 15px; color: var(--muted);
+  a, time, em { color: inherit; font-style: normal; font-weight: 400; }
+  > span + span::before { content: '·'; padding: 0 14px; }
+}
+.post-art { position: absolute; left: calc(50% + 84px); top: 50%; width: 514px; aspect-ratio: 1400 / 626; translate: 0 -50%; background: var(--reading) center / contain no-repeat; }
+
+.post-cols { display: grid; grid-template-columns: minmax(0, 754px) 220px; justify-content: space-between; max-width: 1108px; margin-inline: auto; padding: 44px var(--pad) 0; }
+.post-lead { margin: 0 0 40px; color: var(--muted); font-size: 16px; line-height: 1.85; }
+
+/* ---- 목차 ---- */
+.post-side { position: relative; margin-bottom: -200px; } /* 글 끝에서도 목차가 메뉴 아래로 밀려 올라가지 않게 */
+#toc-wrapper { position: sticky; top: calc(var(--top) + 36px); max-height: calc(100vh - 130px); margin: 0; padding: 0 0 20px; animation: none !important;
+  &::before, &::after { display: none; }
+  > * { border: 0; }
+  h2 { margin: 0 0 20px; padding: 0; font: 700 17.5px/1.5 var(--sans); letter-spacing: 0; }
+  #toc { border-left: 1px solid var(--line); }
+  ul { padding: 0; font-size: 15px; line-height: 1.45; ul { padding-left: 14px; font-size: 14px; } }
+  ul .toc-link { padding: 9px 0 9px 22px; margin-left: -2px; border-left: 3px solid transparent; color: var(--muted); display: block; overflow: visible; white-space: normal; -webkit-line-clamp: none; }
+  ul .is-active-link { color: var(--accent) !important; font-weight: 700; border-left-color: var(--accent); &::before { display: none; } }
+  ul ul .is-active-link { border-left-color: transparent; }
+}
+.post-side__act { display: flex; justify-content: space-between; margin: 34px 0 0; padding-top: 18px; border-top: 1px solid var(--line) !important; font-size: 14.5px; color: var(--muted); a { color: inherit; } }
+.room-fold { margin: 0 0 34px; border-radius: 9px; background: var(--surface);
+  summary { display: flex; align-items: center; padding: 13px 18px; list-style: none; cursor: pointer; font-weight: 700; color: var(--text); &::-webkit-details-marker { display: none; }
+    b { margin-left: auto; color: var(--accent); font-family: var(--serif); }
+    &::after { content: ''; width: 8px; height: 8px; margin: -4px 4px 0 22px; border: solid currentcolor; border-width: 0 1.5px 1.5px 0; rotate: 45deg; } }
+  &[open] summary::after { margin-top: 5px; rotate: 225deg; }
+  ol { margin: 0; padding: 0 18px 12px; list-style: none; }
+  li a { display: block; padding: 8px 0; color: var(--muted); font-size: 15px; }
+}
+@media (min-width: 1200px) { .room-fold { display: none; } }
+
+/* ---- 본문 ---- */
+.content { font-size: 18px; line-height: 1.95; letter-spacing: -0.012em; color: var(--text-2);
+  > :first-child { margin-top: 0 !important; }
+  p { margin: 0 0 1.15em; }
+  strong { color: var(--text); font-weight: 700; }
+  a:not(.img-link, .btn, .anchor, .popup) { color: var(--accent); border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--line-strong); text-underline-offset: 5px; &:hover { color: var(--accent) !important; text-decoration-color: currentcolor; } }
+  h2, h3, h4 { scroll-margin-top: 0; font-family: 'Noto Serif KR', var(--serif); line-height: 1.45; }
+  > h2 { margin: 2.1em 0 0.75em; font-size: 28px; }
+  > h3 { margin: 1.9em 0 0.6em; font-size: 22px; }
+  > h4 { margin: 1.7em 0 0.5em; font-size: 19px; }
+  ul, ol { padding-left: 1.3em; li { margin-block: 0.35em; } li::marker { color: var(--accent); } }
+  hr { height: 1px; margin: 2.5em 0; border: 0; background: var(--line); opacity: 1; }
+  code.highlighter-rouge { font-size: 0.86em; }
+}
+.content blockquote { margin: 1.6em 0; padding: 22px 24px; border: 0; border-left: 4px solid var(--accent); border-radius: 0 7px 7px 0; background: var(--surface); color: var(--text); font-family: 'Noto Serif KR', var(--serif); > :last-child { margin-bottom: 0; } }
+.content blockquote[class^='prompt-'] { padding-left: 54px; }
+
+@media (hover: none) { .content .anchor { display: none; } }
+
+/* 참고 자료: 줄마다 오른쪽에 바깥 링크 표시 */
+.content h2[id^='참고'] + ul { padding: 0; list-style: none;
+  li > a:only-child { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 3px 5px; text-decoration: none; &:hover { text-decoration: underline; } &::after { content: ''; flex: none; width: 14px; height: 14px; background: currentcolor; mask: var(--arrow) center / contain no-repeat; } }
 }
 
-@media (min-width: 850px) {
-  .wuwa-guestbook__head {
-    padding-top: 3rem;
-  }
+.table-wrapper { margin-block: 1.6em; > table { min-width: 100%; border: 0; font-size: 16px; line-height: 1.7;
+  thead { border: 0; border-bottom: 1px solid var(--line-strong); background: none; th { padding: 10px 14px 10px 0; border: 0; color: var(--text); font-weight: 700; } }
+  tbody tr { border-bottom: 1px solid var(--line); td { padding: 12px 14px 12px 0; border: 0; white-space: normal; } } } }
+.mermaid { margin: 1.6em 0; text-align: center; background: none; }
+
+/* ---- 코드: 낮에도 어두운 바탕을 쓴다 ---- */
+.content > div[class^='language-'] { margin: 1.5em 0; border-radius: 13px; overflow: hidden; background: var(--code); box-shadow: none; }
+div[class^='language-'] .code-header { height: 44px; margin: 0; padding: 0 20px 0 22px; border-bottom: 1px solid rgb(255 236 214 / 16%);
+  &::before { display: none; }
+  span { margin: 0; line-height: 44px; i { display: none; } &::after { font: 400 15px var(--sans); } }
+  button { width: auto; height: 34px; margin: 0; padding: 0 6px; font-size: 14.5px; color: #f1e3d1; &::after { content: '복사'; margin-left: 9px; } &[timeout]::after { content: '복사됨'; } i { font-size: 15px; } &:not([timeout]):hover { background: none; color: #ffb477; i { color: inherit; } } }
+}
+:root[data-bs-theme] .highlight { border-radius: 0; padding: 18px 0 20px; background: var(--code); color: #f3e6d6;
+  code, pre { color: inherit; }
+  pre { font-size: 15px; line-height: 1.75; }
+  .w, .p, .o, .n, .nx, .py { color: #f3e6d6; background: none; }
+  .c, .c1, .cm, .cp, .cs, .cd, .gc { color: #a79a93; background: none; font-style: normal; }
+  .k, .kd, .kn, .kp, .kr, .kt, .kv, .kc, .ow, .nt { color: #f6bd7a; background: none; }
+  .s, .s1, .s2, .sb, .sc, .sd, .se, .sh, .sx, .sr, .ss, .si, .dl, .gi { color: #b5dba8; background: none; }
+  .m, .mi, .mf, .mh, .mo, .il, .l, .ld { color: #f2a68c; background: none; }
+  .nf, .nb, .na, .nc, .nn, .no, .nd, .ne, .nv, .vi, .vg, .vc, .fm, .bp { color: #9fd0f5; background: none; }
+  .err, .gd { color: #f29a8c; background: none; }
+  .lineno { color: #8f8480; }
 }
 
-.wuwa-guestbook__head h1 {
-  margin-top: 0;
+/* ---- 글 끝: 태그, 공유, 이전·다음, 관련 글 ---- */
+.post-tail-wrapper { margin: 56px 0 0; padding: 0; border: 0; font-size: 14.5px; color: var(--muted); }
+.post-tags { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.post-tags .post-tag { padding: 4px 0; border: 0; border-radius: 0; background: none; color: var(--accent); font-size: 16px; line-height: 1.6; &:hover { color: var(--accent); background: none; text-decoration: underline !important; text-underline-offset: 4px; } }
+.post-tail-bottom { margin-top: 12px !important; padding: 0 !important; gap: 8px 24px; }
+.post-navigation { display: grid; grid-template-columns: 1fr 1fr; margin: 26px 0 0; padding: 26px 0; border: solid var(--line); border-width: 1px 0;
+  > * + * { padding-left: 28px; border-left: 1px solid var(--line); }
+  > :first-child { padding-right: 28px; }
+  a { color: var(--text); font-weight: 700; font-size: 17.5px; line-height: 1.6; &:hover { text-decoration: none; color: var(--accent); } }
+  small { display: block; margin-bottom: 10px; color: var(--muted); font-size: 15px; font-weight: 400; }
+  .next { text-align: right; .i-back { margin: 0 0 0 0.65em; rotate: 180deg; } }
+}
+#related-posts { margin: 56px 0 0; h2 { margin: 0 0 10px; font-size: 26px; }
+  ul { margin: 0; padding: 0; list-style: none; } li + li { border-top: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: 100px minmax(0, 1fr) 14px; gap: 14px; align-items: center; padding: 15px 0; color: var(--text); &:hover { text-decoration: none; .t-head { text-decoration: underline; text-underline-offset: 4px; } } }
+  time { color: var(--muted); font-size: 15px; } .t-head { font-weight: 500; } .t-sep, .t-rest { color: var(--muted); font-size: 15px; } .i-out { width: 14px; height: 14px; margin: 0; }
 }
 
-.wuwa-guestbook__intro p {
-  margin: 0 0 0.35rem;
+/* ---- 탭 페이지: 카테고리, 태그, 아카이브, 정보, 방명록 ---- */
+main > article:not([data-toc]) { max-width: 1108px; margin-inline: auto; padding: 52px var(--pad) 0 !important; h1 { margin: 0 0 32px; font-size: 42px; letter-spacing: -0.03em; i { display: none; } .lead { padding-left: 8px !important; color: var(--accent) !important; font: 600 20px var(--serif); vertical-align: super; } } }
+#page-category ul > li, #page-tag ul > li { margin: 0; padding: 14px 0 !important; border-top: 1px solid var(--line); line-height: 1.6; gap: 20px; &::before { display: none; } > a { color: var(--text) !important; text-decoration: none !important; font-size: 17px; &:hover { color: var(--accent) !important; } } .dash { display: none; } time { order: -1; flex: none; width: 7em; color: var(--muted); font-size: 15px !important; line-height: 1.8; } &.d-flex { justify-content: flex-start !important; } }
+.room-grid { margin: 0 !important; }
+#categories.room-grid .room-cell__link, #categories .room-cell { text-decoration: none !important; }
+#categories .room-cell { border-top: 1px solid var(--line); }
+#categories .room-cell__link { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 18px 4px; color: var(--text) !important; text-decoration: none !important; font: 600 24px/1.4 var(--serif); .room-cell__count { color: var(--accent); } }
+.room-cell__subs { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 4px 16px; font-size: 15px; }
+#tags.room-grid { display: flex; flex-wrap: wrap; gap: 8px 30px; .room-cell { display: inline-flex; flex-direction: row-reverse; gap: 7px; align-items: baseline; padding: 4px 0; color: var(--text) !important; text-decoration: none !important; font-size: 18px; &:hover .room-cell__name { text-decoration: underline; text-underline-offset: 5px; } .room-cell__count { color: var(--accent); font: 600 15px var(--serif); } } }
+.room-log__year + .room-log__year { margin-top: 48px; }
+.room-log__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; h2 { margin: 0; font-size: 30px; } span { color: var(--accent); font-size: 15px; } }
+.content .room-log__list { margin: 0; padding: 0; list-style: none; li { margin: 0; border-top: 1px solid var(--line); } a.room-log__row { display: grid; grid-template-columns: 4em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 0; color: var(--text); text-decoration: none; font-size: 17px; line-height: 1.6; &:hover .room-log__title { color: var(--accent); } } }
+.room-log__date { color: var(--muted); font-family: var(--serif); }
+.room-log__cat { color: var(--muted); font-size: 15px; }
+.room-profile__grid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 72px; align-items: start; }
+.dynamic-title { display: block !important; }
+.room-profile__avatar a { background: none !important; }
+.room-profile__avatar img { width: 120px; height: 120px; border-radius: 50%; }
+.room-profile__name { margin: 18px 0 2px; color: var(--text); font: 600 24px/1.4 var(--serif); }
+.room-profile__tagline { color: var(--muted); font-size: 15px; }
+.room-stats { margin: 20px 0; font-size: 15px; }
+.room-stats__row { display: flex; justify-content: space-between; padding: 9px 0; border-top: 1px solid var(--line); dt { font-weight: 400; color: var(--muted); } dd { margin: 0; color: var(--text); } }
+.room-link { color: var(--accent); }
+.room-guestbook__head h1 { margin: 6px 0 16px !important; }
+.room-guestbook__board { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.room-guestbook__status { color: var(--muted); }
+
+/* ---- 푸터 ---- */
+footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; border-top: 1px solid var(--line); background: none; color: var(--muted); font-size: 15px;
+  > * { max-width: 1108px; margin: 0 auto; padding: 0 var(--pad); }
+  > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px; padding-top: 30px; }
+  p { margin: 0; text-align: left; } a { color: inherit; font-weight: 400; &:hover { color: var(--accent); } }
+  ul { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
+  .room-totop { color: var(--text); }
+  .room-credit { margin: 14px auto 0; padding-bottom: 32px; font-size: 13px; }
+}
+#notification { background: var(--surface); color: var(--text); border: 1px solid var(--line); .btn-primary { border: 0; background: var(--accent); color: var(--bg); } }
+
+/* ---- 좁은 화면 ---- */
+@media (max-width: 1199px) {
+  .post-cols { grid-template-columns: minmax(0, 754px); justify-content: center; }
+  .post-side { display: none; }
+  .post-band__in, #tail-wrapper { max-width: 802px; }
+  .post-art { left: auto; right: max(8px, calc(50% - 401px)); width: 40%; }
 }
 
-.wuwa-guestbook__intro p:last-child {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--wuwa-muted);
+@media (max-width: 767px) {
+  :root[data-bs-theme], :root:not([data-bs-theme]) { --top: 56px; --pad: 20px; --page: 640px; --line-strong: var(--line); }
+
+  #topbar-wrapper.room-top { padding-inline: 20px; font-family: var(--sans); nav { gap: 12px; font-size: 13px; font-weight: 700; } }
+  #topbar-wrapper .room-brand { gap: 7px; font-size: 15.5px; font-weight: 700; }
+  .i-cat { width: 27px; height: 21px; margin-left: -2px; }
+  .i-whisk, .room-top .wide-only { display: none; }
+  #room-theme { margin: 0; svg { width: 22px; height: 22px; } }
+  #sidebar-trigger { display: grid; width: 44px; height: 44px; margin-right: -11px; svg { width: 21px; } &.d-none { display: grid !important; visibility: hidden; } }
+  [sidebar-display] #sidebar.room-menu { display: block; }
+
+  /* 제목은 장면 위 여백에 둔다. 영상 폭은 화면 전체 16:9 라서 고양이와 겹치지 않는다 */
+  .hero { height: calc(148px + 56.25vw); }
+  .scene { inset: auto 0 0; height: 56.25vw; mask-image: linear-gradient(transparent, #000 26px); opacity: 0; transition: opacity 600ms ease; &[data-live] { opacity: 1; } }
+  .scene-frame { width: 100%; height: auto; }
+  .scene-ext { display: none; }
+  .scene-still { display: block; position: absolute; inset: auto 0 0; aspect-ratio: 1; background: var(--still) center / cover no-repeat; transition: opacity 600ms ease;
+    mask-image: linear-gradient(transparent 10%, #000 34%), linear-gradient(260deg, transparent 34%, #000 68%), linear-gradient(transparent 46%, #000 72%); mask-composite: intersect, add;
+    &:has(+ .scene[data-live]) { opacity: 0; } }
+  .scene-ctl { right: 20px; bottom: 16px; }
+  .scene-btn { position: relative; width: 32px; height: 32px; svg { width: 21px; } &::after { content: ''; position: absolute; inset: -6px; } }
+  .scene-skip { height: 32px; padding: 0 13px; font-size: 12px; }
+  .hero-text { right: 20px; top: 30px; width: 176px;
+    .eyebrow { font: 700 9.5px/1.4 var(--sans); letter-spacing: 0.21em; }
+    h1 { margin: 9px 0 0 -3px; font-size: 41px; line-height: 46px; }
+    .hero-sub { margin: 4px 0 0 1px; font-size: 14.5px; font-weight: 600; } }
+
+  .posts { padding: 14px 20px 36px;
+    h2 { font-size: 27px; gap: 7px; &::before { width: 20px; } }
+    ol { margin-top: 6px; border-top: 1px solid var(--line); }
+    li a { grid-template-columns: auto minmax(0, 1fr) 13px; column-gap: 0; min-height: 71px; padding: 13px 4px 13px 1px; align-content: center; }
+    time { grid-area: 1 / 1; color: var(--accent); font: 400 13px/1.4 var(--sans); }
+    .posts-cat { grid-area: 1 / 2; color: var(--muted); font: 400 13px/1.4 var(--sans); &::before { content: '·'; margin: 0 10px; } }
+    .posts-title { grid-area: 2 / 1 / 3 / 3; white-space: normal; padding: 3px 6px 0 0; }
+    .t-head { font-size: 16.5px; letter-spacing: -0.045em; line-height: 1.5; font-family: 'Noto Serif KR', var(--serif); }
+    .t-sep, .t-rest { display: none; }
+    .i-out { grid-area: 1 / 3 / 3 / 4; } }
+  .posts-head #search-trigger { margin-right: -10px; svg { width: 22px; } }
+
+  #search { margin-top: 20px; }
+  #search-input { font-size: 17px; }
+
+  .post-band { background: none; border: 0; }
+  .post-band__in { display: contents; > * { margin-inline: 20px !important; } }
+  .post-crumb { padding-top: 13px; font-size: 13.5px; .room-copy { display: inline-grid; } }
+  .post-band .eyebrow { margin-top: 27px; font-size: 10.5px; }
+  .post-band h1 { width: auto; margin-top: 8px; font-size: 29px; line-height: 37px; .t-rest { margin-top: 8px; font-size: 16px; } }
+  .post-band .post-meta { margin-top: 13px; font-size: 13px; > span + span::before { padding: 0 8px; } }
+  .post-art { position: static; translate: none; width: auto; margin: 22px 8px 0; }
+  .post-cols { padding-top: 20px; }
+  .post-lead { margin-bottom: 26px; font-size: 15px; }
+  .room-fold { margin-bottom: 30px; summary { font-size: 15px; } }
+
+  .content { font-size: 16px; line-height: 1.68; > h2 { font-size: 21.5px; } > h3 { font-size: 18.5px; } > h4 { font-size: 17px; } }
+  .content blockquote { padding: 17px 16px; }
+  .content > div[class^='language-'] { margin-inline: 0; border-radius: 9px; }
+  div[class^='language-'] .code-header { height: 38px; padding: 0 12px 0 15px; span { line-height: 38px; &::after { font-size: 13.5px; } } button { font-size: 13px; i { display: none; } &::after { margin: 0; } } }
+  :root[data-bs-theme] .highlight { padding: 14px 0 16px; pre { font-size: 13.5px; } td.rouge-gutter { display: none; } td.rouge-code { padding-left: 15px; } }
+  .table-wrapper > table { font-size: 14.5px; }
+
+  .post-tags .post-tag { font-size: 14px; }
+  .post-navigation { grid-template-columns: 1fr; padding: 0; > * { padding: 16px 0 !important; } > * + * { border: 0; border-top: 1px solid var(--line); } > span { display: none; } a { font: 600 17px/1.5 'Noto Serif KR', var(--serif); } small { font: 400 13.5px/1.5 var(--sans); margin-bottom: 5px; } .next { text-align: left; } }
+  #related-posts { h2 { font-size: 21.5px; } a { grid-template-columns: minmax(0, 1fr) 13px; gap: 2px 12px; padding: 13px 0; } time { grid-column: 1; font-size: 13px; } span { grid-column: 1; } .t-sep, .t-rest { display: none; } .i-out { grid-area: 1 / 2 / 3 / 3; } }
+
+  main > article:not([data-toc]) { padding-top: 32px !important; h1 { margin-bottom: 20px; font-size: 32px; } }
+  .content .room-log__list a.room-log__row { grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; font-size: 15.5px; .room-log__cat { display: none; } }
+  #page-category ul > li, #page-tag ul > li { flex-direction: column; gap: 0; > a { font-size: 16px; } time { font-size: 13.5px !important; } }
+  .room-profile__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  footer.room-foot { margin-top: 56px; font-size: 14px; ul { order: 3; width: 100%; } }
 }
 
-/* iframe 이 높이를 잡기 전에 아래 푸터가 튀어 오르지 않게 */
-.wuwa-guestbook__board {
-  min-height: 12rem;
-}
-
-.wuwa-guestbook__status {
-  margin: 0;
-  padding: 1rem 0;
-  color: var(--wuwa-muted);
-}
-
-.wuwa-guestbook__status a {
-  color: var(--wuwa-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
-
-/* ---- 16) 접근성: 움직임 최소화 설정 존중 ----------------------------
-   OS 에 "동작 줄이기"를 켠 사용자(전정기관 질환, 멀미, 주의력 문제 등)에게는
-   화면이 움직이는 것 자체가 불편하거나 어지럼증을 유발할 수 있다.
-
-   흔히 쓰는 * { animation: none !important } 식의 전역 차단은 쓰지 않는다.
-   테마가 원래 갖고 있던 동작(TOC 등장, 사이드바 슬라이드 등)까지 같이 꺼 버리는데,
-   그건 우리가 결정할 문제가 아니다. 우리가 추가한 것만 되돌린다.
-
-   그리고 끄는 것은 "이동"뿐이다. opacity/배경색 fade 는 화면이 움직이는 게
-   아니므로 남겨 둔다 — reduced motion 의 취지에 더 맞다.
-
-   ⚠ transform: none 은 가상요소까지 내려가지 않는다. 가상요소에 건 움직임은
-   반드시 이름을 따로 적어야 한다.
-
-   아래 selector 는 위에서 쓴 것과 특이도가 같지만 파일에서 나중에 나오므로
-   이긴다. → !important 불필요. 이 섹션이 항상 마지막이어야 하는 이유다.
------------------------------------------------------------------- */
-
+/* ---- 움직임 최소화: 반드시 마지막 ---- */
 @media (prefers-reduced-motion: reduce) {
-  /* 타일 등장 애니메이션은 통째로 끈다.
-     fill-mode: both 였으므로 animation: none 이면 원래 모습으로 즉시 표시된다. */
-  .wuwa-roster__list li {
-    animation: none;
-  }
-
-  /* 이동만 제거한다. 색 변화(테두리·번호가 금색이 되는 것)는 화면이 움직이는 게
-     아니므로 남겨 둔다 — 그게 "어느 항목이 선택됐는지"를 전달하는 신호다.
-     선택된 타일이 옆으로 밀려 나오는 동작만 끈다. */
-  .wuwa-tile,
-  .wuwa-tile.is-active,
-  .wuwa-log__row:hover,
-  .wuwa-log__row:focus-visible,
-  #search-results .wuwa-hit__link:hover,
-  #search-results .wuwa-hit__link:focus-visible,
-  .post-tags .post-tag,
-  .post-tags .post-tag:hover {
-    transform: none;
-  }
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }

@@ -28,26 +28,26 @@ layout: default
 {% assign repo_id = gb.repo_id | default: '' %}
 {% assign category_id = gb.category_id | default: '' %}
 
-<article class="px-1 wuwa-guestbook">
-  <header class="wuwa-guestbook__head">
-    <p class="wuwa-panel__eyebrow" aria-hidden="true">GUESTBOOK</p>
+<article class="px-1 room-guestbook">
+  <header class="room-guestbook__head">
+    <p class="eyebrow" aria-hidden="true">Guestbook</p>
     <h1 class="dynamic-title">{{ title }}</h1>
-    <div class="wuwa-guestbook__intro content">
+    <div class="room-guestbook__intro content">
       {{ content }}
     </div>
   </header>
 
-  <section id="guestbook" class="wuwa-guestbook__board" aria-label="방명록 메시지">
+  <section id="guestbook" class="room-guestbook__board" aria-label="방명록 메시지">
     <div class="giscus"></div>
 
     {% if repo_id != '' and category_id != '' %}
-      <p class="wuwa-guestbook__status" role="status" hidden>
+      <p class="room-guestbook__status" role="status" hidden>
         방명록을 불러오지 못했습니다. 잠시 후 새로고침하거나
         <a href="https://github.com/{{ gb.repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서
         확인해 주세요.
       </p>
       <noscript>
-        <p class="wuwa-guestbook__status">
+        <p class="room-guestbook__status">
           JavaScript가 꺼져 있어 방명록을 표시할 수 없습니다.
           <a href="https://github.com/{{ gb.repo }}/discussions" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>에서
           확인해 주세요.
@@ -97,11 +97,11 @@ layout: default
           });
           script.async = true;
           script.onerror = function () {
-            board.querySelector('.wuwa-guestbook__status').hidden = false;
+            board.querySelector('.room-guestbook__status').hidden = false;
           };
           board.appendChild(script);
 
-          /* 사이드바 토글로 테마가 바뀌면 Chirpy 의 Theme.update() 가
+          /* 테마 버튼으로 테마가 바뀌면 Chirpy 의 Theme.update() 가
              window.postMessage({ id: 'theme-updated' }) 를 보낸다(Chirpy v7.6.0 _javascript/theme.js).
              postMessage 는 비동기라 이 핸들러가 돌 때는 data-bs-theme 이 이미 바뀌어 있다.
              iframe 을 다시 만들지 않고 giscus 의 setConfig 로 테마만 바꾸므로
@@ -127,7 +127,7 @@ layout: default
         })();
       </script>
     {% else %}
-      <p class="wuwa-guestbook__status" role="status">
+      <p class="room-guestbook__status" role="status">
         방명록 연결 설정이 아직 완료되지 않았습니다.
       </p>
     {% endif %}

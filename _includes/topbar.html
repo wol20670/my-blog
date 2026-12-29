@@ -1,90 +1,44 @@
-<!-- The Top Bar -->
+<!-- 상단 메뉴. 시안대로 Posts, Portfolio, GitHub, 테마 버튼을 두고 나머지는 좁은 화면 메뉴와 푸터에 둔다. -->
 
-<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
-  <div
-    id="topbar"
-    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
-  >
-    <nav id="breadcrumb" aria-label="Breadcrumb">
-      {% assign paths = page.url | split: '/' %}
+{% assign portfolio = site.portfolio_url %}
 
-      {% if paths.size == 0 or page.layout == 'home' %}
-        <!-- index page -->
-        <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
+<header id="topbar-wrapper" class="room-top" aria-label="Top Bar">
+  <a class="room-brand" href="{{ '/' | relative_url }}">{% include room-icon.html name='cat' %}{{ site.github.username }}</a>
 
-      {% else %}
-        {% for item in paths %}
-          {% if forloop.first %}
-            <span>
-              <a href="{{ '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs.home | capitalize -}}
-              </a>
-            </span>
+  <nav aria-label="주요 메뉴">
+    <a class="wide-only" href="{{ '/' | relative_url }}#posts"{% if page.layout == 'post' %} aria-current="true"{% endif %}>Posts</a>
+    <a href="{{ portfolio }}">Portfolio {% include room-icon.html name='out' %}</a>
+    <a class="wide-only" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub {% include room-icon.html name='out' %}</a>
 
-          {% elsif forloop.last %}
-            {% if page.collection == 'tabs' %}
-              <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
-            {% else %}
-              <span>{{ page.title }}</span>
-            {% endif %}
+    {% unless page.layout == 'home' %}
+      <button type="button" id="search-trigger" class="room-bare" aria-label="Search">{% include room-icon.html name='search' %}</button>
+    {% endunless %}
 
-          {% elsif page.layout == 'category' or page.layout == 'tag' %}
-            <span>
-              <a href="{{ item | append: '/' | relative_url }}">
-                {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
-              </a>
-            </span>
-          {% endif %}
-        {% endfor %}
-      {% endif %}
-    </nav>
-    <!-- endof #breadcrumb -->
-
-    <!-- HUD 판독값.
-         게임 화면 구석에 늘 떠 있는 작은 수치 표시(핑, COST 5/8 같은 것)를
-         옮긴 것이다. 사이드바의 스탯 블록과 내용이 겹치는 장식이므로
-         aria-hidden 으로 스크린 리더에는 한 번만 읽히게 한다.
-         좁은 화면에서는 상단바에 자리가 없어 숨기는데, 그 처리는 CSS 쪽에서 한다.
-         Bootstrap 의 d-none / d-lg-inline-flex 를 쓰려다 한 번 걸렸다 —
-         Chirpy 는 Bootstrap 유틸리티를 통째로 싣지 않아서 d-lg-inline-flex 가
-         아예 없고, d-none 만 먹어 요소가 항상 사라졌다. -->
-    <span class="wuwa-hud" aria-hidden="true">
-      <span class="wuwa-hud__label">ENTRIES</span>
-      <span class="wuwa-hud__value">{{ site.posts.size }}</span>
-    </span>
-
-    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
-      <i class="fas fa-bars fa-fw"></i>
+    <button type="button" id="room-theme" class="room-bare" aria-label="다크 테마" aria-pressed="false">
+      {%- include room-icon.html name='sun' -%}
+      {%- include room-icon.html name='moon' -%}
     </button>
 
-    <div id="topbar-title">
-      {% if page.layout == 'home' %}
-        {{- site.data.locales[include.lang].title | default: site.title -}}
-      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
-        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
-      {% else %}
-        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
-      {% endif %}
-    </div>
-
-    <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
-      <i class="fas fa-search fa-fw"></i>
+    <button type="button" id="sidebar-trigger" class="room-bare" aria-label="메뉴" aria-expanded="false" aria-controls="sidebar">
+      <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M1 1.5h20M1 8h20M1 14.5h14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
     </button>
+  </nav>
 
-    <search id="search" class="align-items-center ms-3 ms-lg-0">
-      <i class="fas fa-search fa-fw"></i>
-      <input
-        class="form-control"
-        id="search-input"
-        type="search"
-        aria-label="search"
-        autocomplete="off"
-        placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
-      >
-    </search>
-    <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
-      {{- site.data.locales[include.lang].search.cancel -}}
-    </button>
-  </div>
+  {% include sidebar.html lang=include.lang %}
+
+  {% if page.layout == 'post' %}<div class="room-progress" aria-hidden="true"></div>{% endif %}
 </header>
+
+<search id="search">
+  {% include room-icon.html name='search' %}
+  <input
+    class="form-control"
+    id="search-input"
+    type="search"
+    aria-label="search"
+    autocomplete="off"
+    placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
+  >
+  <button type="button" id="search-cancel">{{- site.data.locales[include.lang].search.cancel -}}</button>
+</search>
+<div id="topbar-title" hidden></div>

@@ -1,0 +1,9 @@
+{%- comment -%} 카테고리·태그·아카이브·정보·방명록 링크. 메뉴와 푸터가 같이 쓴다 {%- endcomment -%}
+{%- for tab in site.tabs -%}
+  {%- capture tab_name -%}{{ tab.url | split: '/' }}{%- endcapture -%}
+  <li>
+    <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+      {{- site.data.locales[include.lang].tabs[tab_name] | default: tab.title -}}
+    </a>
+  </li>
+{%- endfor -%}

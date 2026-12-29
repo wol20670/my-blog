@@ -6,9 +6,8 @@
   검색 결과 한 건을 그리는 템플릿(result_elem)과 카테고리·태그 표기만 바꿨다.
   검색 동작(입력창, JSON 경로, 라이브러리 설정)은 원본 그대로다.
 
-  명조 선택 목록 문법으로:
     카드 전체가 하나의 링크 — 어디를 눌러도 글로 간다
-    위: 카테고리(금색 라벨) + 태그(얇은 테두리 칩)
+    위: 카테고리(라벨) + 태그(작은 글자)
     가운데: 제목 / 아래: 본문 발췌 두 줄
 
   ⚠ 아래 result_elem 은 script 안의 '...' 작은따옴표 JS 문자열에 그대로 꽂힌다.
@@ -17,16 +16,16 @@
 -->
 
 {% capture result_elem %}
-  <article class="wuwa-hit">
-    <a class="wuwa-hit__link" href="{url}">
-      <div class="wuwa-hit__meta">{categories}{tags}</div>
-      <h2 class="wuwa-hit__title">{title}</h2>
-      <p class="wuwa-hit__excerpt">{content}</p>
+  <article class="room-hit">
+    <a class="room-hit__link" href="{url}">
+      <div class="room-hit__meta">{categories}{tags}</div>
+      <h2 class="room-hit__title">{title}</h2>
+      <p class="room-hit__excerpt">{content}</p>
     </a>
   </article>
 {% endcapture %}
 
-{% capture not_found %}<p class="wuwa-hit__empty">NO SIGNAL — {{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
+{% capture not_found %}<p class="room-hit__empty">{{ site.data.locales[include.lang].search.no_results }}</p>{% endcapture %}
 
 <script>
   {% comment %} Note: dependent library will be loaded in `js-selector.html` {% endcomment %}
@@ -38,7 +37,7 @@
       searchResultTemplate: '{{ result_elem | strip_newlines }}',
       noResultsText: '{{ not_found }}',
       templateMiddleware: function(prop, value, template) {
-        /* 카테고리: 아이콘 대신 금색 라벨 하나. 게임 UI 에서 항목 위에 붙는 분류 표기다.
+        /* 카테고리: 아이콘 대신 글자 라벨 하나.
            ⚠ 이 스크립트 안에서는 // 한 줄 주석을 절대 쓰지 않는다.
            사이트가 compress_html 로 HTML 을 한 줄로 압축하기 때문에,
            // 가 그 뒤의 코드 전체를 주석으로 삼켜 SyntaxError 가 난다.
@@ -47,7 +46,7 @@
           if (value === '') {
             return `${value}`;
           } else {
-            return `<span class="wuwa-hit__cat">${value}</span>`;
+            return `<span class="room-hit__cat">${value}</span>`;
           }
         }
 
@@ -58,7 +57,7 @@
           } else {
             return value
               .split(',')
-              .map((tag) => `<span class="wuwa-hit__tag">${tag.trim()}</span>`)
+              .map((tag) => `<span class="room-hit__tag">${tag.trim()}</span>`)
               .join('');
           }
         }

@@ -1,0 +1,21 @@
+<!-- 이전·다음 글 -->
+
+<nav class="post-navigation" aria-label="Post Navigation">
+  {% if page.previous.url %}
+    <a href="{{ site.baseurl }}{{ page.previous.url }}">
+      <small>{% include room-icon.html name='back' %}{{ site.data.locales[include.lang].post.button.previous }}</small>
+      {{ page.previous.title }}
+    </a>
+  {% else %}
+    <span></span>
+  {% endif %}
+
+  {% if page.next.url %}
+    <a class="next" href="{{ site.baseurl }}{{ page.next.url }}">
+      <small>{{ site.data.locales[include.lang].post.button.next }}{% include room-icon.html name='back' %}</small>
+      {{ page.next.title }}
+    </a>
+  {% else %}
+    <span></span>
+  {% endif %}
+</nav>

@@ -1,0 +1,71 @@
+---
+layout: compress
+---
+
+<!doctype html>
+
+<!-- Chirpy v7.6.0 의 _layouts/default.html 을 덮어쓴 Room 뼈대.
+     사이드바와 오른쪽 패널 대신 상단 메뉴와 한 단 본문을 쓴다.
+     Chirpy 스크립트는 #sidebar, #sidebar-trigger, #mask, #topbar-title, #search-*, #back-to-top 과
+     "#main-wrapper > .container > .row" 구조를 찾으므로 id 와 이 구조를 지운다면 검색과 메뉴가 멈춘다. -->
+
+{% include origin-type.html %}
+
+{% include lang.html %}
+
+<html
+  lang="{{ page.lang | default: site.alt_lang | default: site.lang }}"
+  {%- if site.theme_mode == 'light' or site.theme_mode == 'dark' -%}
+    data-bs-theme="{{ site.theme_mode }}"
+  {%- endif -%}
+>
+  {% include head.html lang=lang %}
+
+  <body class="room-{{ page.layout }}">
+    <a class="room-skip" href="#content">본문으로 건너뛰기</a>
+
+    {% include topbar.html lang=lang %}
+
+    <div id="main-wrapper">
+      <div class="container">
+        <div class="row">
+          <main id="content" aria-label="Main Content">
+            {% if layout.layout == 'default' %}
+              {% include refactor-content.html content=content lang=lang %}
+            {% else %}
+              {{ content }}
+            {% endif %}
+          </main>
+        </div>
+
+        <div class="row">
+          <div id="tail-wrapper">
+            {% for _include in layout.tail_includes %}
+              {% assign _include_path = _include | append: '.html' %}
+              {% include {{ _include_path }} lang=lang %}
+            {% endfor %}
+          </div>
+        </div>
+
+        {% include_cached search-results.html lang=lang %}
+      </div>
+
+      {% include_cached footer.html lang=lang %}
+
+      <button id="back-to-top" type="button" hidden aria-label="맨 위로"></button>
+    </div>
+
+    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+
+    {% if site.pwa.enabled %}
+      {% include_cached notification.html lang=lang %}
+    {% endif %}
+
+    {% for _include in layout.script_includes %}
+      {% assign _include_path = _include | append: '.html' %}
+      {% include {{ _include_path }} %}
+    {% endfor %}
+
+    {% include_cached search-loader.html lang=lang %}
+  </body>
+</html>
