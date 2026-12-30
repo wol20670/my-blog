@@ -392,15 +392,19 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
   time { color: var(--accent); font-weight: 600; }
   .posts-cat { color: var(--muted); &::before { content: '·'; margin: 0 14px 0 32px; } }
 }
-.posts-art { position: absolute; top: 9px; right: 0; width: 64px; height: 64px; background: center / 56px no-repeat; transition: transform var(--move); }
+/* --art 는 그림의 긴 변이 실제로 보이는 크기, --fit 은 파일 안쪽 여백을 채우는 배율이다. 마우스 효과는 transform 이라 서로 섞이지 않는다 */
+.posts-art { --art: 54px; --fit: 1.026; position: absolute; top: 9px; right: 0; width: 64px; height: 64px; background: center / calc(var(--art) * var(--fit)) no-repeat; transition: transform var(--move);
+  &:is([data-icon='git'], [data-icon='html-css'], [data-icon='java'], [data-icon='jpa'], [data-icon='react'], [data-icon='spring'], [data-icon='sql']) { --fit: 1.333; }
+  &:is([data-icon='javascript'], [data-icon='typescript']) { --fit: 1.24; } /* 꽉 찬 사각형은 더 커 보여서 조금 줄인다 */
+}
 .posts-title { display: block; margin-top: 24px; font: 600 24px/34px var(--serif); letter-spacing: -0.03em; i { font-size: 0.8em; color: var(--accent); }
   .t-head { transition: color var(--move); }
   .t-sep { display: none; }
   .t-rest { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 10px; color: var(--muted); font-size: 17px; font-weight: 400; line-height: 26px; letter-spacing: -0.02em; }
 }
 /* 밤 배경에 묻히는 남색 로고. 태그 페이지와 같은 값 */
-:root:not([data-bs-theme='light']) .posts-art[style*='tag-sql.'] { filter: brightness(1.9); }
-:root:not([data-bs-theme='light']) .posts-art[style*='tag-java.'] { filter: brightness(1.4); }
+:root:not([data-bs-theme='light']) .posts-art[data-icon='sql'] { filter: brightness(1.9); }
+:root:not([data-bs-theme='light']) .posts-art[data-icon='java'] { filter: brightness(1.4); }
 @mixin posts-active {
   &::before { opacity: 1; scale: 1.2; }
   &::after { transform: scaleX(1); }
@@ -619,7 +623,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
     ol > li > a { min-height: 0; padding: 15px 0 30px; } }
   .posts-head #search-trigger { margin-right: -7px; svg { width: 30px; } }
   .posts-meta { padding-right: 60px; font-size: 16px; line-height: 22px; .posts-cat::before { margin: 0 10px; } }
-  .posts-art { top: 3px; width: 52px; height: 52px; background-size: 48px; }
+  .posts-art { --art: 52px; top: 3px; width: 52px; height: 52px; }
   .posts-title { margin-top: 18px; font-size: 20px; line-height: 29px; .t-rest { margin-top: 8px; font-size: 15px; line-height: 23px; } }
 }
 
