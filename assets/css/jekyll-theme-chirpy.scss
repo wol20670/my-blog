@@ -363,29 +363,52 @@ body:not(.room-home) .room-top { border-bottom: 1px solid var(--line); }
   .hero-sub { margin: calc(9 * var(--u)) 0 0 calc(3 * var(--u)); font: 500 calc(22 * var(--u)) / 1.4 var(--serif); }
 }
 
-.posts { max-width: var(--page); margin-inline: auto; padding: calc(22 * var(--u)) calc(57 * var(--u)) calc(64 * var(--u)); color: var(--text);
-  h2 { align-items: center; margin: 0; font-size: calc(55 * var(--u)); line-height: 1.3; gap: calc(22 * var(--u)); letter-spacing: -0.03em; &::before { width: calc(29 * var(--u)); } }
-  ol { margin: calc(14 * var(--u)) 0 0; padding: 0; list-style: none; }
-  ol > li + li { border-top: 1px solid var(--line-strong); }
+/* 글 목록: 두 줄이 어긋나는 계단형. 짝수 글은 li 의 top 으로 내리고, 움직임은 안쪽 a 와 그림에만 줘서 서로 겹치지 않는다 */
+.posts { --gutter: 32px; --col-gap: 72px; --step: 56px; width: min(1080px, 100% - 2 * var(--gutter)); margin-inline: auto; padding: 44px 0 64px; color: var(--text);
+  h2 { align-items: center; margin: 0; font-size: 54px; line-height: 1.3; gap: 20px; letter-spacing: -0.03em; &::before { width: 40px; margin-left: -4px; } }
+  ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--col-gap); margin: 42px 0 0; padding: 0 0 var(--step); list-style: none; }
+  ol > li { position: relative; min-width: 0; &:nth-child(even) { top: var(--step); } }
   ol > li > a {
-    display: grid;
-    grid-template-columns: calc(207 * var(--u)) minmax(0, 1fr) calc(196 * var(--u)) calc(22 * var(--u));
-    column-gap: calc(12 * var(--u));
-    align-items: center;
-    min-height: calc(71 * var(--u));
-    padding: 0 calc(14 * var(--u)) 0 calc(12 * var(--u));
+    --move: 300ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    position: relative;
+    display: block;
+    height: 100%;
+    min-height: 197px;
+    padding: 25px 0 36px;
+    border-top: 1px solid color-mix(in srgb, var(--line) 75%, transparent);
     color: var(--text);
-    &:hover { text-decoration: none; .t-head { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; } }
+    animation: posts-in 450ms ease-out backwards;
+    &::before { content: ''; position: absolute; top: -4px; left: -4px; width: 7px; height: 7px; rotate: 45deg; background: var(--accent); opacity: 0.88; transition: opacity var(--move), scale var(--move); }
+    &::after { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--move); }
+    &:hover { text-decoration: none; }
   }
-  time { color: var(--muted); font: 500 calc(24 * var(--u)) / 1 var(--serif); }
-  .i-out { width: 100%; height: auto; margin: 0; }
+  ol > li:nth-child(2) > a { animation-delay: 60ms; }
+  ol > li:nth-child(3) > a { animation-delay: 120ms; }
+  ol > li:nth-child(n + 4) > a { animation-delay: 180ms; }
 }
-.posts-head { display: flex; justify-content: space-between; align-items: center; #search-trigger { margin-right: calc(4 * var(--u)); svg { width: max(22px, calc(32 * var(--u))); } } }
-.posts-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-block: 4px; font-family: var(--serif); i { font-size: 0.7em; color: var(--accent); } }
-.posts-title .t-head { font-size: calc(26 * var(--u)); font-weight: 600; letter-spacing: -0.03em; }
-.posts-title :is(.t-sep, .t-rest) { color: var(--muted); font-size: max(12px, calc(18 * var(--u))); letter-spacing: -0.02em; }
-.posts-cat { font: 400 calc(21.5 * var(--u)) / 1.3 var(--serif); }
-:root[data-bs-theme='dark'] .posts time { color: var(--accent); }
+@keyframes posts-in { from { opacity: 0; translate: 0 12px; } }
+.posts-head { display: flex; justify-content: space-between; align-items: center; #search-trigger { margin-right: -4px; svg { width: 36px; } } }
+.posts-meta { display: flex; align-items: baseline; padding-right: 72px; font: 400 18px/24px var(--serif);
+  time { color: var(--accent); font-weight: 600; }
+  .posts-cat { color: var(--muted); &::before { content: '·'; margin: 0 14px 0 32px; } }
+}
+.posts-art { position: absolute; top: 9px; right: 0; width: 64px; height: 64px; background: center / 56px no-repeat; transition: transform var(--move); }
+.posts-title { display: block; margin-top: 24px; font: 600 24px/34px var(--serif); letter-spacing: -0.03em; i { font-size: 0.8em; color: var(--accent); }
+  .t-head { transition: color var(--move); }
+  .t-sep { display: none; }
+  .t-rest { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 10px; color: var(--muted); font-size: 17px; font-weight: 400; line-height: 26px; letter-spacing: -0.02em; }
+}
+/* 밤 배경에 묻히는 남색 로고. 태그 페이지와 같은 값 */
+:root:not([data-bs-theme='light']) .posts-art[style*='tag-sql.'] { filter: brightness(1.9); }
+:root:not([data-bs-theme='light']) .posts-art[style*='tag-java.'] { filter: brightness(1.4); }
+@mixin posts-active {
+  &::before { opacity: 1; scale: 1.2; }
+  &::after { transform: scaleX(1); }
+  .posts-art { transform: translateY(-5px) scale(1.05); }
+  .t-head { color: color-mix(in srgb, var(--text), var(--accent) 45%); }
+}
+@media (hover: hover) { .posts ol > li > a:hover { @include posts-active; } }
+.posts ol > li > a:focus-visible { @include posts-active; }
 
 .pagination { justify-content: center; gap: 4px; margin: calc(34 * var(--u)) 0 0 !important; font-family: var(--serif); font-size: 18px; line-height: 1; font-variant-numeric: lining-nums tabular-nums;
   /* 테마의 .active, .disabled, :hover 규칙보다 우선하도록 li 를 붙인다 */
@@ -583,6 +606,21 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   .post-side { display: none; }
   .post-band__in, #tail-wrapper { max-width: 802px; }
   .post-art { left: auto; right: max(8px, calc(50% - 401px)); width: 40%; }
+
+  .posts { --col-gap: 42px; --step: 40px; h2 { font-size: 46px; gap: 16px; &::before { width: 34px; } } }
+  .posts-title { font-size: 21.5px; line-height: 31px; .t-rest { font-size: 16px; line-height: 25px; } }
+  .posts-meta { font-size: 17px; .posts-cat::before { margin-left: 20px; } }
+}
+
+@media (max-width: 899px) {
+  .posts { --gutter: 24px; padding: 28px 0 48px; h2 { font-size: 36px; gap: 12px; &::before { width: 27px; margin-left: -2px; } }
+    ol { grid-template-columns: minmax(0, 1fr); margin-top: 24px; padding-bottom: 0; }
+    ol > li:nth-child(even) { top: 0; }
+    ol > li > a { min-height: 0; padding: 15px 0 30px; } }
+  .posts-head #search-trigger { margin-right: -7px; svg { width: 30px; } }
+  .posts-meta { padding-right: 60px; font-size: 16px; line-height: 22px; .posts-cat::before { margin: 0 10px; } }
+  .posts-art { top: 3px; width: 52px; height: 52px; background-size: 48px; }
+  .posts-title { margin-top: 18px; font-size: 20px; line-height: 29px; .t-rest { margin-top: 8px; font-size: 15px; line-height: 23px; } }
 }
 
 @media (max-width: 767px) {
@@ -614,17 +652,10 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
     h1 { margin: 9px 0 0 -3px; font-size: 41px; line-height: 46px; }
     .hero-sub { margin: 4px 0 0 1px; font-size: 14.5px; font-weight: 600; } }
 
-  .posts { padding: 14px 20px 36px;
-    h2 { font-size: 27px; gap: 7px; &::before { width: 20px; } }
-    ol { margin-top: 6px; border-top: 1px solid var(--line); }
-    ol > li > a { grid-template-columns: auto minmax(0, 1fr) 13px; column-gap: 0; min-height: 71px; padding: 13px 4px 13px 1px; align-content: center; }
-    time { grid-area: 1 / 1; color: var(--accent); font: 400 13px/1.4 var(--sans); }
-    .posts-cat { grid-area: 1 / 2; color: var(--muted); font: 400 13px/1.4 var(--sans); &::before { content: '·'; margin: 0 10px; } }
-    .posts-title { grid-area: 2 / 1 / 3 / 3; white-space: normal; padding: 3px 6px 0 0; }
-    .t-head { font-size: 16.5px; letter-spacing: -0.045em; line-height: 1.5; font-family: 'Noto Serif KR', var(--serif); }
-    .t-sep, .t-rest { display: none; }
-    .i-out { grid-area: 1 / 3 / 3 / 4; } }
+  .posts { --gutter: 20px; padding: 14px 0 36px; h2 { font-size: 27px; gap: 7px; &::before { width: 20px; margin-left: 0; } } ol { margin-top: 14px; } }
   .posts-head #search-trigger { margin-right: -10px; svg { width: 22px; } }
+  .posts-meta { font-size: 14.5px; }
+  .posts-title { font-size: 18.5px; line-height: 27px; .t-rest { font-size: 14.5px; line-height: 22px; } }
 
   #search { margin-top: 20px; }
   #search-input { font-size: 17px; }

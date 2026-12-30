@@ -91,6 +91,20 @@ if (article) {
   })
 }
 
+/* ── 홈 글 목록: 처음부터 보이는 글은 CSS 가 띄우고, 아래쪽 글은 화면에 들어올 때 한 번만 띄운다 ── */
+const rows = document.querySelectorAll('.posts ol > li > a')
+if (rows.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  let first = true
+  const seen = new IntersectionObserver((entries) => {
+    entries.filter((e) => e.isIntersecting).forEach((e, i) => {
+      seen.unobserve(e.target)
+      if (!first) e.target.animate([{ opacity: 0, translate: '0 12px' }, { opacity: 1, translate: '0 0' }], { duration: 450, delay: i * 60, easing: 'ease-out', fill: 'backwards' })
+    })
+    first = false
+  })
+  for (const row of rows) seen.observe(row)
+}
+
 /* ── 홈 장면 ── */
 const box = $('.scene')
 if (box) {

@@ -88,15 +88,27 @@ layout: default
 
   <ol>
     {% for post in posts %}
+      {% comment %}
+        대표 태그는 첫 태그다. spring 은 가장 흔해 목록이 같은 그림으로 채워지므로, 다음 태그가 있으면 그것을 쓴다.
+        그림은 태그 페이지와 같은 assets/room/tag-(태그 이름).webp 이고, 없으면 자리를 비운다.
+      {% endcomment %}
+      {% assign icon = post.tags | first %}
+      {% if icon == 'spring' and post.tags.size > 1 %}
+        {% assign icon = post.tags[1] %}
+      {% endif %}
+      {% capture art %}/assets/room/tag-{{ icon | slugify }}.webp{% endcapture %}
+      {% assign has_art = site.static_files | where: 'path', art | first %}
       <li>
         <a href="{{ post.url | relative_url }}">
-          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+          <span class="posts-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
+            <span class="posts-cat">{{ post.categories | first }}</span>
+          </span>
+          {% if has_art %}<span class="posts-art" style="background-image: url('{{ art | relative_url }}')"></span>{% endif %}
           <span class="posts-title">
             {%- if post.pin %}<i class="fas fa-thumbtack fa-fw" aria-hidden="true"></i> {% endif -%}
             {%- include room-title.html title=post.title -%}
           </span>
-          <span class="posts-cat">{{ post.categories | first }}</span>
-          {% include room-icon.html name='out' %}
         </a>
       </li>
     {% endfor %}
