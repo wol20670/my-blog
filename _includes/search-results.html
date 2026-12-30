@@ -2,7 +2,7 @@
 
 <!--
   Chirpy v7.6.0 의 _includes/search-results.html 을 덮어쓴 것이다.
-  바뀐 곳은 #search-results 의 클래스 하나뿐이다.
+  바뀐 곳은 #search-results 의 클래스와 data-empty(결과가 없을 때 search.js 가 쓰는 문구)뿐이다.
 
   결과를 카드 두 열 대신 한 줄씩 쌓는다. 배치는 CSS 가 맡는다.
 
@@ -14,6 +14,6 @@
     <div id="search-hints">
       {% include_cached trending-tags.html lang=include.lang %}
     </div>
-    <div id="search-results" class="room-hits mt-3"></div>
+    <div id="search-results" class="room-hits mt-3" data-empty="{{ site.data.locales[include.lang].search.no_results | escape }}"></div>
   </div>
 </div>

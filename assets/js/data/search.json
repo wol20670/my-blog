@@ -1,0 +1,35 @@
+---
+swcache: true
+---
+{%- comment -%}
+  Chirpy v7.6.0 의 assets/js/data/search.json 을 덮어쓴 검색 색인. 글 전체를 담는 것은 원본과 같고 세 가지가 다르다.
+    1. &lt; 같은 HTML 표기를 글자로 되돌려 List<String> 이나 -> 도 찾을 수 있다. 화면에는 search.js 가 이스케이프해서 넣는다.
+    2. 다이어그램 원문을 ⟦ ⟧ 로 감싸 발췌에서 뺄 수 있게 한다.
+    3. compress 레이아웃을 쓰지 않는다. 되돌린 < > 를 HTML 태그로 보고 지우기 때문이다.
+  줄 번호를 지우는 replace 두 줄은 테마의 _includes/post-summary.html 과 같다.
+{%- endcomment -%}
+[
+{%- for post in site.posts -%}
+  {%- assign text = post.content
+    | replace: '<td class="rouge-gutter gl"><pre class="lineno">', '<!-- <td class="rouge-gutter gl"><pre class="lineno">'
+    | replace: '</td><td class="rouge-code">', '</td> --><td class="rouge-code">'
+    | replace: '<code class="language-mermaid">', '<code class="language-mermaid">⟦'
+    | replace: '</code></pre>', '⟧</code></pre>'
+    | markdownify
+    | strip_html
+    | normalize_whitespace
+    | replace: '&lt;', '<'
+    | replace: '&gt;', '>'
+    | replace: '&quot;', '"'
+    | replace: '&amp;', '&'
+  -%}
+  {
+    "title": {{ post.title | jsonify }},
+    "url": {{ post.url | relative_url | jsonify }},
+    "categories": {{ post.categories | join: ', ' | jsonify }},
+    "tags": {{ post.tags | join: ', ' | jsonify }},
+    "date": {{ post.date | jsonify }},
+    "content": {{ text | jsonify }}
+  }{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}
+]
