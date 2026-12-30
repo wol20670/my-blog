@@ -17,6 +17,13 @@
   })();
 </script>
 
+<!-- 대표 그림(social_preview_image)의 크기와 설명. og:image 와 twitter:image 는 Chirpy 의 head.html 이 넣는다 -->
+{% if site.social_preview_image and page.image == nil %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="밤의 방에서 아이패드 앞에 선 검은 고양이와 엎드린 시바견, 그리고 Tech Blog 라는 제목">
+{% endif %}
+
 <!-- 본문과 화면 글자는 Pretendard(_data/origin/cors.yml), 영문 대제목만 Source Serif 4 -->
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&amp;display=swap">

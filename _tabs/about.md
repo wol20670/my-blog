@@ -1,4 +1,5 @@
 ---
+description: 개발을 공부하며 막힌 문제와 해결 과정, 시도했던 방법과 더 나은 해결책을 기록하는 원병찬의 기술 블로그를 소개합니다.
 icon: fas fa-info-circle
 order: 4
 layout: about

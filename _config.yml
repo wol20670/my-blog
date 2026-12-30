@@ -23,8 +23,9 @@ portfolio_url: "https://wol20670.github.io/"
 github:
   username: wol20670
 
-twitter:
-  username:
+# 계정이 없어서 끈다. username 을 비워 두면 twitter:site 가 "@" 로 나온다
+# twitter:
+#   username:
 
 social:
   name: wol20670
@@ -91,7 +92,8 @@ avatar: https://github.com/wol20670.png
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: # string, local or CORS resources
+# 글에 image 가 없으면 이 그림을 쓴다. 크기와 설명은 _includes/metadata-hook.html 에 있고, 그림은 room-check/tools/og.cjs 로 만든다
+social_preview_image: /assets/room/og.jpg
 
 # boolean type, the global switch for TOC in posts.
 toc: true
@@ -205,6 +207,8 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+      seo:
+        type: WebPage # 비워 두면 목록 페이지가 구조화 데이터에 글(BlogPosting)로 나온다
 
 sass:
   style: compressed
@@ -225,6 +229,9 @@ exclude:
   - tools
   - README.md
   - LICENSE
+  # 글쓰기 지침. 저장소에는 두고 사이트에는 올리지 않는다
+  - CLAUDE.md
+  - BLOG_POLICY.md
   - purgecss.js
   - "*.config.js"
   - "package*.json"
