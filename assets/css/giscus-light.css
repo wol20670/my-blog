@@ -5,7 +5,7 @@
  * https://github.com/giscus/giscus/blob/main/ADVANCED-USAGE.md#data-theme
  */
 @import url('https://giscus.app/themes/light.css');
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 
 /* iframe 문서의 color-scheme 을 부모와 맞춘다. 다르면 iframe 바탕이 불투명해진다. */
 :root {
@@ -14,49 +14,49 @@
 
 main {
   --color-canvas-default: transparent;
-  --color-canvas-subtle: #fbf0e0;
-  --color-canvas-inset: #fbf0e0;
-  --color-canvas-overlay: #fffaf3;
+  --color-canvas-subtle: #f2f3f9;
+  --color-canvas-inset: #f2f3f9;
+  --color-canvas-overlay: #ffffff;
 
-  --color-fg-default: #33211d;
-  --color-fg-muted: #7d5b4d;
-  --color-fg-subtle: #7d5b4d;
+  --color-fg-default: #1e2132;
+  --color-fg-muted: #656981;
+  --color-fg-subtle: #656981;
 
-  --color-border-default: #dccab9;
-  --color-border-muted: #dccab9;
-  --color-neutral-muted: rgb(168 64 29 / 14%);
+  --color-border-default: #d9dbea;
+  --color-border-muted: #d9dbea;
+  --color-neutral-muted: rgb(89 97 191 / 14%);
 
-  --color-accent-fg: #a8401d;
-  --color-accent-emphasis: #a8401d;
-  --color-accent-muted: rgb(168 64 29 / 45%);
-  --color-accent-subtle: rgb(168 64 29 / 10%);
+  --color-accent-fg: #5961bf;
+  --color-accent-emphasis: #5961bf;
+  --color-accent-muted: rgb(89 97 191 / 45%);
+  --color-accent-subtle: rgb(89 97 191 / 10%);
 
-  --color-btn-text: #33211d;
+  --color-btn-text: #1e2132;
   --color-btn-bg: transparent;
-  --color-btn-border: #dccab9;
-  --color-btn-hover-bg: #fbf0e0;
-  --color-btn-hover-border: #a8401d;
-  --color-btn-active-bg: #fbf0e0;
-  --color-btn-active-border: #a8401d;
-  --color-btn-selected-bg: #fbf0e0;
+  --color-btn-border: #d9dbea;
+  --color-btn-hover-bg: #f2f3f9;
+  --color-btn-hover-border: #5961bf;
+  --color-btn-active-bg: #f2f3f9;
+  --color-btn-active-border: #5961bf;
+  --color-btn-selected-bg: #f2f3f9;
 
-  --color-btn-primary-text: #fffaf3;
-  --color-btn-primary-bg: #33211d;
-  --color-btn-primary-border: #33211d;
-  --color-btn-primary-hover-bg: #33211d;
-  --color-btn-primary-hover-border: #a8401d;
-  --color-btn-primary-selected-bg: #33211d;
-  --color-btn-primary-disabled-text: #7d5b4d;
-  --color-btn-primary-disabled-bg: #fbf0e0;
-  --color-btn-primary-disabled-border: #dccab9;
+  --color-btn-primary-text: #ffffff;
+  --color-btn-primary-bg: #1e2132;
+  --color-btn-primary-border: #1e2132;
+  --color-btn-primary-hover-bg: #1e2132;
+  --color-btn-primary-hover-border: #5961bf;
+  --color-btn-primary-selected-bg: #1e2132;
+  --color-btn-primary-disabled-text: #656981;
+  --color-btn-primary-disabled-bg: #f2f3f9;
+  --color-btn-primary-disabled-border: #d9dbea;
 
-  --color-segmented-control-bg: #fbf0e0;
-  --color-segmented-control-button-bg: #fffaf3;
-  --color-segmented-control-button-selected-border: #a8401d;
-  --color-action-list-item-default-hover-bg: #fbf0e0;
+  --color-segmented-control-bg: #f2f3f9;
+  --color-segmented-control-button-bg: #ffffff;
+  --color-segmented-control-button-selected-border: #5961bf;
+  --color-action-list-item-default-hover-bg: #f2f3f9;
 
-  --color-scale-gray-7: #fbf0e0;
-  --color-scale-blue-8: rgb(168 64 29 / 16%);
+  --color-scale-gray-7: #f2f3f9;
+  --color-scale-blue-8: rgb(89 97 191 / 16%);
 
-  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
 }

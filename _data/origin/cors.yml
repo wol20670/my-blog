@@ -1,0 +1,3 @@
+# 테마의 _data/origin/cors.yml 에서 웹 글꼴 주소만 바꾼다. 나머지 항목은 테마 값이 그대로 합쳐진다.
+# 테마 기본값(Lato, Source Sans Pro)은 이 블로그에서 쓰지 않는다.
+webfonts: https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css
