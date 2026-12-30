@@ -2,9 +2,11 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { test } from 'node:test'
+import { afterEach, mock, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { readRatio } from '../../assets/js/progress.js'
-import { excerpt, fill } from '../../assets/js/search.js'
+import { excerpt, fill, start } from '../../assets/js/search.js'
+import { compare, publicPosts, readPost } from '../posts.mjs'
 
 const long = `${'앞부분 문장입니다. '.repeat(60)}여기서 @Transactional 을 붙이면 프록시가 생긴다. ${'뒷부분 문장입니다. '.repeat(60)}`
 
@@ -54,4 +56,112 @@ test('room-scene.js 는 포트폴리오에서 만든 그대로다', () => {
   const text = readFileSync(new URL('../../assets/js/room-scene.js', import.meta.url), 'utf8').replace(/\r\n/g, '\n')
   const [, hash, code] = /^\/\*[\s\S]*?sha256: (\w+)\n \*\/\n([\s\S]*)$/.exec(text) ?? []
   assert.equal(hash, code && createHash('sha256').update(code).digest('hex'), '직접 고치지 말고 포트폴리오의 scene.ts 를 고친 뒤 npm run room:sync 로 다시 만든다')
+})
+
+/* ── 검색 색인 불러오기: 필요한 만큼만 흉내 낸 검색창 ── */
+
+const tick = async () => { for (let i = 0; i < 20; i++) await Promise.resolve() }
+const POSTS = [{ title: '글', url: '/a/', content: 'Docker' }]
+afterEach(() => { mock.timers.reset(); for (const k of ['document', 'fetch', 'SimpleJekyllSearch', 'addEventListener']) delete globalThis[k] })
+
+function room() {
+  const el = (o = {}) => Object.assign(new EventTarget(), { value: '', innerHTML: '', dataset: { empty: '없음' }, focus() {} }, o)
+  const ui = { 'search-input': el(), 'search-results': el(), 'search-cancel': el({ offsetParent: null }), 'search-trigger': el() }
+  const r = { made: 0, searched: [], waiting: [], input: ui['search-input'], results: ui['search-results'] }
+  mock.timers.enable({ apis: ['setTimeout'] })
+  globalThis.document = { getElementById: (id) => ui[id] }
+  globalThis.addEventListener = () => {}
+  globalThis.fetch = () => new Promise((ok, no) => r.waiting.push({ ok: (body = POSTS, status = 200) => ok({ ok: status === 200, status, json: async () => body }), no }))
+  globalThis.SimpleJekyllSearch = ({ json }) => { r.made++; assert.deepEqual(json, POSTS); return { search: (q) => r.searched.push(q) } }
+  r.open = () => { ui['search-cancel'].offsetParent = {}; ui['search-trigger'].dispatchEvent(new Event('click')) }
+  r.close = () => { ui['search-cancel'].offsetParent = null; r.results.innerHTML = ''; ui['search-cancel'].dispatchEvent(new Event('click')) }
+  start()
+  return r
+}
+
+test('검색 색인: 받는 중에 여러 번 열고 닫아도 요청과 초기화는 한 번이다', async () => {
+  const r = room()
+  assert.equal(r.waiting.length, 0)
+  r.open(); r.close(); r.open(); r.close(); r.open()
+  await tick()
+  assert.equal(r.waiting.length, 1)
+  r.waiting[0].ok()
+  await tick()
+  r.close(); r.open()
+  await tick()
+  assert.equal(r.waiting.length, 1)
+  assert.equal(r.made, 1)
+})
+test('검색 색인: 늦으면 안내하고, 받는 동안 입력한 검색어를 도착하면 찾는다', async () => {
+  const r = room()
+  r.open()
+  assert.equal(r.results.innerHTML, '')
+  mock.timers.tick(300)
+  assert.match(r.results.innerHTML, /불러오고 있습니다/)
+  r.input.value = 'Docker'
+  r.waiting[0].ok()
+  await tick()
+  assert.equal(r.results.innerHTML, '')
+  assert.deepEqual(r.searched, ['Docker'])
+})
+test('검색 색인: 실패하면 알리고 다시 열거나 다시 시도를 눌러 받는다', async () => {
+  const r = room()
+  r.open(); r.waiting[0].no(new Error('network')); await tick()
+  assert.match(r.results.innerHTML, /불러오지 못했습니다.*다시 시도/)
+  r.close(); r.open(); r.waiting[1].ok('점검 중', 503); await tick()
+  assert.match(r.results.innerHTML, /불러오지 못했습니다/)
+  mock.timers.tick(60000); await tick()
+  assert.equal(r.waiting.length, 2) // 스스로 되풀이하지 않는다
+  r.results.dispatchEvent(Object.defineProperty(new Event('click'), 'target', { value: { closest: () => true } }))
+  r.waiting[2].ok(); await tick()
+  assert.equal(r.made, 1)
+  assert.equal(r.results.innerHTML, '')
+})
+test('검색 색인: 닫은 뒤에 끝나면 성공해도 실패해도 화면에 아무것도 넣지 않는다', async () => {
+  for (const end of ['ok', 'no']) {
+    const r = room()
+    r.open(); r.input.value = 'Docker'; r.close()
+    mock.timers.tick(300)
+    r.waiting[0][end](end === 'no' ? new Error('network') : undefined)
+    await tick()
+    assert.equal(r.results.innerHTML, '')
+    assert.deepEqual(r.searched, [])
+    mock.timers.reset()
+  }
+})
+
+/* ── 글 목록 검사 기준 ── */
+
+test('공개 글: published, 미래 날짜, 숨김 글을 Jekyll 과 같게 다룬다', () => {
+  const now = new Date('2026-12-30T00:00:00Z')
+  const post = (head, file = '2026-01-02-a-b.md') => readPost(file, `---\n${head}\n---\n본문`, now)
+  assert.deepEqual(post('title: "x"'), { path: '/posts/a-b/', hidden: false })
+  assert.deepEqual(post('hidden: true'), { path: '/posts/a-b/', hidden: true })
+  assert.equal(post('published: false'), null)
+  assert.equal(post('date: 2026-12-30 09:00:01 +0900'), null)
+  assert.notEqual(post('date: 2026-12-30 08:59:59 +0900'), null)
+  assert.equal(post('title: x', '2027-01-01-later.md'), null)
+  assert.equal(post('title: x', '메모.md'), null)
+  assert.equal(readPost('2026-01-02-a.md', 'front matter 없음', now), null)
+})
+test('공개 글: 글이 늘어도 통과하고 누락, 중복, 낯선 글은 찾아낸다', () => {
+  const want = publicPosts(fileURLToPath(new URL('../../_posts', import.meta.url))).map((p) => p.path)
+  assert.ok(want.length > 0)
+  assert.equal(new Set(want).size, want.length)
+  const more = [...want, '/posts/new/']
+  assert.deepEqual(compare(more, [...more].reverse()), { missing: [], extra: [], repeated: [] })
+  assert.deepEqual(compare(more, want).missing, ['/posts/new/'])
+  assert.deepEqual(compare(want, more).extra, ['/posts/new/'])
+  assert.deepEqual(compare(want, [...want, want[0]]).repeated, [want[0]])
+})
+
+/* ── 배포 설정 ── */
+
+test('글쓰기 지침은 배포하지 않고, 대표 그림은 1200x630 JPEG 이다', () => {
+  const read = (f) => readFileSync(new URL(`../../${f}`, import.meta.url))
+  const exclude = /^exclude:\r?\n((?:[ \t]+.*\r?\n)+)/m.exec(read('_config.yml'))[1]
+  for (const f of ['CLAUDE.md', 'BLOG_POLICY.md', 'docs', 'tools']) assert.match(exclude, new RegExp(`- ${f}\\s`))
+  const jpg = read(/^social_preview_image: \/(\S+)/m.exec(read('_config.yml'))[1])
+  const at = [0xc0, 0xc2].map((m) => jpg.indexOf(Buffer.from([0xff, m, 0, 17, 8]))).find((i) => i > 0)
+  assert.deepEqual([jpg.readUInt16BE(at + 7), jpg.readUInt16BE(at + 5)], [1200, 630])
 })
