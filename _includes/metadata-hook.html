@@ -22,3 +22,5 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@700&amp;display=swap">
 
 <script type="module" src="{{ '/assets/js/room.js' | relative_url }}"></script>
+<!-- 장면 플레이어는 홈에서만 쓴다. room.js 가 실행될 때까지 기다리지 않게 미리 받는다 -->
+{% if page.layout == 'home' %}<link rel="modulepreload" href="{{ '/assets/js/room-scene.js' | relative_url }}">{% endif %}

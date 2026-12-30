@@ -1,8 +1,8 @@
 /*
  * Room 화면 공통 동작: 테마 버튼, 메뉴, 읽기 진행 막대, 모바일 목차, 홈 장면.
- * 검색·코드 복사·데스크톱 목차는 Chirpy 스크립트가 맡는다.
+ * 검색은 search.js, 코드 복사와 데스크톱 목차는 Chirpy 스크립트가 맡는다.
  */
-import { RoomScene } from './room-scene.js'
+import { readRatio } from './progress.js'
 
 const root = document.documentElement
 const $ = (s) => document.querySelector(s)
@@ -57,14 +57,17 @@ for (const b of document.querySelectorAll('.room-copy')) {
 const article = $('article[data-toc]')
 if (article) {
   const bar = $('.room-progress')
+  const top = $('.room-top')
   let wait = 0
   const read = () => {
     wait = 0
-    const max = root.scrollHeight - innerHeight
-    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`
+    const r = content.getBoundingClientRect()
+    bar.style.transform = `scaleX(${readRatio(r.top, r.height, top.offsetHeight, innerHeight)})`
   }
-  addEventListener('scroll', () => { wait ||= requestAnimationFrame(read) }, { passive: true })
-  addEventListener('resize', read)
+  const later = () => { wait ||= requestAnimationFrame(read) }
+  addEventListener('scroll', later, { passive: true })
+  addEventListener('resize', later)
+  new ResizeObserver(later).observe(article) // 그림, 글꼴, 다이어그램이 늦게 와서 글 길이가 바뀔 때
   read()
 
   const fold = $('.room-fold')
@@ -107,7 +110,7 @@ if (rows.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 /* ── 홈 장면 ── */
 const box = $('.scene')
-if (box) {
+if (box) import('./room-scene.js').then(({ RoomScene }) => {
   const theme = () => (dark() ? 'night' : 'day')
   const btn = $('.scene-btn')
   const skip = $('.scene-skip')
@@ -127,7 +130,7 @@ if (box) {
   skip.addEventListener('click', () => player.skip())
   box.parentElement.classList.add('ready')
   new MutationObserver(() => player.setTheme(theme())).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] })
-}
+})
 new MutationObserver(paintTheme).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] })
 
 /* 본편을 재생할 때: 포트폴리오에서 건너왔거나, 이 탭에서 블로그 홈을 처음 열었을 때 */
