@@ -7,7 +7,7 @@
 
   <nav aria-label="주요 메뉴">
     <a class="wide-only" href="{{ '/' | relative_url }}#posts"{% if page.layout == 'post' %} aria-current="true"{% endif %}>Posts</a>
-    <a href="{{ portfolio }}">Portfolio {% include room-icon.html name='out' %}</a>
+    <a class="bar-only" href="{{ portfolio }}">Portfolio {% include room-icon.html name='out' %}</a>
     <a class="wide-only" href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub {% include room-icon.html name='out' %}</a>
 
     {% unless page.layout == 'home' %}

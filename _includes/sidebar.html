@@ -2,6 +2,7 @@
 <div id="sidebar" class="room-menu">
   <ul>
     <li><a href="{{ '/' | relative_url }}#posts">Posts</a></li>
+    <li class="narrow-only"><a href="{{ site.portfolio_url }}">Portfolio {% include room-icon.html name='out' %}</a></li>
     {% include room-tabs.html lang=include.lang %}
     <li><a href="https://github.com/{{ site.github.username }}" target="_blank" rel="noopener noreferrer">GitHub {% include room-icon.html name='out' %}</a></li>
     <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
