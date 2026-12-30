@@ -62,11 +62,16 @@ function start() {
   const input = document.getElementById('search-input')
   const results = document.getElementById('search-results')
   const cancel = document.getElementById('search-cancel')
+  const trigger = document.getElementById('search-trigger')
 
-  SimpleJekyllSearch({
+  // 색인이 커서(gzip 약 270KB) 검색을 열 때 받는다. 받지 못했으면 다음에 열 때 다시 받는다
+  let ready = false
+  const load = () => SimpleJekyllSearch({
     // 라이브러리는 색인을 다 받은 뒤에야 입력창에 연결한다. 그 전에 입력한 검색어는 이때 바로 찾는다
     searchInput: {
       addEventListener(type, run) {
+        if (ready) return
+        ready = true
         input.addEventListener(type, run)
         if (input.value) run({ target: input })
       }
@@ -77,11 +82,12 @@ function start() {
     noResultsText: `<p class="room-hit__empty">${escape(results.dataset.empty)}</p>`,
     templateMiddleware: (prop, value) => fill(prop, value, input.value)
   })
+  trigger?.addEventListener('click', () => { if (!ready) load() })
 
   // Chirpy 가 검색창을 닫은 뒤: 남은 검색어를 지우고 처음 누른 버튼으로 포커스를 돌려준다
   cancel.addEventListener('click', () => {
     input.value = ''
-    document.getElementById('search-trigger')?.focus()
+    trigger?.focus()
   })
   // Esc 는 검색어를 먼저 지우고, 비어 있으면 닫는다. 한글을 조합하는 중에는 입력기에 맡긴다
   addEventListener('keydown', (e) => {
