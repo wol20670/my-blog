@@ -544,7 +544,10 @@ main > article:not([data-toc]) { max-width: 1108px; margin-inline: auto; padding
 #categories .room-cell { border-top: 1px solid var(--line); }
 #categories .room-cell__link { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 18px 4px; color: var(--text) !important; text-decoration: none !important; font: 600 24px/1.4 var(--serif); .room-cell__count { color: var(--accent); } }
 .room-cell__subs { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 0 4px 16px; font-size: 15px; }
-#tags.room-grid { display: flex; flex-wrap: wrap; gap: 8px 30px; .room-cell { display: inline-flex; flex-direction: row-reverse; gap: 7px; align-items: baseline; padding: 4px 0; color: var(--text) !important; text-decoration: none !important; font-size: 18px; &:hover .room-cell__name { text-decoration: underline; text-underline-offset: 5px; } .room-cell__count { color: var(--accent); font: 600 15px var(--serif); } } }
+#tags.room-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 36px 12px; .room-cell { display: flex; flex-flow: row-reverse wrap; justify-content: center; align-items: baseline; gap: 10px 7px; color: var(--text) !important; text-decoration: none !important; font-size: 18px; &:hover .room-cell__name { text-decoration: underline; text-underline-offset: 5px; } .room-cell__art { flex: none; width: 100%; height: 112px; background: center / contain no-repeat; } .room-cell__count { color: var(--accent); font: 600 15px var(--serif); } } }
+/* 밤 배경에 묻히는 남색 로고. 포트폴리오의 .sum-stack 과 같은 값 */
+:root:not([data-bs-theme='light']) #tags [href$='/sql/'] .room-cell__art { filter: brightness(1.9); }
+:root:not([data-bs-theme='light']) #tags [href$='/java/'] .room-cell__art { filter: brightness(1.4); }
 .room-log__year + .room-log__year { margin-top: 48px; }
 .room-log__head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; h2 { margin: 0; font-size: 30px; } span { color: var(--accent); font-size: 15px; } }
 .content .room-log__list { margin: 0; padding: 0; list-style: none; li { margin: 0; border-top: 1px solid var(--line); } a.room-log__row { display: grid; grid-template-columns: 4em minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 14px 0; color: var(--text); text-decoration: none; font-size: 17px; line-height: 1.6; &:hover .room-log__title { color: var(--accent); } } }
@@ -651,6 +654,7 @@ footer.room-foot { display: block; height: auto; margin-top: 84px; padding: 0; b
   main > article:not([data-toc]) { padding-top: 32px !important; h1 { margin-bottom: 20px; font-size: 32px; } }
   .content .room-log__list a.room-log__row { grid-template-columns: 3.4em minmax(0, 1fr); gap: 10px; font-size: 15.5px; .room-log__cat { display: none; } }
   #page-category ul > li, #page-tag ul > li { flex-direction: column; gap: 0; > a { font-size: 16px; } time { font-size: 13.5px !important; } }
+  #tags.room-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 26px 4px; .room-cell { gap: 6px 5px; font-size: 14px; .room-cell__art { height: 84px; } .room-cell__count { font-size: 13px; } } }
   .room-profile__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   footer.room-foot { margin-top: 56px; font-size: 14px; ul { order: 3; width: 100%; } }
 }

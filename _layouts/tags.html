@@ -3,7 +3,10 @@ layout: page
 # All the Tags of posts.
 ---
 
-<!-- 태그를 이름과 글 수로 늘어놓는다. -->
+<!--
+  태그를 그림, 이름, 글 수로 늘어놓는다. 그림은 assets/room/tag-(태그 이름).webp 이다.
+  본문의 img 태그에는 Chirpy 가 확대 보기 링크를 붙이므로 배경 그림으로 넣는다.
+-->
 
 {% assign tags = '' | split: '' %}
 {% for t in site.tags %}
@@ -14,10 +17,12 @@ layout: page
 
 <div id="tags" class="room-grid mx-xl-2">
   {% for t in sorted_tags %}
+    {% capture art %}/assets/room/tag-{{ t | slugify }}.webp{% endcapture %}
     <a
       class="room-cell"
       href="{{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}"
     >
+      <span class="room-cell__art" style="background-image: url('{{ art | relative_url }}')"></span>
       <span class="room-cell__count">{{ site.tags[t].size }}</span>
       <span class="room-cell__name">{{ t }}</span>
     </a>
