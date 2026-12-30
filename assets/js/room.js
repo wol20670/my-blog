@@ -110,11 +110,12 @@ if (rows.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
 /* ── 홈 장면 ── */
 const box = $('.scene')
+let player
 if (box) import('./room-scene.js').then(({ RoomScene }) => {
   const theme = () => (dark() ? 'night' : 'day')
   const btn = $('.scene-btn')
   const skip = $('.scene-skip')
-  const player = new RoomScene(box, {
+  player = new RoomScene(box, {
     scene: 'b',
     theme: theme(),
     base: box.dataset.base,
@@ -128,8 +129,13 @@ if (box) import('./room-scene.js').then(({ RoomScene }) => {
   })
   btn.addEventListener('click', () => player.toggle())
   skip.addEventListener('click', () => player.skip())
-  box.parentElement.classList.add('ready')
   new MutationObserver(() => player.setTheme(theme())).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] })
+  box.parentElement.classList.add('ready')
+}).catch(() => {
+  // 플레이어를 받지 못했거나 시작하지 못했다. 같은 자리에 CSS 로 정지 그림만 깔고, 재생 버튼은 ready 가 없어 숨은 채로 둔다
+  player?.destroy()
+  box.innerHTML = '<div class="scene-frame"></div><div class="scene-shade"></div>'
+  box.classList.add('fallback')
 })
 new MutationObserver(paintTheme).observe(root, { attributes: true, attributeFilter: ['data-bs-theme'] })
 

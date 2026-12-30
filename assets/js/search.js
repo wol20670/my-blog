@@ -58,31 +58,59 @@ const TEMPLATE = `
     <p class="room-hit__excerpt">{content}</p>
   </article>`
 
-function start() {
+/** 여러 번 불러도 진행 중인 일은 하나만 둔다. 성공하면 그 결과를 계속 쓰고, 실패하면 다음에 부를 때 새로 한다 */
+export function once(run) {
+  let job = null
+  return () => (job ??= run().catch((e) => { job = null; throw e }))
+}
+
+export function start() {
   const input = document.getElementById('search-input')
   const results = document.getElementById('search-results')
   const cancel = document.getElementById('search-cancel')
   const trigger = document.getElementById('search-trigger')
+  const opened = () => cancel.offsetParent !== null // 닫혀 있으면 null
+  const say = (html) => { results.innerHTML = html && `<p class="room-hit__empty" role="status">${html}</p>` }
 
-  // 색인이 커서(gzip 약 270KB) 검색을 열 때 받는다. 받지 못했으면 다음에 열 때 다시 받는다
-  let ready = false
-  const load = () => SimpleJekyllSearch({
-    // 라이브러리는 색인을 다 받은 뒤에야 입력창에 연결한다. 그 전에 입력한 검색어는 이때 바로 찾는다
-    searchInput: {
-      addEventListener(type, run) {
-        if (ready) return
-        ready = true
-        input.addEventListener(type, run)
-        if (input.value) run({ target: input })
-      }
-    },
-    resultsContainer: results,
-    json: new URL('data/search.json', import.meta.url).href,
-    searchResultTemplate: TEMPLATE,
-    noResultsText: `<p class="room-hit__empty">${escape(results.dataset.empty)}</p>`,
-    templateMiddleware: (prop, value) => fill(prop, value, input.value)
+  // 색인이 커서(gzip 약 270KB) 검색을 열 때 받는다.
+  // 라이브러리에 주소를 넘기면 받기에 실패해도 알 수 없어서, 직접 받아 확인한 뒤 넘긴다. 라이브러리는 이때 한 번만 입력창에 연결된다
+  const load = once(async () => {
+    const res = await fetch(new URL('data/search.json', import.meta.url), { signal: AbortSignal.timeout(30000) })
+    const json = res.ok && await res.json()
+    if (!Array.isArray(json)) throw new Error(`검색 색인 ${res.status}`)
+    const search = SimpleJekyllSearch({
+      searchInput: input,
+      resultsContainer: results,
+      json,
+      searchResultTemplate: TEMPLATE,
+      noResultsText: `<p class="room-hit__empty">${escape(results.dataset.empty)}</p>`,
+      templateMiddleware: (prop, value) => fill(prop, value, input.value)
+    })
+    say('')
+    if (input.value) search.search(input.value) // 받는 동안 입력한 검색어
   })
-  trigger?.addEventListener('click', () => { if (!ready) load() })
+
+  // 금방 받으면 안내가 번쩍이지 않게 잠시 기다렸다가 보여 준다. 그사이 닫았으면 아무것도 하지 않는다
+  let ready = false
+  const open = async () => {
+    if (ready) return
+    const wait = setTimeout(() => { if (opened()) say('검색 데이터를 불러오고 있습니다.') }, 300)
+    try {
+      await load()
+      ready = true
+    } catch {
+      if (opened()) say('검색 데이터를 불러오지 못했습니다. <button type="button">다시 시도</button>')
+    } finally {
+      clearTimeout(wait)
+    }
+  }
+  trigger?.addEventListener('click', open)
+  results.addEventListener('click', (e) => {
+    if (!e.target.closest('.room-hit__empty button')) return
+    say('')
+    input.focus()
+    open()
+  })
 
   // Chirpy 가 검색창을 닫은 뒤: 남은 검색어를 지우고 처음 누른 버튼으로 포커스를 돌려준다
   cancel.addEventListener('click', () => {
@@ -91,7 +119,7 @@ function start() {
   })
   // Esc 는 검색어를 먼저 지우고, 비어 있으면 닫는다. 한글을 조합하는 중에는 입력기에 맡긴다
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || e.isComposing || !cancel.offsetParent) return // 닫혀 있으면 offsetParent 가 없다
+    if (e.key !== 'Escape' || e.isComposing || !opened()) return
     e.preventDefault()
     if (!input.value) { cancel.click(); return }
     input.value = ''

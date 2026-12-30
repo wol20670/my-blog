@@ -2,7 +2,7 @@
  * 자동으로 만든 파일이므로 직접 고치지 않는다.
  * 원본: 포트폴리오 저장소 wol20670/wol20670.github.io 의 src/room/scene.ts
  * 다시 만들기: 포트폴리오 저장소에서 npm run room:sync
- * sha256: 0fa19e7e1c2a06fbde966f393b591e6226bd9e49cd812af07d67b0575ee90be0
+ * sha256: 4a3d30e0869af101898b403320b27dc0dab94fe5cdd5ff68c19d98d71ef317be
  */
 /*
  * Room 장면 플레이어.
@@ -66,6 +66,8 @@ export class RoomScene {
     offscreen = false;
     frozenAt = null;
     token = 0;
+    /** 반복 영상을 불러온 때의 token. 이전 테마 영상의 늦은 오류를 가려낸다 */
+    loopToken = 0;
     raf = 0;
     vfc = 0;
     stamp = 0;
@@ -104,6 +106,7 @@ export class RoomScene {
         this.intro.addEventListener('ended', () => this.settle(), on);
         this.intro.addEventListener('error', () => { if (this.movie())
             this.settle(); }, on);
+        this.loop.addEventListener('error', this.loopFailed, on);
         this.frame.addEventListener('pointerdown', this.down, on);
         this.frame.addEventListener('pointermove', this.move, on);
         for (const t of ['pointerup', 'pointercancel', 'lostpointercapture'])
@@ -255,13 +258,23 @@ export class RoomScene {
     }
     /** 화면에 그림이나 영상이 하나라도 보이는지 */
     visible() { return this.poster.naturalWidth > 0 || this.frame.querySelector('.on') !== null; }
-    /** 재생이 막히면(자동재생 차단 등) 정지 그림으로 둔다. 본편 파일을 받지 못한 경우는 error 이벤트가 대기로 넘긴다 */
+    /**
+     * 반복 영상을 받지 못했거나 재생 도중 깨지면 정지 그림으로 둔다. 스스로 다시 받지 않고, 직접 재생하면 처음부터 받는다.
+     * 본편 뒤에 쓰려고 미리 받다가 깨진 것은 넘어간다. 그 영상을 쓸 차례에 prepareLoop 이 한 번 더 받는다.
+     */
+    loopFailed = () => {
+        if (this.loopToken !== this.token || !this.loop.error)
+            return;
+        if (this.state === 'rest' && !this.posed())
+            this.still();
+    };
+    /** 재생이 막히면(자동재생 차단 등) 정지 그림으로 둔다. 파일이 깨진 경우는 영상마다 error 이벤트가 처리한다 */
     start(v) {
         const id = this.token;
         v.play().catch((e) => {
-            if (id !== this.token || e.name === 'AbortError')
+            if (id !== this.token || e.name === 'AbortError' || v.error)
                 return;
-            if (v === this.intro && (v.error || !this.movie()))
+            if (v === this.intro && !this.movie())
                 return;
             this.still();
         });
@@ -311,8 +324,9 @@ export class RoomScene {
                 return;
             if (ok)
                 this.poster.src = img.src;
-            else if (this.frame.querySelector('.on'))
-                return; // 그림을 받지 못했으면 멈춘 영상을 그대로 둔다
+            // 그림을 받지 못했으면 멈춘 영상을 그대로 둔다. 영상이 깨졌고 이전 그림이 있으면 그림이 낫다
+            else if (this.frame.querySelector('.on') && !(this.loop.error && this.poster.naturalWidth))
+                return;
             this.canvas.classList.remove('on');
             this.intro.classList.remove('on');
             this.loop.classList.remove('on');
@@ -365,6 +379,7 @@ export class RoomScene {
     prepareLoop() {
         if (this.loop.src && !this.loop.error)
             return;
+        this.loopToken = this.token;
         this.loop.src = this.url('idle.mp4');
         this.loop.preload = 'auto';
         this.loop.load();
